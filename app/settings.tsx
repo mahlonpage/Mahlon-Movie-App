@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import type { Action, Condition, Config, Field, FilmsFile, LetterboxdFile, ListsFile, Op, Rule, Trigger } from '../shared/types.ts';
+import type { Action, Condition, Config, DiaryFile, Field, FilmsFile, LetterboxdFile, ListsFile, Op, Rule, Trigger } from '../shared/types.ts';
 import { ATTRS, listUrl, THEATERS } from '../shared/config.ts';
 import { parseExport } from '../shared/letterboxd.ts';
 import { matches, type Ctx, type Evaluated } from '../shared/rules.ts';
@@ -35,9 +35,9 @@ function describe(r: Rule): string {
   return parts.join(r.match === 'any' ? ' or ' : ' and ') || 'No conditions yet';
 }
 
-interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; onImport: (lb: LetterboxdFile) => Promise<void>; ctx: Ctx; onLock: () => void }
+interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; onImport: (lb: LetterboxdFile) => Promise<void>; ctx: Ctx; onLock: () => void }
 
-export function Settings({ config, update, films, file, lb, lists, onImport, ctx, onLock }: Props) {
+export function Settings({ config, update, films, file, lb, lists, diary, onImport, ctx, onLock }: Props) {
   const [editing, setEditing] = useState<Rule | null>(null);
   const [importing, setImporting] = useState('');
   const count = (r: Rule) => films.filter(({ film, screenings }) =>
@@ -106,7 +106,8 @@ export function Settings({ config, update, films, file, lb, lists, onImport, ctx
 
       <section><h2>Letterboxd</h2>
         <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated, ${lb.watchlist.length} on watchlist. Imported ${ago(lb.importedAt)}.` : 'Import your films, ratings and watchlist.'}</p>
-        <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat whenever you want to refresh it.</p>
+        {config.letterboxdUser && <p class={diary?.error ? 'error' : 'muted'}>{diary?.error ? `Could not read your Letterboxd feed: ${diary.error}` : diary ? `Feed: ${Object.keys(diary.films).length} recent films, checked ${ago(diary.checkedAt)}.` : 'Your feed of newly logged films loads at the next check.'}</p>}
+        <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat if you rate films without logging them, or change old ratings.</p>
         <label>Auto-updating watchlist (MDBList link)<input key={config.watchlistUrl} defaultValue={config.watchlistUrl} inputMode="url" autocapitalize="none" placeholder="mdblist.com/lists/you/external/…" onChange={(e) => {
           const text = e.currentTarget.value.trim(), url = text && listUrl(text);
           if (url === null) { e.currentTarget.value = config.watchlistUrl; return alert('Paste a link like mdblist.com/lists/you/external/123'); }

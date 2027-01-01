@@ -20,6 +20,7 @@ export const defaultConfig: Config = {
     { label: "Palme d'Or", url: 'https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor' },
   ],
   watchlistUrl: 'https://mdblist.com/lists/mahlonpage/external/170840',
+  letterboxdUser: 'mahlonpage',
   theaters: { ifc: { enabled: true, everyMinutes: 15 } },
   hiddenFilms: [],
   matches: {},

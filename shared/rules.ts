@@ -1,21 +1,26 @@
 import { filmKey } from './letterboxd.ts';
-import type { Condition, Config, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening } from './types.ts';
+import type { Condition, Config, DiaryFile, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening } from './types.ts';
 import { dayNumber } from './time.ts';
 import { inWorkHours } from './workhours.ts';
 
 export interface Personal {
   seen: Record<string, number | null>;
+  /** TMDB id -> films from the feed */
+  diary: DiaryFile['films'];
+  importedAt: string;
   watchlist: Set<string>;
   /** TMDB ids from the linked watchlist */
   watchlistIds: Set<number>;
   lists: Record<string, Set<number>>;
 }
-export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, config: Config): Personal {
+export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, config: Config, diary: DiaryFile | null = null): Personal {
   const linked = lists?.[config.watchlistUrl]?.ids ?? [];
   // The link refreshes weekly. A newer export may be ahead of it; an older one holds films since removed.
   const useExport = !linked.length || (!!lb && Date.now() - Date.parse(lb.importedAt) < 7 * 86_400_000);
   return {
     seen: lb?.seen ?? {},
+    diary: diary?.films ?? {},
+    importedAt: lb?.importedAt ?? '',
     watchlist: new Set(useExport ? lb?.watchlist : []),
     watchlistIds: new Set(linked),
     lists: Object.fromEntries(config.lists.map((l) => [l.label, new Set(lists?.[l.url]?.ids)])),
@@ -34,8 +39,12 @@ function find(f: Film, has: (key: string) => boolean): string | null {
 const seenKey = (f: Film, me: Personal) => find(f, (k) => Object.hasOwn(me.seen, k));
 export const onWatchlist = (f: Film, me: Personal) =>
   (f.tmdbId !== null && me.watchlistIds.has(f.tmdbId)) || find(f, (k) => me.watchlist.has(k)) !== null;
-export const isSeen = (f: Film, me: Personal) => seenKey(f, me) !== null;
-export const myRating = (f: Film, me: Personal) => { const k = seenKey(f, me); return k ? me.seen[k]! : null; };
+export const isSeen = (f: Film, me: Personal) => !!me.diary[f.tmdbId ?? ''] || seenKey(f, me) !== null;
+export const myRating = (f: Film, me: Personal) => {
+  const k = seenKey(f, me), exported = k ? me.seen[k]! : null, logged = me.diary[f.tmdbId ?? ''];
+  // Whichever is newer wins, but an unrated rewatch does not erase a rating.
+  return logged && logged.at > me.importedAt ? logged.rating ?? exported : exported ?? logged?.rating ?? null;
+};
 export const listsOf = (f: Film, me: Personal) =>
   Object.keys(me.lists).filter((l) => f.tmdbId !== null && me.lists[l]!.has(f.tmdbId));
 export const isNew = (f: Film, c: Ctx) => dayNumber(c.now) - dayNumber(f.firstSeen) < c.config.newDays;

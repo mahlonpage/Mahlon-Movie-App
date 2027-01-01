@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { allLists, withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
 import { addDays, nyNow } from '../shared/time.ts';
 import { updateLists } from './mdblist.ts';
+import { updateDiary } from './feed.ts';
 import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
 import { detect, send, summarize, type Alert, type Seen } from './notify.ts';
@@ -78,6 +79,12 @@ save('lists.json', lists);
 for (const l of allLists(config)) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 48, lists[l.url]!.checkedAt);
 for (const id of Object.keys(state.status)) if (id.startsWith('list:') && !(id.slice(5) in lists)) delete state.status[id];
 const lb = load<LetterboxdFile>('letterboxd.json');
+let diary: DiaryFile | null = null;
+if (/^\w+$/.test(config.letterboxdUser)) {
+  diary = await updateDiary(config.letterboxdUser, load<DiaryFile>('diary.json'));
+  save('diary.json', diary);
+  check('feed', 'Letterboxd feed', diary.error, 48, diary.checkedAt);
+}
 
 // 4. Merge. Films present on a theater's first run count as new from their opening date, not from today.
 const films = merge(sources, state.tmdb, (id, f) => {
@@ -85,7 +92,7 @@ const films = merge(sources, state.tmdb, (id, f) => {
   if (seen) return seen;
   return !state.seeded.includes(f.theater) && f.opens && f.opens < now.slice(0, 10) ? `${f.opens}T00:00` : now;
 });
-const ctx = { config, me: personal(lb, lists, config), now };
+const ctx = { config, me: personal(lb, lists, config, diary), now };
 
 // 5. Alerts. Hold a new film back (up to 6 hours) while TMDB is failing, so that
 // "on my watchlist" is judged on real data instead of being missed for good.

@@ -71,6 +71,14 @@ export interface LetterboxdFile {
   watchlist: string[];
 }
 
+/** Recent films from my Letterboxd feed, by TMDB id. */
+export interface DiaryFile {
+  user: string;
+  checkedAt: string;
+  error: string | null;
+  films: Record<string, { rating: number | null; at: string }>;
+}
+
 /** list link -> its films, as TMDB ids */
 export type ListsFile = Record<string, { ids: number[]; checkedAt: string; error: string | null }>;
 
@@ -104,6 +112,8 @@ export interface Config {
   lists: { label: string; url: string }[];
   /** MDBList link that mirrors my Letterboxd watchlist, or '' to use only the export */
   watchlistUrl: string;
+  /** Letterboxd username whose feed is read, or '' for none */
+  letterboxdUser: string;
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
   hiddenFilms: string[];
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */

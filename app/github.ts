@@ -1,4 +1,4 @@
-import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { withDefaults } from '../shared/config.ts';
 
 export const OWNER = 'mahlonpage';
@@ -26,6 +26,7 @@ async function raw<T>(name: string): Promise<T | null> {
 }
 export const loadFilms = () => raw<FilmsFile>('films.json');
 export const loadLists = () => raw<ListsFile>('lists.json');
+export const loadDiary = () => raw<DiaryFile>('diary.json');
 export const loadLetterboxd = () => raw<LetterboxdFile>('letterboxd.json');
 
 const decode = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
