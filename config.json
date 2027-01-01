@@ -103,6 +103,14 @@
    "url": "https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor"
   }
  ],
+ "watchlistUrl": "https://mdblist.com/lists/mahlonpage/external/170840",
+ "letterboxdUser": "mahlonpage",
+ "devices": [
+  {
+   "id": "60012425-d114-468b-9107-cf316c591384",
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7n+fEBdK8KNKskpB5kEmF2zLOpUtKTUkJrESrw98QuV2eniHPZKGP4Dd6v2mq0r9Miiy3p3lr/+ZbcsHDiCIz7kR2KqUWt6WpGsfnr0lHjt7MvaBeddqyZ4vUCM3MUt6PLxGeCeKNQQXRcel6Rg4pTTzWD1ht/jC40gCs7cJCQHFQKaoqE1sUbDIgNqz9PwMZSWSxCuv/CtUuEH3iMN3RtY2Sl2gHxcXBFxIzQd87NNyLiIRLkrIgmLUS8WkwMrL0i3ocgF2X9tHM/nSe483yOh31culL3HbJVifUDUrWknm8pnDYUvTjwFLbjO3UsUMLnqMDdfZPpo0IMDO+HETwQIDAQAB"
+  }
+ ],
  "theaters": {
   "ifc": {
    "enabled": true,
