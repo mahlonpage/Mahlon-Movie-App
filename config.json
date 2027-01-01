@@ -115,6 +115,18 @@
   "ifc": {
    "enabled": true,
    "everyMinutes": 15
+  },
+  "filmforum": {
+   "enabled": true,
+   "everyMinutes": 15
+  },
+  "metrograph": {
+   "enabled": true,
+   "everyMinutes": 15
+  },
+  "paris": {
+   "enabled": true,
+   "everyMinutes": 15
   }
  },
  "hiddenFilms": [],
