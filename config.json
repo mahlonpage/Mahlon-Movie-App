@@ -126,6 +126,23 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "92f7ae64-ff9b-40a9-834b-4ae1c4f9670f",
+   "name": "Special event",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Special event"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
