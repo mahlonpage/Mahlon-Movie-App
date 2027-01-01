@@ -211,6 +211,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "ae20a7ad-6c83-4ffd-91e2-05e786dbf706",
+   "name": "Atmos",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Atmos"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
