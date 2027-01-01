@@ -143,6 +143,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "d9670f2a-3bb3-495b-aca6-c7c21e865e93",
+   "name": "Top 500",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "list",
+     "op": "is",
+     "value": "Top 500"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 2
+   }
   }
  ],
  "workHours": "dim",
