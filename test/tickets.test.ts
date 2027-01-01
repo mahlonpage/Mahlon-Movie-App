@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultConfig, withDefaults } from '../shared/config.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { dataKey, newDevice, openEither, seal } from '../shared/seal.ts';
-import { addTicket, dropTicket, giveTicket, makeTicket, openOf, ordersOf, seatsOf, splits } from '../shared/tickets.ts';
+import { addTicket, dropTicket, giveTicket, makeTicket, openOf, ordersOf, seatsOf, toggleSplit, whoHas } from '../shared/tickets.ts';
 import type { Config, Film, Screening } from '../shared/types.ts';
 import { trackRuns, type Runs } from '../scraper/runs.ts';
 
@@ -73,9 +73,10 @@ describe('tickets', () => {
     expect(seatsOf(dropTicket(giveTicket(both, 0, '')))).toEqual(['Ana']);
   });
   it('can be split into bookings that keep their people', () => {
-    expect(splits(3)).toEqual([[3], [2, 1], [1, 2], [1, 1, 1]]);
-    expect(splits(2)).toEqual([[2], [1, 1]]);
-    for (const n of [4, 7]) for (const s of splits(n)) expect(s.reduce((a, b) => a + b)).toBe(n);
+    const six = [1, 2, 3, 4, 5].reduce(addTicket, ticket), cut = [2, 4, 5].reduce(toggleSplit, six);
+    expect([ordersOf(cut), ordersOf(toggleSplit(cut, 4)), ordersOf([2, 4, 5].reduce(toggleSplit, cut))]).toEqual([[2, 2, 1, 1], [2, 3, 1], [6]]);
+    expect([ordersOf(toggleSplit(six, 0)), ordersOf(toggleSplit(six, 6))]).toEqual([[6], [6]]);
+    expect(whoHas(giveTicket(giveTicket(cut, 0, 'Ana'), 2, 'Lee'))).toBe('You, Ana + Lee, 1 open + 1 open + 1 open');
     const split = giveTicket({ ...addTicket(addTicket(ticket)), orders: [2, 1] }, 1, 'Ana');
     expect([ordersOf(addTicket(ticket)), ordersOf(addTicket(split))]).toEqual([[2], [2, 1, 1]]);
     // You + open, and Ana on her own: dropping the open one leaves you and Ana in separate bookings.

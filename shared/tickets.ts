@@ -46,11 +46,21 @@ export function dropTicket(t: Ticket): Ticket {
 /** Puts a name on a ticket, or '' to make it open. */
 export const giveTicket = (t: Ticket, seat: number, to: string): Ticket => ({ ...t, people: seatsOf(t).map((s, i) => (i === seat ? to : s)) });
 
-/** Ways to have booked n tickets: up to three bookings, either way round, or each on its own. */
-export function splits(n: number): number[][] {
-  const all: number[][] = [[n]];
-  for (let a = n - 1; a > 0; a--) all.push([a, n - a]);
-  for (let a = n - 2; a > 0; a--) for (let b = Math.min(a, n - a - 1); b > 0; b--) if (n - a - b <= b) all.push([a, b, n - a - b]);
-  if (n > 3) all.push(Array<number>(n).fill(1));
-  return all;
+/** Splits or rejoins the bookings after the first `at` tickets. */
+export function toggleSplit(t: Ticket, at: number): Ticket {
+  const n = t.count ?? 1, cuts = new Set<number>();
+  ordersOf(t).reduce((sum, size) => { cuts.add(sum + size); return sum + size; }, 0);
+  cuts.delete(n);
+  if (!cuts.delete(at) && at > 0 && at < n) cuts.add(at);
+  const ends = [...cuts].sort((a, b) => a - b).concat(n);
+  return { ...t, orders: ends.map((end, i) => end - (ends[i - 1] ?? 0)) };
+}
+/** "You, Ana + Lee, 2 open": a plus between separate bookings. */
+export function whoHas(t: Ticket): string {
+  const seats = ['You', ...seatsOf(t)];
+  let from = 0;
+  return ordersOf(t).map((size) => {
+    const here = seats.slice(from, from += size), open = here.filter((s) => !s).length;
+    return [...here.filter(Boolean), ...(open ? [`${open} open`] : [])].join(', ');
+  }).join(' + ');
 }

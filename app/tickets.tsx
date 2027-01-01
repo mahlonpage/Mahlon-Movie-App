@@ -1,8 +1,9 @@
+import { Fragment } from 'preact';
 import { useState } from 'preact/hooks';
 import type { FilmsFile, Ticket } from '../shared/types.ts';
 import type { Ctx, Evaluated } from '../shared/rules.ts';
 import { attrsOf, listsOf } from '../shared/rules.ts';
-import { addTicket, dropTicket, endOf, giveTicket, openOf, ordersOf, seatsOf, splits, ticketFor } from '../shared/tickets.ts';
+import { addTicket, dropTicket, endOf, giveTicket, openOf, ordersOf, seatsOf, ticketFor, toggleSplit, whoHas } from '../shared/tickets.ts';
 import { Average, dayName, FilmSheet, longDay, Place, Tags, Thumb, time } from './browse.tsx';
 import { hideFilm } from './rules.tsx';
 import type { ChangeTickets, Update } from './main.tsx';
@@ -14,6 +15,8 @@ const focus = (i: HTMLInputElement | null) => { if (i && document.activeElement 
 export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   const { now } = ctx;
   const [open, setOpen] = useState<Ticket | null>(null);
+  /** The one whose controls are showing */
+  const [editing, setEditing] = useState<string | null>(null);
   /** The ticket being given out */
   const [giving, setGiving] = useState<{ id: string; seat: number } | null>(null);
   const sorted = [...(tickets ?? [])].sort((a, b) => a.start.localeCompare(b.start));
@@ -31,33 +34,40 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
     // Once the theater takes a film down, its id still finds the average and lists.
     const film = live?.film ?? { tmdbId: +(t.film.match(/^tmdb:(\d+)$/)?.[1] ?? 0) || null, rating: null };
     const attrs = live && showing ? attrsOf(live.film, showing) : t.attrs ?? [];
+    const on = editing === t.id, split = orders.length > 1;
+    const spot = (seat: number) => {
+      const name = seats[seat];
+      return seat < 0 ? <span>You</span>
+        : <button class={name ? '' : 'free'} aria-label={name ? `${name}'s ticket` : 'Open ticket'} aria-pressed={giving?.id === t.id && giving.seat === seat} onClick={() => setGiving({ id: t.id, seat })}>{name || 'Open'}</button>;
+    };
+    let from = 0;
     return <li key={t.id} class="ticket">
-    <button class="slot" disabled={!live} onClick={() => setOpen(t)}>
-      <b>{time(t.start)}</b>
-      <Thumb film={t} />
-      <span class="what"><strong>{t.title}</strong>
-        <span class="sub"><Place id={t.theater} />{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
-        <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} /></span>
-    </button>
-    <div class="count">
-      {day ? <span class="muted">{n} ticket{n > 1 ? `s${orders.length > 1 ? ` (${orders.join(' + ')})` : ''}: ${['you', ...seats.filter(Boolean), ...(openOf(t) ? [`${openOf(t)} open`] : [])].join(', ')}` : ''}</span> : <div class="stepper" role="group" aria-label={`Tickets for ${t.title}`}>
+    <div class="line">
+      <button class="film-row" disabled={!live} onClick={() => setOpen(t)}>
+        <Thumb film={t} />
+        <span class="what"><strong>{t.title}</strong>
+          <span class="sub"><b>{time(t.start)}</b>{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}<Place id={t.theater} />{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
+          <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} />
+          {n > 1 && <span class="who">{whoHas(t)}</span>}</span>
+      </button>
+      <button class="qty" aria-expanded={on} aria-label={`${n} ticket${n > 1 ? 's' : ''} for ${t.title}, change`} onClick={() => { setGiving(null); setEditing(on ? null : t.id); }}>×{n}</button>
+    </div>
+    {on && <div class="count">
+      {!day && <div class="stepper" role="group" aria-label={`Tickets for ${t.title}`}>
         <button aria-label="One fewer" disabled={n <= 1 || !openOf(t)} onClick={() => { setGiving(null); edit(t, dropTicket); }}>−</button><b aria-live="polite">{n}</b>
         <button aria-label="One more" onClick={() => edit(t, addTicket)}>+</button></div>}
-      {!day && n > 1 && <select aria-label="How you booked them" value={orders.join()} onChange={(e) => { const to = e.currentTarget.value.split(',').map(Number); edit(t, (x) => ({ ...x, orders: to })); }}>
-        {[...new Set([...splits(n).map(String), orders.join()])].map((o) => <option key={o} value={o}>{o.includes(',') ? o.replaceAll(',', ' + ') : 'One booking'}</option>)}</select>}
       <button class="link" aria-label={`Remove ${t.title}`} onClick={() => {
         if (confirm(`Remove your ticket${n > 1 ? 's' : ''} for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
       }}>Remove</button>
-    </div>
-    {!day && n > 1 && <div class={`seats ${orders.length > 1 ? 'split' : ''}`}>{orders.map((size, i) => {
-      const from = orders.slice(0, i).reduce((a, b) => a + b, 0);
-      return <div key={i} class="order" role="group" aria-label={orders.length > 1 ? `Booking ${i + 1}` : undefined}>{Array.from({ length: size }, (_, k) => {
-        const seat = from + k - 1, name = seats[seat];
-        return seat < 0 ? <span key="me">You</span>
-          : <button key={seat} class={name ? '' : 'free'} aria-label={name ? `${name}'s ticket` : 'Open ticket'} aria-pressed={giving?.id === t.id && giving.seat === seat} onClick={() => setGiving({ id: t.id, seat })}>{name || 'Open'}</button>;
-      })}</div>;
+    </div>}
+    {on && !day && n > 1 && <div class={`seats ${split ? 'split' : ''}`}>{orders.map((size, i) => {
+      const first = from; from += size;
+      const gap = (at: number, joined: boolean) => <button class={`gap ${joined ? '' : 'cut'}`} aria-label={joined ? `Split bookings after ticket ${at}` : `Join bookings after ticket ${at}`} onClick={() => { setGiving(null); edit(t, (x) => toggleSplit(x, at)); }}>{joined ? '' : '+'}</button>;
+      return <Fragment key={first}>{i > 0 && gap(first, false)}
+        <div class="order">{Array.from({ length: size }, (_, k) => <Fragment key={k}>{k > 0 && gap(first + k, true)}{spot(first + k - 1)}</Fragment>)}</div></Fragment>;
     })}</div>}
-    {!day && giving && holder !== undefined && <form key={giving.seat} class="give" onSubmit={(e) => {
+    {on && !day && n > 1 && !sorted.some((x) => ordersOf(x).length > 1) && <p class="muted small">Booked separately? Tap the line between two tickets to split them.</p>}
+    {on && !day && giving && holder !== undefined && <form key={giving.seat} class="give" onSubmit={(e) => {
       e.preventDefault();
       const name = String(new FormData(e.currentTarget).get('name')).trim();
       if (name) give(t, name);
@@ -71,7 +81,7 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   };
 
   return (
-    <main class="browse">
+    <main class="browse tickets">
       <h1 class="title">Tickets</h1>
       {!tickets && <p class="notice">Your tickets are encrypted, and this device cannot read them yet. Open the app on a device that already shows them, then come back here. The next update also does it.</p>}
       {tickets && !next.length && <p class="empty">No upcoming tickets. Open a film, pick a time, and tap “I have tickets”.</p>}
