@@ -18,38 +18,6 @@
    }
   },
   {
-   "id": "disliked",
-   "name": "Seen and rated low",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "myRating",
-     "op": "lte",
-     "value": 2.5
-    }
-   ],
-   "action": {
-    "type": "hide"
-   }
-  },
-  {
-   "id": "wide",
-   "name": "Wide releases",
-   "enabled": false,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "wide",
-     "op": "is",
-     "value": null
-    }
-   ],
-   "action": {
-    "type": "hide"
-   }
-  },
-  {
    "id": "ebf29313-78c2-4eba-abbd-d4c9ff416ad2",
    "name": "Best Picture",
    "enabled": true,
