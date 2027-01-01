@@ -204,6 +204,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "f152d289-8964-4168-9085-2dfab4feb466",
+   "name": "Q&A",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Q&A"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
