@@ -323,23 +323,6 @@
     "type": "score",
     "points": 3
    }
-  },
-  {
-   "id": "3c51c24f-8e0c-475b-aed2-49e4756dd64c",
-   "name": "Paris",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "theater",
-     "op": "is",
-     "value": "paris"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
   }
  ],
  "workHours": "dim",
