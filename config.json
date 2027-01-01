@@ -119,6 +119,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "ebf29313-78c2-4eba-abbd-d4c9ff416ad2",
+   "name": "Best Picture",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "list",
+     "op": "is",
+     "value": "Best Picture"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
