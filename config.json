@@ -65,6 +65,23 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "cc8e4a2a-6947-42e2-b037-d9020bc1aafc",
+   "name": "Palme d'Or",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "list",
+     "op": "is",
+     "value": "Palme d'Or"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
