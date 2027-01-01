@@ -1,6 +1,6 @@
 # Movies
 
-A personal phone web app for New York movie theaters, starting with IFC Center. It shows what's new and playing as posters, ranks films with my own rules, Letterboxd export and lists, and sends alerts through ntfy.
+A personal phone web app for New York movie theaters, covering IFC Center, Film Forum, Metrograph and the Paris Theater. It shows what's playing as posters or by time, ranks films with my own rules, Letterboxd export and lists, and sends alerts through ntfy.
 
 App: https://mahlonpage.github.io/Mahlon-Movie-App/
 
@@ -22,4 +22,4 @@ The password keeps casual visitors out, but this is a public site and its data i
 ## Development
 `npm install`, then `npm run dev`, `npm test`, `npm run build`. `npm run scrape` writes to `.data/`.
 
-To add a theater, copy the shape of `scraper/theaters/ifc.ts`, then list it in `scraper/theaters/index.ts` and `shared/config.ts`.
+To add a theater, copy the shape of `scraper/theaters/metrograph.ts`, list it in `scraper/theaters/index.ts` and `shared/config.ts`, and give it a color in `app/style.css`. Its first run is silent, so nothing already on its calendar sets off alerts.

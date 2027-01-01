@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Film, FilmsFile, Screening } from '../shared/types.ts';
 import { attrsOf, isSeen, lbAverage, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type Personal, type ScoredScreening } from '../shared/rules.ts';
+import { THEATERS } from '../shared/config.ts';
 import { addDays } from '../shared/time.ts';
 import { canGo, inWhen, type When } from '../shared/when.ts';
 import type { Update } from './main.tsx';
@@ -11,14 +12,37 @@ const longDay = f({ weekday: 'long', month: 'long', day: 'numeric' });
 const timeFmt = f({ hour: 'numeric', minute: '2-digit' });
 const asDate = (s: string) => new Date(s.length > 10 ? s + 'Z' : s + 'T00:00Z');
 const time = (s: string) => timeFmt.format(asDate(s));
+/** "12:20, 2:30, 4:40 PM": am or pm only where it changes. */
+const timeList = (starts: string[]) => starts.map((s, i) => {
+  const next = starts[i + 1];
+  return next && (s.slice(11) < '12') === (next.slice(11) < '12') ? time(s).replace(/\s[AP]M/, '') : time(s);
+}).join(', ');
 const dayName = (d: string, now: string, fmt = dayFmt) =>
   d === now.slice(0, 10) ? 'Today' : d === addDays(now, 1) ? 'Tomorrow' : fmt.format(asDate(d));
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
 const points = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
-const SORTS = { score: 'My score', date: 'Soonest', rating: 'Rating', title: 'Title' };
+const SORTS = { score: 'My score', date: 'Soonest', rating: 'Rating', title: 'Title', theater: 'By theater' };
 type Sort = keyof typeof SORTS;
+const ORDERS = { time: 'By time', theater: 'By theater' };
+type Order = keyof typeof ORDERS;
+const remembered = <T extends string>(key: string, options: Record<T, string>, otherwise: T): T => {
+  const v = localStorage.getItem(key);
+  return v && v in options ? v as T : otherwise;
+};
+
+/** Leaves a plain panel, not a broken-picture icon. */
+const noImage = (ev: Event) => { (ev.currentTarget as HTMLElement).style.visibility = 'hidden'; };
+
+const shortName = (id: string) => THEATERS.find((t) => t.id === id)?.short ?? id;
+const Place = ({ id }: { id: string }) => <span class={`place t-${id}`}>{shortName(id)}</span>;
+/** Splits showtimes by theater, in the order the theaters first appear. */
+const byTheater = <T,>(list: T[], of: (x: T) => Screening): [string, T[]][] => {
+  const m = new Map<string, T[]>();
+  for (const x of list) m.set(of(x).theater, [...(m.get(of(x).theater) ?? []), x]);
+  return [...m];
+};
 
 /** Out of 5: Letterboxd's average, or TMDB's when it has none. */
 const stars5 = (film: Film, me: Personal) => lbAverage(film, me) ?? (film.rating == null ? null : film.rating / 2);
@@ -29,7 +53,7 @@ function Average({ film, me }: { film: Film; me: Personal }) {
 }
 type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'offwork';
 const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film'], ['offwork', 'Outside work']];
-const EVENTS = ['Q&A', 'Intro', 'Guest', 'Special event'];
+const EVENTS = ['Q&A', 'Intro', 'Guest', 'Live music', 'Special event'];
 const PRINTS = ['35mm', '70mm', '16mm'];
 
 export type View = 'films' | 'times';
@@ -38,10 +62,11 @@ interface Props { view: View; films: Evaluated[]; ctx: Ctx; update: Update; file
 export function Browse({ view, films, ctx, update, file }: Props) {
   const { now, me } = ctx, today = now.slice(0, 10);
   const [when, setWhen] = useState<When>('');
-  const [theater, setTheater] = useState('');
+  const [places, setPlaces] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [quick, setQuick] = useState<Quick[]>([]);
-  const [sort, setSort] = useState<Sort>(() => (localStorage.getItem('sort') as Sort) ?? 'score');
+  const [sort, setSort] = useState<Sort>(() => remembered('sort', SORTS, 'score'));
+  const [order, setOrder] = useState<Order>(() => remembered('order', ORDERS, 'time'));
   const [showHidden, setShowHidden] = useState(false);
   const [open, setOpen] = useState<{ key: string; screening?: string } | null>(null);
 
@@ -49,7 +74,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
     e.screenings.filter((x) => canGo(x.s)).map((x) => x.s.start.slice(0, 10)))])].sort(), [films, today]);
 
   const fits = (e: Evaluated, x: ScoredScreening) =>
-    canGo(x.s) && inWhen(x.s.start, when, now) && (!theater || x.s.theater === theater)
+    canGo(x.s) && inWhen(x.s.start, when, now) && (!places.length || places.includes(x.s.theater))
     && (!quick.includes('offwork') || !x.work)
     && (!quick.includes('events') || x.s.attrs.some((a) => EVENTS.includes(a)))
     && (!quick.includes('film') || attrsOf(e.film, x.s).some((a) => PRINTS.includes(a)));
@@ -68,7 +93,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
   });
   const posters = found.filter((x) => showHidden || !x.hidden).sort((a, b) =>
     (sort === 'score' ? b.score - a.score : sort === 'rating' ? (stars5(b.e.film, me) ?? -1) - (stars5(a.e.film, me) ?? -1)
-      : sort === 'title' ? a.e.film.title.localeCompare(b.e.film.title) : 0)
+      : sort === 'theater' ? b.score - a.score : sort === 'title' ? a.e.film.title.localeCompare(b.e.film.title) : 0)
     || a.next.localeCompare(b.next) || a.e.film.title.localeCompare(b.e.film.title));
   const times = found.flatMap(({ e, all }) => all.map((x) => ({ e, x, hidden: !!(e.hiddenBy || x.hiddenBy) })));
   const rows = times.filter((r) => showHidden || !r.hidden)
@@ -76,7 +101,19 @@ export function Browse({ view, films, ctx, update, file }: Props) {
   const hiddenCount = view === 'films' ? found.filter((x) => x.hidden).length : times.filter((r) => r.hidden).length;
   const empty = view === 'films' ? !posters.length : !rows.length;
 
+  const many = file.theaters.length > 1;
   const stale = file.theaters.filter((t) => t.error || !t.checkedAt || Date.now() - Date.parse(t.checkedAt) > 6 * 3_600_000);
+  const since = (t: (typeof stale)[number]) => (t.checkedAt ? new Date(t.checkedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '');
+  const oldest = stale.filter((t) => t.checkedAt).sort((a, b) => a.checkedAt!.localeCompare(b.checkedAt!))[0];
+  const staleText = oldest && `${stale.length === file.theaters.length && stale.length > 1 ? 'Showtimes were' : `${stale.filter((t) => t.checkedAt).map((t) => shortName(t.id)).join(', ')} showtimes were`} last checked ${since(oldest)} and may be out of date.`;
+  const never = stale.filter((t) => !t.checkedAt).map((t) => t.name);
+
+  // Sorted by theater, a film at two theaters appears under both, with that theater's times.
+  const groups: [string, typeof posters][] = sort !== 'theater' ? [['', posters]]
+    : file.theaters.map((t): [string, typeof posters] => [t.id, posters.flatMap((p) => {
+      const shows = p.shows.filter((x) => x.s.theater === t.id);
+      return shows.length ? [{ ...p, shows, next: shows[0]!.s.start }] : [];
+    })]).filter(([, list]) => list.length) as [string, typeof posters][];
   const current = films.find((e) => e.film.key === open?.key);
   return (
     <main class="browse">
@@ -86,6 +123,9 @@ export function Browse({ view, films, ctx, update, file }: Props) {
           {view === 'films' && <select aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.currentTarget.value as Sort); localStorage.setItem('sort', e.currentTarget.value); }}>
             {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>}
+          {view === 'times' && <select aria-label="Arrange by" value={order} onChange={(e) => { setOrder(e.currentTarget.value as Order); localStorage.setItem('order', e.currentTarget.value); }}>
+            {Object.entries(ORDERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>}
         </div>
         <div class="strip" aria-label="Day">
           {[['', 'Any day'], [today, 'Today'], ['weekend', 'This weekend'], ...days.filter((d) => d !== today).map((d) => [d, dayName(d, now)])].map(([d, label]) =>
@@ -93,56 +133,101 @@ export function Browse({ view, films, ctx, update, file }: Props) {
         </div>
         <div class="strip" aria-label="Filters">
           {file.theaters.length > 1 && file.theaters.map((t) =>
-            <button key={t.id} aria-pressed={theater === t.id} onClick={() => setTheater(theater === t.id ? '' : t.id)}>{t.name}</button>)}
+            <button key={t.id} class={`t-${t.id}`} aria-pressed={places.includes(t.id)}
+              onClick={() => setPlaces(places.includes(t.id) ? places.filter((x) => x !== t.id) : [...places, t.id])}>{shortName(t.id)}</button>)}
+          {file.theaters.length > 1 && <span class="rule" />}
           {QUICK.map(([k, label]) => <button key={k} aria-pressed={quick.includes(k)}
             onClick={() => setQuick(quick.includes(k) ? quick.filter((x) => x !== k) : [...quick, k])}>{label}</button>)}
         </div>
       </header>
-      {stale.map((t) => <p key={t.id} class="notice">{t.name} {t.checkedAt ? `was last checked ${new Date(t.checkedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : 'has not been checked yet'}. Showtimes may be out of date.</p>)}
-      {empty && <p class="empty">{q || quick.length || theater ? 'Nothing matches. Try clearing a filter.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>}
+      {staleText && <p class="notice">{staleText}</p>}
+      {never.length > 0 && <p class="notice">{never.join(', ')} {never.length > 1 ? 'have' : 'has'} not been read yet.</p>}
+      {empty && <p class="empty">{q || quick.length || places.length ? 'Nothing matches. Try clearing a filter.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>}
 
-      {view === 'films' && <ul class="grid">{posters.map(({ e, hidden, shows, next, score }) => {
-        const { film } = e, mine = myRating(film, me);
-        const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
-        const dim = ctx.config.workHours === 'dim' && shows.every((x) => x.work);
-        const oneDay = when !== '' && when !== 'weekend';
-        return <li key={film.key}><button class={`film ${hidden || dim ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key })}>
-          <span class={`poster ${film.still ? 'still' : ''}`}>
-            {film.poster ? <img src={film.poster} alt="" loading="lazy" /> : null}
-            {score !== 0 && <b class="score" aria-label={`Score ${points(score)}`}>{points(score)}</b>}
-            {onWatchlist(film, me) && <span class="flag">Watchlist</span>}
-          </span>
-          <strong>{film.title}</strong>
-          <span class="sub">{film.director ?? film.year}</span>
-          <span class="sub">
-            <Average film={film} me={me} />
-            {isSeen(film, me) && <span>{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
-          </span>
-          <span class="sub when">{oneDay ? shows.map((x) => time(x.s.start)).join(', ') : `${dayName(next.slice(0, 10), now)} ${time(next)}${shows.length > 1 ? ` + ${shows.length - 1} more` : ''}`}</span>
-          <Tags tags={[...tags, ...listsOf(film, me)]} />
-        </button></li>;
-      })}</ul>}
-
-      {view === 'times' && [...new Set(rows.map((r) => r.x.s.start.slice(0, 10)))].map((d) => <section key={d} class="agenda">
-        <h2>{dayName(d, now, longDay)}</h2>
-        <ul>{rows.filter((r) => r.x.s.start.startsWith(d)).map(({ e: { film }, x, hidden }) =>
-          <li key={x.s.id}><button class={`slot ${hidden || (x.work && ctx.config.workHours === 'dim') ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
-            <b>{time(x.s.start)}</b>
-            <span class="thumb">{film.poster && <img src={film.poster.replace('/w500/', '/w154/')} alt="" loading="lazy" />}</span>
-            <span class="what">
-              <strong>{film.title}</strong>
-              <span class="sub">{[film.director, film.runtime && `${film.runtime} min`, file.theaters.length > 1 && file.theaters.find((t) => t.id === x.s.theater)?.name].filter(Boolean).join(' · ')}</span>
-              <Tags tags={[...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
+      {view === 'films' && groups.map(([id, list]) => <section key={id} class={id ? 'group' : ''}>
+        {id && <h2 class={`t-${id}`}>{file.theaters.find((t) => t.id === id)?.name} <small>{list.length}</small></h2>}
+        <ul class="grid">{list.map(({ e, hidden, shows, next, score }) => {
+          const { film } = e, mine = myRating(film, me);
+          const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
+          const dim = ctx.config.workHours === 'dim' && shows.every((x) => x.work);
+          const oneDay = when !== '' && when !== 'weekend';
+          const only = e.screenings.filter((x) => canGo(x.s)).length === 1;
+          return <li key={film.key}><button class={`film ${hidden || dim ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key })}>
+            <span class={`poster ${film.still ? 'still' : ''}`}>
+              {film.poster ? <img src={film.poster} alt="" loading="lazy" onError={noImage} /> : null}
+              {score !== 0 && <b class="score" aria-label={`Score ${points(score)}`}>{points(score)}</b>}
+              {onWatchlist(film, me) && <span class="flag">Watchlist</span>}
             </span>
-            {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
-          </button></li>)}</ul>
+            <strong>{film.title}</strong>
+            <span class="sub">{film.director ?? film.year}</span>
+            <span class="sub">
+              <Average film={film} me={me} />
+              {isSeen(film, me) && <span>{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
+            </span>
+            {oneDay ? byTheater(shows, (x) => x.s).map(([t, xs]) =>
+              <span key={t} class="sub when">{!id && many && <Place id={t} />}<span>{timeList(xs.map((x) => x.s.start))}</span></span>)
+              : <>
+                <span class="sub when">{dayName(next.slice(0, 10), now)}, {time(next)}{shows.length > 1 ? ` + ${shows.length - 1} more` : only ? ', only one listed' : ''}</span>
+                {!id && many && <span class="sub">{byTheater(shows, (x) => x.s).map(([t]) => <Place key={t} id={t} />)}</span>}
+              </>}
+            <Tags tags={[...tags, ...listsOf(film, me)]} />
+          </button></li>;
+        })}</ul>
       </section>)}
+
+      {view === 'times' && [...new Set(rows.map((r) => r.x.s.start.slice(0, 10)))].map((d) => {
+        const mine = rows.filter((r) => r.x.s.start.startsWith(d));
+        const faded = (r: (typeof rows)[number]) => r.hidden || (r.x.work && ctx.config.workHours === 'dim');
+        return <section key={d} class="agenda">
+          <h2>{dayName(d, now, longDay)}</h2>
+          {order === 'time' ? <ul>{mine.map((r) => { const { e: { film }, x } = r; return (
+            <li key={x.s.id}><button class={`slot ${faded(r) ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
+              <b>{time(x.s.start)}</b>
+              <Thumb film={film} />
+              <span class="what">
+                <strong>{film.title}</strong>
+                <span class="sub">{many && <Place id={x.s.theater} />}<span>{facts(film)}</span></span>
+                <Tags tags={[...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
+              </span>
+              {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
+            </button></li>); })}</ul>
+          : file.theaters.filter((t) => mine.some((r) => r.x.s.theater === t.id)).map((t) => {
+            const here = mine.filter((r) => r.x.s.theater === t.id);
+            return <section key={t.id}>
+              <h3 class={`t-${t.id}`}>{t.name}</h3>
+              <ul>{[...new Set(here.map((r) => r.e.film))].map((film) => {
+                const shows = here.filter((r) => r.e.film === film), best = Math.max(...shows.map((r) => r.x.score));
+                // Tags every showing shares sit under the title; the rest go on their own time.
+                const tags = shows.map((r) => attrsOf(film, r.x.s)), shared = tags[0]!.filter((a) => tags.every((l) => l.includes(a)));
+                return <li key={film.key} class="run">
+                  <button class={shows.every(faded) ? 'dim' : ''} onClick={() => setOpen({ key: film.key })}>
+                    <Thumb film={film} />
+                    <span class="what">
+                      <strong>{film.title}</strong>
+                      <span class="sub">{facts(film)}</span>
+                      <Tags tags={[...(onWatchlist(film, me) ? ['Watchlist'] : []), ...shared, ...listsOf(film, me)]} />
+                    </span>
+                    {best !== 0 && <b class="pts" aria-label={`Score ${points(best)}`}>{points(best)}</b>}
+                  </button>
+                  <div class="times">{shows.map((r, i) =>
+                    <button key={r.x.s.id} class={faded(r) ? 'dim' : ''} onClick={() => setOpen({ key: film.key, screening: r.x.s.id })}>
+                      {time(r.x.s.start)}{tags[i]!.filter((a) => !shared.includes(a)).map((a) => <i key={a}>{a}</i>)}
+                    </button>)}</div>
+                </li>;
+              })}</ul>
+            </section>;
+          })}
+        </section>;
+      })}
 
       {(hiddenCount > 0) && <button class="link center" onClick={() => setShowHidden(!showHidden)}>{showHidden ? 'Hide' : 'Show'} {hiddenCount} hidden</button>}
       {current && <FilmSheet key={open!.key} e={current} ctx={ctx} update={update} file={file} when={when} screening={open!.screening} onClose={() => setOpen(null)} />}
     </main>
   );
 }
+
+const facts = (film: Film) => [film.director, film.runtime && `${film.runtime} min`].filter(Boolean).join(' · ');
+const Thumb = ({ film }: { film: Film }) => <span class="thumb">{film.poster && <img src={film.poster.replace('/w500/', '/w154/')} alt="" loading="lazy" onError={noImage} />}</span>;
 
 const Tags = ({ tags }: { tags: string[] }) => tags.length ? <span class="tags">{tags.map((t) => <i key={t}>{t}</i>)}</span> : null;
 
@@ -163,7 +248,7 @@ function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Eval
       <div class="body">
         <button class="close" aria-label="Close" onClick={() => dialog.current?.close()}>✕</button>
         <div class="head">
-          {film.poster && <img class={film.still ? 'still' : ''} src={film.poster} alt="" />}
+          {film.poster && <img class={film.still ? 'still' : ''} src={film.poster} alt="" onError={noImage} />}
           <div>
             <h2>{film.title}</h2>
             <p class="muted">{[film.director, film.year, film.runtime && `${film.runtime} min`, film.country].filter(Boolean).join(' · ')}</p>
@@ -175,23 +260,26 @@ function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Eval
         {e.reasons.length > 0 && <p class="why"><b>Score {points(e.score)}</b> {e.reasons.map((r) => `${r.name} ${points(r.points)}`).join(', ')}</p>}
         {e.hiddenBy && <p class="notice">Hidden: {e.hiddenBy}</p>}
 
-        {days.map((d) => <section key={d} class="day"><h3>{dayName(d, now, longDay)}</h3><div class="times">
-          {shown.filter((x) => x.s.start.startsWith(d)).map(({ s, work }) =>
-            <button key={s.id} aria-pressed={picked === s.id} class={`${s.availability === 'soldout' ? 'sold' : ''} ${work && config.workHours !== 'show' ? 'dim' : ''}`}
-              onClick={() => setPicked(picked === s.id ? null : s.id)}>
-              {time(s.start)}{s.attrs.filter((a) => !film.attrs.includes(a)).map((a) => <i key={a}>{a}</i>)}
-            </button>)}
-        </div>
-        {shown.filter((x) => x.s.id === picked && x.s.start.startsWith(d)).map((x) =>
-          <Detail key={x.s.id} x={x} place={file.theaters.find((t) => t.id === x.s.theater)?.name ?? ''} />)}
-        </section>)}
+        {days.map((d) => { const onDay = shown.filter((x) => x.s.start.startsWith(d)); return <section key={d} class="day"><h3>{dayName(d, now, longDay)}</h3>
+          {byTheater(onDay, (x) => x.s).map(([t, xs]) => <div key={t} class="at">
+            {file.theaters.length > 1 && <Place id={t} />}
+            <div class="times">{xs.map(({ s, work }) =>
+              <button key={s.id} aria-pressed={picked === s.id} class={`${s.availability === 'soldout' ? 'sold' : ''} ${work && config.workHours !== 'show' ? 'dim' : ''}`}
+                onClick={() => setPicked(picked === s.id ? null : s.id)}>
+                {time(s.start)}{s.attrs.filter((a) => !film.attrs.includes(a)).map((a) => <i key={a}>{a}</i>)}
+              </button>)}</div>
+            {xs.filter((x) => x.s.id === picked).map((x) =>
+              <Detail key={x.s.id} x={x} place={file.theaters.find((p) => p.id === t)?.name ?? ''}
+                shared={e.screenings.some((o) => o.s.id !== x.s.id && o.s.url === x.s.url)} />)}
+          </div>)}
+        </section>; })}
         {!e.screenings.length && <p class="muted">{film.opens && film.opens > now ? `Opens ${longDay.format(asDate(film.opens))}. ` : ''}No showtimes are listed yet.</p>}
         {shown.length < e.screenings.length && <button class="link" onClick={() => setAll(true)}>Show all {e.screenings.length} showtimes</button>}
 
         {film.description && <p class="desc">{film.description}</p>}
         {film.cast && <p class="muted">With {film.cast}</p>}
         <p class="links">
-          {film.sources.map((s) => <a key={s.id} href={s.url} target="_blank" rel="noopener">{film.sources.length > 1 ? s.title : 'Theater page'}</a>)}
+          {film.sources.map((s) => <a key={s.id} href={s.url} target="_blank" rel="noopener">{film.sources.filter((o) => o.theater === s.theater).length > 1 ? `${shortName(s.theater)}: ${s.title}` : file.theaters.find((t) => t.id === s.theater)?.name ?? 'Theater page'}</a>)}
           {film.tmdbId && <a href={`https://letterboxd.com/tmdb/${film.tmdbId}/`} target="_blank" rel="noopener">Letterboxd</a>}
         </p>
         <p class="links">
@@ -210,13 +298,15 @@ function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Eval
   );
 }
 
-function Detail({ x: { s, score, hiddenBy }, place }: { x: ScoredScreening; place: string }) {
+/** `shared`: the ticket link covers several showings, so the time must be picked again there. */
+function Detail({ x: { s, score, hiddenBy }, place, shared }: { x: ScoredScreening; place: string; shared: boolean }) {
   const label: Record<Screening['availability'], string> = { available: 'Buy tickets', soldout: 'Sold out', boxoffice: 'Box office only', none: 'No tickets online' };
   return <div class="detail">
     <p><b>{longDay.format(asDate(s.start))}, {time(s.start)}</b><br />{place}{s.format ? ` · ${s.format}` : ''}{score ? ` · Score ${points(score)}` : ''}</p>
     <Tags tags={s.attrs} />
     {s.note && <p>{s.note}</p>}
     {hiddenBy && <p class="muted">Hidden by: {hiddenBy}</p>}
+    {s.availability === 'available' && s.url && shared && <p class="muted">This link is for every showing, so pick {time(s.start)} again on the next page.</p>}
     {s.availability === 'available' && s.url
       ? <a class="primary" href={s.url} target="_blank" rel="noopener">{label.available}</a>
       : <p class="muted">{label[s.availability]}{s.availability === 'soldout' && s.url && <> · <a href={s.url} target="_blank" rel="noopener">check anyway</a></>}</p>}

@@ -10,7 +10,7 @@ import { updateAverages } from './averages.ts';
 import { updateDiary } from './feed.ts';
 import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
-import { detect, send, summarize, type Alert, type Seen } from './notify.ts';
+import { detect, seed, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
 import { checkTmdb, hasTmdb, match, type TmdbMatch } from './tmdb.ts';
 
@@ -53,15 +53,16 @@ const check = (id: string, name: string, error: string | null, graceHours: numbe
 
 // 1. Theaters. A few minutes of slack, because GitHub's timer drifts.
 const active = theaters.filter((t) => config.theaters[t.id]?.enabled);
-for (const t of active) {
-  if (hoursSince(state.status[t.id]?.checkedAt) * 60 < config.theaters[t.id]!.everyMinutes - 5) continue;
+// They are separate sites, so read them side by side.
+await Promise.all(active.map(async (t) => {
+  if (hoursSince(state.status[t.id]?.checkedAt) * 60 < config.theaters[t.id]!.everyMinutes - 5) return;
   try {
     state.pages[t.id] = await t.fetch(state.pages[t.id] ?? {}, now);
     check(t.id, t.name, null, 6);
   } catch (e) {
     check(t.id, t.name, (e as Error).message, 6);
   }
-}
+}));
 const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map((p) => p.film));
 
 // 2. TMDB matches: weekly when matched, daily when not, at once when you correct one.
@@ -114,13 +115,13 @@ const ready = (id: string) => {
   if (!hasTmdb || state.seen.films[id] || state.tmdb[id]) { delete state.waiting[id]; return true; }
   return hoursSince(state.waiting[id] ??= new Date().toISOString()) > 6;
 };
+// A theater's first run is taken in silently, so adding one doesn't announce its whole calendar.
 for (const t of active) {
-  const mine = films.filter((f) => f.sources.some((s) => s.theater === t.id));
-  const first = !state.seeded.includes(t.id);
-  if (first) for (const f of mine) for (const s of f.sources) state.seen.films[s.id] ??= f.firstSeen;
-  alerts.push(...detect(first ? mine : mine.filter((f) => f.sources.every((s) => ready(s.id))), state.seen, ctx, first));
-  if (first && mine.length) state.seeded.push(t.id);
+  if (state.seeded.includes(t.id) || !sources.some((f) => f.theater === t.id)) continue;
+  seed(films, t.id, state.seen, now);
+  state.seeded.push(t.id);
 }
+alerts.push(...detect(films.filter((f) => f.sources.every((s) => ready(s.id))), state.seen, ctx));
 const topic = process.env.NTFY_TOPIC?.trim();
 if (process.env.TEST_ALERT === 'true') alerts.unshift({ title: 'Movie app test', message: 'Alerts are working.', click: APP_URL });
 if (topic) state.outbox = await send([...state.outbox, ...summarize(alerts, APP_URL)], topic);

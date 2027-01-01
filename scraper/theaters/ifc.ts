@@ -1,49 +1,13 @@
 import * as cheerio from 'cheerio';
-import { createHash } from 'node:crypto';
 import type { Availability, LocalTime, Screening, SourceFilm } from '../../shared/types.ts';
-import { addDays, dayNumber, weekday } from '../../shared/time.ts';
+import { addDays } from '../../shared/time.ts';
 import { getText, sleep } from '../http.ts';
 import type { Theater } from './index.ts';
+import { attrsFrom, fingerprint, openingDate, parseDate, parseTime, squash } from './text.ts';
 
 const BASE = 'https://www.ifccenter.com';
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 const slugOf = (href = '') => href.match(/\/films\/([^/?#]+)/)?.[1] ?? null;
 const eventId = (href = '') => href.match(/evtinfo=(\d+)/)?.[1] ?? null;
-
-/** "Fri Jan 1" has no year: choose the nearest one, preferring the year whose weekday agrees. */
-export function parseDate(text: string, now: LocalTime): string | null {
-  const m = text.toLowerCase().match(/(?:\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*,?\s+)?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/);
-  if (!m) return null;
-  const make = (y: number) => `${y}-${String(MONTHS.indexOf(m[2]!) + 1).padStart(2, '0')}-${m[3]!.padStart(2, '0')}`;
-  if (m[4]) return make(+m[4]);
-  const y = +now.slice(0, 4);
-  const cost = (d: string) =>
-    Math.abs(dayNumber(d) - dayNumber(now)) + (m[1] && weekday(d) !== DAYS.indexOf(m[1]) ? 200 : 0);
-  return [y - 1, y, y + 1].map(make).filter((d) => !Number.isNaN(dayNumber(d))).sort((a, b) => cost(a) - cost(b))[0] ?? null;
-}
-
-/** "at 7:00" in event blurbs omits am/pm; the theater's day runs from about 10am to midnight. */
-export function parseTime(text: string): string | null {
-  const m = text.match(/\b(\d{1,2}):(\d{2})\s*(am|pm)?/i);
-  if (!m) return null;
-  let h = +m[1]! % 12;
-  const pm = m[3] ? m[3].toLowerCase() === 'pm' : +m[1]! < 10 || +m[1]! === 12;
-  if (pm) h += 12;
-  return `${String(h).padStart(2, '0')}:${m[2]}`;
-}
-
-export function attrsFrom(text: string): string[] {
-  const has: [string, RegExp][] = [
-    ['35mm', /\b35\s?mm\b/i], ['70mm', /\b70\s?mm\b/i], ['16mm', /\b16\s?mm\b/i],
-    ['4K', /\b4K\b/i], ['IMAX', /\bimax\b/i], ['3D', /\b3-?D\b/],
-    ['Q&A', /\bQ\s?(&|and)\s?A\b/i], ['Intro', /\bintro(duction|duced)?\b/i],
-    ['Guest', /\bin[- ]person\b/i], ['Open captions', /\bopen[- ]caption/i],
-    ['Free', /\b(complimentary tickets|free (screening|admission)|for free)\b/i],
-  ];
-  return has.filter(([, re]) => re.test(text)).map(([a]) => a);
-}
 
 const availability = (label: string, url: string | null): Availability =>
   /sold\s*out/i.test(label) ? 'soldout' : /box office/i.test(label) ? 'boxoffice' : url ? 'available' : 'none';
@@ -65,7 +29,7 @@ export function parseHome(html: string): Map<string, string> {
   $('.ipe-single-container').each((_, li) =>
     add(slugOf($(li).find('.ipe-title a').attr('href')), squash($(li).children('p').text())));
   return new Map([...parts].map(([k, v]) =>
-    [k, createHash('sha1').update([...new Set(v)].sort().join('|')).digest('hex').slice(0, 12)]));
+    [k, fingerprint([...new Set(v)].sort().join('|'))]));
 }
 
 export function parseComingSoon(html: string): string[] {
@@ -151,16 +115,6 @@ export function parseFilm(html: string, slug: string, now: LocalTime): SourceFil
     opens: openingDate(squash($('p.date-time').first().text()), now) ?? screenings[0]?.start.slice(0, 10) ?? null,
     screenings,
   };
-}
-
-/** "Friday, January 8 - Saturday, January 9, 2027": only the last date carries the year. */
-export function openingDate(text: string, now: LocalTime): string | null {
-  const year = text.match(/\b(20\d{2})\b/)?.[1];
-  const first = parseDate(text.split(/\s[-–]\s/)[0]!, now);
-  if (!first || !year) return first;
-  const guess = `${year}${first.slice(4)}`;
-  const end = parseDate(text.split(/\s[-–]\s/).at(-1)!, now);
-  return end && guess > end ? `${+year - 1}${first.slice(4)}` : guess;
 }
 
 export const ifc: Theater = {

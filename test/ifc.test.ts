@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { attrsFrom, openingDate, parseComingSoon, parseDate, parseFilm, parseHome, parseTime } from '../scraper/theaters/ifc.ts';
+import { parseComingSoon, parseFilm, parseHome } from '../scraper/theaters/ifc.ts';
+import { attrsFrom, openingDate, parseDate, parseTime } from '../scraper/theaters/text.ts';
 
 const NOW = '2027-01-01T12:00';
 const page = (n: string) => readFileSync(new URL(`./fixtures/${n}.html`, import.meta.url), 'utf8');

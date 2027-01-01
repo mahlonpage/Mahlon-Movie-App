@@ -3,7 +3,7 @@ import { defaultConfig, listUrl, withDefaults } from '../shared/config.ts';
 import { evaluate, onWatchlist, personal, type Ctx } from '../shared/rules.ts';
 import type { Condition, Config, Film, Rule, Screening } from '../shared/types.ts';
 import { inWorkHours, marketHolidays } from '../shared/workhours.ts';
-import { detect, summarize, type Seen } from '../scraper/notify.ts';
+import { detect, seed, summarize, type Seen } from '../scraper/notify.ts';
 import { merge } from '../scraper/merge.ts';
 import { cleanTitle, scoreMatch } from '../scraper/tmdb.ts';
 import { parseList } from '../scraper/mdblist.ts';
@@ -62,24 +62,24 @@ describe('alerts', () => {
   const empty = (): Seen => ({ films: {}, screenings: {} });
   it('is silent at first, then never repeats', () => {
     const seen = empty();
-    expect(detect([film()], seen, ctx(), true)).toEqual([]);
-    expect(detect([film()], seen, ctx(), false)).toEqual([]);
+    seed([film()], 'ifc', seen, ctx().now);
+    expect(detect([film()], seen, ctx())).toEqual([]);
     const plusQa = film({ screenings: [...film().screenings, show('c', '2027-01-06T19:00', ['Q&A'])] });
-    expect(detect([plusQa], seen, ctx(), false)).toMatchObject([{ title: 'Special screening: Film' }]);
-    expect(detect([plusQa], seen, ctx(), false)).toEqual([]);
+    expect(detect([plusQa], seen, ctx())).toMatchObject([{ title: 'Special screening: Film' }]);
+    expect(detect([plusQa], seen, ctx())).toEqual([]);
   });
   it('announces a new watchlist film once, and ignores others', () => {
     const seen = empty();
-    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx(), false)).toMatchObject([{ title: 'On sale: Film' }]);
+    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx())).toMatchObject([{ title: 'On sale: Film' }]);
   });
   it('notices a Q&A added to an existing showtime', () => {
     const seen = empty();
-    detect([film()], seen, ctx(), true);
-    expect(detect([film({ screenings: [show('a', '2027-01-05T14:00', ['Q&A'])] })], seen, ctx(), false)).toHaveLength(1);
+    seed([film()], 'ifc', seen, ctx().now);
+    expect(detect([film({ screenings: [show('a', '2027-01-05T14:00', ['Q&A'])] })], seen, ctx())).toHaveLength(1);
   });
   it('waits for tickets, then alerts once', () => {
     const seen = empty(), none = { ...show('a', '2027-01-05T20:00'), url: null, availability: 'none' as const };
-    const check = (screenings: Screening[]) => detect([film({ screenings })], seen, ctx(), false).map((a) => a.title);
+    const check = (screenings: Screening[]) => detect([film({ screenings })], seen, ctx()).map((a) => a.title);
     expect(check([])).toEqual([]);
     expect(check([none])).toEqual([]);
     expect(check([{ ...show('q', '2027-01-06T19:00', ['Q&A']), availability: 'soldout' }])).toEqual([]);
@@ -89,8 +89,21 @@ describe('alerts', () => {
   it('does not re-announce films known before this change, but still catches later sales', () => {
     const seen: Seen = { films: { 'ifc/film': 'x', 'ifc/b': 'x' }, screenings: { a: [], b: ['70mm'] } };
     const later = film({ key: 'b', sources: [{ id: 'ifc/b', theater: 'ifc', url: 'u', title: 'B' }], screenings: [] });
-    expect(detect([film(), later], seen, ctx(), false)).toEqual([]);
-    expect(detect([{ ...later, screenings: [show('z', '2027-01-09T20:00')] }], seen, ctx(), false)).toHaveLength(1);
+    expect(detect([film(), later], seen, ctx())).toEqual([]);
+    expect(detect([{ ...later, screenings: [show('z', '2027-01-09T20:00')] }], seen, ctx())).toHaveLength(1);
+  });
+  it('takes a new theater in silently, then alerts when a film reaches a second theater', () => {
+    const seen = empty(), at = (theater: string, id: string): Screening => ({ ...show(id, '2027-01-08T20:00', ['35mm']), theater });
+    const src = (t: string) => ({ id: `${t}/film`, theater: t, url: t, title: 'Film' });
+    seed([film()], 'ifc', seen, ctx().now);
+    const two = film({ sources: [...film().sources, src('metrograph')], screenings: [...film().screenings, at('metrograph', 'm')] });
+    const silent = structuredClone(seen);
+    seed([two], 'metrograph', silent, ctx().now);
+    expect(detect([two], silent, ctx())).toEqual([]);
+    const loud = detect([two], seen, ctx());
+    expect(loud).toMatchObject([{ title: 'On sale: Film' }]);
+    expect(loud[0]!.message).toContain('Metrograph · Fri, Jan 8');
+    expect(detect([two], seen, ctx())).toEqual([]);
   });
   it('combines more than five', () => {
     expect(summarize(Array(6).fill({ title: 't', message: '' }))).toHaveLength(1);

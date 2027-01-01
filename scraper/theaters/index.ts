@@ -1,5 +1,8 @@
 import type { LocalTime, SourceFilm } from '../../shared/types.ts';
+import { filmforum } from './filmforum.ts';
 import { ifc } from './ifc.ts';
+import { metrograph } from './metrograph.ts';
+import { paris } from './paris.ts';
 
 export type PageCache = Record<string, { sign: string; fetchedAt: string; film: SourceFilm }>;
 
@@ -11,4 +14,4 @@ export interface Theater {
   fetch(cache: PageCache, now: LocalTime): Promise<PageCache>;
 }
 
-export const theaters: Theater[] = [ifc];
+export const theaters: Theater[] = [ifc, filmforum, metrograph, paris];

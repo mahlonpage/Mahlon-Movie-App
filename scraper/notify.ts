@@ -13,39 +13,58 @@ export interface Seen {
 }
 export interface Alert { title: string; message: string; click?: string; attach?: string }
 
-const SPECIAL = ['Q&A', 'Intro', 'Guest', 'Special event', '35mm', '70mm', '16mm', 'IMAX', '3D'];
+const SPECIAL = ['Q&A', 'Intro', 'Guest', 'Special event', '35mm', '70mm', '16mm', 'IMAX', '3D', 'Live music'];
 
 const when = (start: string) => new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
 }).format(new Date(start + 'Z'));
 
+/** State saved before onSale existed: films with a known screening already had tickets. */
+const onSaleOf = (films: Film[], seen: Seen, now: string) => (seen.onSale ??= Object.fromEntries(films
+  .flatMap((f) => f.sources.filter((s) => f.screenings.some((x) => x.theater === s.theater && x.id in seen.screenings))
+    .map((s) => [s.id, now]))));
+
+const onSaleNow = (f: Film, now: string) => f.screenings.filter((s) => s.start >= now && s.availability === 'available');
+
+/** Notes everything a newly added theater already has, without announcing it. */
+export function seed(films: Film[], theater: string, seen: Seen, now: string): void {
+  const onSale = onSaleOf(films, seen, now);
+  for (const f of films) {
+    const shows = onSaleNow(f, now).filter((s) => s.theater === theater);
+    for (const s of f.sources.filter((x) => x.theater === theater)) {
+      seen.films[s.id] ??= f.firstSeen;
+      if (shows.length) onSale[s.id] ??= now;
+    }
+    for (const s of shows) seen.screenings[s.id] = s.attrs;
+  }
+}
+
 /**
  * Compares films with `seen`, updates it, and returns alerts for changes that match an alert rule.
  * Only screenings with tickets on sale online count; anything else waits until it can be bought.
  */
-export function detect(films: Film[], seen: Seen, ctx: Ctx, silent: boolean): Alert[] {
+export function detect(films: Film[], seen: Seen, ctx: Ctx): Alert[] {
   const alerts: Alert[] = [];
-  // State saved before onSale existed: films with a known screening already had tickets.
-  const onSale = (seen.onSale ??= Object.fromEntries(films
-    .filter((f) => f.screenings.some((s) => s.id in seen.screenings))
-    .flatMap((f) => f.sources.map((s) => [s.id, ctx.now]))));
+  const onSale = onSaleOf(films, seen, ctx.now);
   const rules = ctx.config.rules.filter((r) => r.enabled && r.action.type === 'alert');
   for (const f of films) {
-    const upcoming = f.screenings.filter((s) => s.start >= ctx.now && s.availability === 'available');
-    const firstTickets = upcoming.length > 0 && f.sources.every((s) => !(s.id in onSale));
+    const upcoming = onSaleNow(f, ctx.now);
+    // Each theater's run counts: a film back at a second theater is another chance to go.
+    const known = new Set(f.sources.filter((s) => s.id in onSale).map((s) => s.theater));
+    const firstTickets = upcoming.filter((s) => !known.has(s.theater));
     const added = upcoming.filter((s) => !(s.id in seen.screenings));
     const special = upcoming.filter((s) =>
       s.attrs.some((a) => SPECIAL.includes(a) && !seen.screenings[s.id]?.includes(a)));
 
     for (const s of f.sources) seen.films[s.id] ??= ctx.now;
-    if (upcoming.length) for (const s of f.sources) onSale[s.id] ??= ctx.now;
+    for (const s of f.sources) if (upcoming.some((x) => x.theater === s.theater)) onSale[s.id] ??= ctx.now;
     for (const s of upcoming) seen.screenings[s.id] = s.attrs;
-    if (silent || ctx.config.hiddenFilms.includes(f.key)) continue;
+    if (ctx.config.hiddenFilms.includes(f.key)) continue;
 
     const hits = rules.flatMap((r) => {
       const on: Trigger[] = r.action.type === 'alert' ? r.action.on : [];
       const pick = (list: typeof upcoming) => list.filter((s) => matches(r, f, s, ctx));
-      if (on.includes('film') && firstTickets && pick(upcoming).length) return [{ r, kind: 'On sale', shows: pick(upcoming) }];
+      if (on.includes('film') && pick(firstTickets).length) return [{ r, kind: 'On sale', shows: pick(firstTickets) }];
       if (on.includes('special') && pick(special).length) return [{ r, kind: 'Special screening', shows: pick(special) }];
       if (on.includes('screening') && pick(added).length) return [{ r, kind: 'New showtimes', shows: pick(added) }];
       return [];
@@ -53,7 +72,7 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx, silent: boolean): Al
     if (!hits.length) continue;
     const { kind, shows } = hits[0]!;
     const first = shows[0]!;
-    const place = THEATERS.find((t) => t.id === first.theater)?.name ?? '';
+    const place = [...new Set(shows.map((s) => s.theater))].map((id) => THEATERS.find((t) => t.id === id)?.name ?? id).join(' and ');
     const tags = attrsOf(f, first);
     alerts.push({
       title: `${kind}: ${f.title}`,
@@ -63,7 +82,7 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx, silent: boolean): Al
         first.note ?? tags.join(' · '),
         `Matched: ${hits.map((h) => h.r.name).join(', ')}`,
       ].filter(Boolean).join('\n'),
-      click: shows.length === 1 && first.url ? first.url : f.sources[0]?.url,
+      click: shows.length === 1 && first.url ? first.url : f.sources.find((s) => s.theater === first.theater)?.url,
       attach: f.poster ?? undefined,
     });
   }

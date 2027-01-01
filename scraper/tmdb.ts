@@ -36,6 +36,15 @@ export function cleanTitle(t: string): string {
     .trim() || t;
 }
 
+/** Shorter forms to try when a title finds nothing: theaters add presenters, series, editions and second titles. */
+export function simplerTitles(title: string): string[] {
+  const t = cleanTitle(title);
+  const bare = t.replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/[:,]?\s+((the|director.s)\s+)?(final|extended|theatrical|redux)(\s+(cut|version))?$/i, '').trim();
+  const shown = bare.replace(/^.+?\s(presents|selects)\b:?\s+/i, '');
+  const [before, after] = shown.includes(': ') ? [shown.slice(0, shown.indexOf(': ')), shown.slice(shown.indexOf(': ') + 2)] : [];
+  return [...new Set([bare, shown, after, before])].filter((x): x is string => !!x && x !== t);
+}
+
 const surnames = (s: string) => s.split(/,|&|\/|\band\b/i).map((n) => fold(n).split(' ').at(-1)!).filter(Boolean);
 
 /** Higher is surer; 4 is accepted, 6 is trusted without a flag. */
@@ -94,7 +103,14 @@ export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch
   const none: TmdbMatch = { id: null, uncertain: false, checkedAt: new Date().toISOString() };
   if (override === 0) return none;
   if (override) return toMatch(await details(override), false);
+  for (const title of [f.title, ...simplerTitles(f.title)]) {
+    const found = await search({ ...f, title });
+    if (found) return found;
+  }
+  return none;
+}
 
+async function search(f: SourceFilm): Promise<TmdbMatch | null> {
   const query = cleanTitle(f.title);
   const searches = [api('/search/movie', { query })];
   if (f.year) searches.push(api('/search/movie', { query, primary_release_year: String(f.year) }));
@@ -114,5 +130,5 @@ export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch
     });
     if (!best || n > best.n) best = { d, n };
   }
-  return best && best.n >= 4 ? toMatch(best.d, best.n < 6) : none;
+  return best && best.n >= 4 ? toMatch(best.d, best.n < 6) : null;
 }

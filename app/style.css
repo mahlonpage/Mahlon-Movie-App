@@ -2,6 +2,7 @@
   color-scheme: dark;
   --bg: #111214; --panel: #1b1d21; --line: #30333a; --text: #f1f1ee; --muted: #a3a7af;
   --accent: #ffc53d; --green: #4fd07a; --bad: #ff8a7a;
+  --ifc: #6db7ff; --filmforum: #ff9f66; --metrograph: #f08fd0; --paris: #b9a5ff;
   font: 16px/1.4 system-ui, -apple-system, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -55,7 +56,7 @@ details { font-size: .9rem; } details ol { padding: 8px 0 0 20px; display: grid;
 .poster.still img { object-fit: contain; }
 .score { position: absolute; top: 6px; right: 6px; min-width: 32px; padding: 3px 7px; text-align: center; background: var(--accent); color: #17130a; border-radius: 6px; }
 .flag { position: absolute; left: 0; bottom: 0; padding: 3px 8px; background: var(--green); color: #07180d; font-size: .75rem; font-weight: 700; border-radius: 0 6px 0 0; }
-.sub { display: flex; gap: 8px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); }
+.sub { display: flex; gap: 0 8px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); }
 .when { color: var(--text); } .lb { color: var(--green); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .tags i, .times i { font-style: normal; font-size: .72rem; font-weight: 600; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
@@ -95,8 +96,18 @@ fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: .9rem; color:
 .agenda { margin-bottom: 26px; }
 .agenda ul { list-style: none; padding: 0; margin-top: 6px; }
 .slot { display: grid; grid-template-columns: 76px 44px 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.slot > b { font-variant-numeric: tabular-nums; }
-.slot .thumb { width: 44px; height: 66px; border-radius: 4px; overflow: hidden; background: var(--panel); }
-.slot .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slot .what { display: grid; gap: 2px; min-width: 0; } .slot strong { line-height: 1.2; overflow-wrap: anywhere; }
-.slot .pts { color: var(--accent); }
+.slot > b { font-variant-numeric: tabular-nums; } .slot > b:first-child { font-size: .9rem; white-space: nowrap; }
+
+.t-ifc { --t: var(--ifc); } .t-filmforum { --t: var(--filmforum); } .t-metrograph { --t: var(--metrograph); } .t-paris { --t: var(--paris); }
+.place { color: var(--t, var(--text)); font-weight: 600; white-space: nowrap; }
+.strip [class^=t-] { color: var(--t); } .strip [class^=t-][aria-pressed=true] { background: var(--t); border-color: var(--t); color: var(--bg); }
+.strip .rule { flex: none; width: 1px; margin: 6px 2px; background: var(--line); }
+.group { margin-bottom: 34px; } .group h2 { color: var(--t); margin-bottom: 12px; } .group small { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.agenda h3 { color: var(--t); margin: 16px 0 0; }
+.run { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.run > button { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; width: 100%; }
+.thumb { width: 44px; height: 66px; border-radius: 4px; overflow: hidden; background: var(--panel); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.what { display: grid; gap: 2px; min-width: 0; } .what strong { line-height: 1.2; overflow-wrap: anywhere; }
+.pts { color: var(--accent); }
+.at { display: grid; gap: 6px; } .at + .at { margin-top: 6px; }

@@ -1,8 +1,14 @@
 import type { Config } from './types.ts';
 
-export const THEATERS = [{ id: 'ifc', name: 'IFC Center' }];
+/** `short` is for tight spaces, where each theater also has its own color (`.t-<id>` in style.css). */
+export const THEATERS = [
+  { id: 'ifc', name: 'IFC Center', short: 'IFC' },
+  { id: 'filmforum', name: 'Film Forum', short: 'Film Forum' },
+  { id: 'metrograph', name: 'Metrograph', short: 'Metrograph' },
+  { id: 'paris', name: 'Paris Theater', short: 'Paris' },
+];
 
-export const ATTRS = ['35mm', '70mm', '16mm', '4K', 'IMAX', '3D', 'Q&A', 'Intro', 'Guest', 'Open captions', 'Free', 'Special event'];
+export const ATTRS = ['35mm', '70mm', '16mm', '4K', 'IMAX', '3D', 'Q&A', 'Intro', 'Guest', 'Live music', 'Atmos', 'Open captions', 'Free', 'Special event'];
 
 export const defaultConfig: Config = {
   rules: [
@@ -22,7 +28,7 @@ export const defaultConfig: Config = {
   watchlistUrl: 'https://mdblist.com/lists/mahlonpage/external/170840',
   letterboxdUser: 'mahlonpage',
   devices: [],
-  theaters: { ifc: { enabled: true, everyMinutes: 15 } },
+  theaters: Object.fromEntries(THEATERS.map((t) => [t.id, { enabled: true, everyMinutes: 15 }])),
   hiddenFilms: [],
   matches: {},
 };

@@ -1,0 +1,826 @@
+{
+ "businessDate": "2027-01-04",
+ "showtimes": [
+  {
+   "id": "2001-3433",
+   "schedule": {
+    "businessDate": "2027-01-04",
+    "startsAt": "2027-01-04T11:45:00-05:00",
+    "endsAt": "2027-01-04T13:44:00-05:00",
+    "filmStartsAt": "2027-01-04T11:45:00-05:00",
+    "filmEndsAt": "2027-01-04T13:44:00-05:00",
+    "inSeatItemDelivery": null
+   },
+   "isSoldOut": false,
+   "seatLayoutId": "2001-1-4",
+   "filmId": "HO00001597",
+   "siteId": "2001",
+   "screenId": "2001-1",
+   "areaCategories": [
+    {
+     "areaCategoryId": "2001-0000000001",
+     "isAllocatedSeating": true
+    }
+   ],
+   "attributeIds": [
+    "0000000006"
+   ],
+   "isAllocatedSeating": true,
+   "requires3dGlasses": false,
+   "eventId": null,
+   "restrictions": [],
+   "filmAdvanceBookingRuleId": null
+  },
+  {
+   "id": "2001-3434",
+   "schedule": {
+    "businessDate": "2027-01-04",
+    "startsAt": "2027-01-04T14:40:00-05:00",
+    "endsAt": "2027-01-04T17:20:00-05:00",
+    "filmStartsAt": "2027-01-04T14:40:00-05:00",
+    "filmEndsAt": "2027-01-04T17:20:00-05:00",
+    "inSeatItemDelivery": null
+   },
+   "isSoldOut": false,
+   "seatLayoutId": "2001-1-4",
+   "filmId": "HO00001543",
+   "siteId": "2001",
+   "screenId": "2001-1",
+   "areaCategories": [
+    {
+     "areaCategoryId": "2001-0000000001",
+     "isAllocatedSeating": true
+    }
+   ],
+   "attributeIds": [
+    "0000000006"
+   ],
+   "isAllocatedSeating": true,
+   "requires3dGlasses": false,
+   "eventId": null,
+   "restrictions": [],
+   "filmAdvanceBookingRuleId": null
+  },
+  {
+   "id": "2001-3405",
+   "schedule": {
+    "businessDate": "2027-01-04",
+    "startsAt": "2027-01-04T18:30:00-05:00",
+    "endsAt": "2027-01-04T21:14:00-05:00",
+    "filmStartsAt": "2027-01-04T18:30:00-05:00",
+    "filmEndsAt": "2027-01-04T21:14:00-05:00",
+    "inSeatItemDelivery": null
+   },
+   "isSoldOut": false,
+   "seatLayoutId": "2001-1-4",
+   "filmId": "HO00001542",
+   "siteId": "2001",
+   "screenId": "2001-1",
+   "areaCategories": [
+    {
+     "areaCategoryId": "2001-0000000001",
+     "isAllocatedSeating": true
+    }
+   ],
+   "attributeIds": [
+    "0000000001",
+    "0000000010"
+   ],
+   "isAllocatedSeating": true,
+   "requires3dGlasses": false,
+   "eventId": null,
+   "restrictions": [],
+   "filmAdvanceBookingRuleId": null
+  }
+ ],
+ "relatedData": {
+  "films": [
+   {
+    "id": "HO00001542",
+    "title": {
+     "text": "Possible Love",
+     "translations": []
+    },
+    "synopsis": {
+     "text": "Four strangers' paths cross by chance, leading to complex emotional entanglements that challenge their existing relationships and force them to confront uncomfortable truths about love and commitment.",
+     "translations": []
+    },
+    "shortSynopsis": {
+     "text": "Four strangers' paths cross by chance, leading to complex emotional entanglements that challenge their existing relationships.",
+     "translations": []
+    },
+    "censorRatingId": "HO00000006",
+    "censorRatingNote": {
+     "text": "for language, some sexuality and nudity.",
+     "translations": []
+    },
+    "releaseDate": "2026-10-23",
+    "runtimeInMinutes": 164,
+    "trailers": [
+     {
+      "provider": "External",
+      "uri": "https://www.youtube.com/watch?v=zd3qXH9qN70"
+     }
+    ],
+    "trailerUrl": "https://www.youtube.com/watch?v=zd3qXH9qN70",
+    "displayPriority": 50,
+    "castAndCrew": [
+     {
+      "castAndCrewMemberId": "0000003243",
+      "roles": [
+       "Director"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003527",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003528",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003529",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003530",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003531",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003532",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003533",
+      "roles": [
+       "Producer"
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "castAndCrewMemberId": "HO00003527"
+     },
+     {
+      "castAndCrewMemberId": "HO00003528"
+     },
+     {
+      "castAndCrewMemberId": "HO00003529"
+     },
+     {
+      "castAndCrewMemberId": "HO00003530"
+     }
+    ],
+    "directors": [
+     {
+      "castAndCrewMemberId": "0000003243"
+     }
+    ],
+    "producers": [
+     {
+      "castAndCrewMemberId": "HO00003531"
+     },
+     {
+      "castAndCrewMemberId": "HO00003532"
+     },
+     {
+      "castAndCrewMemberId": "HO00003533"
+     }
+    ],
+    "genreIds": [
+     "0000000007"
+    ],
+    "externalIds": {
+     "moviexchangeReleaseId": "e97d6b22-daab-4ef0-8701-e34f8746bcf3",
+     "corporateId": null
+    },
+    "hopk": "HO00001542",
+    "hoCode": "F000002214",
+    "eventId": null,
+    "distributorName": "Netflix"
+   },
+   {
+    "id": "HO00001543",
+    "title": {
+     "text": "La Bola Negra",
+     "translations": []
+    },
+    "synopsis": {
+     "text": "Explores what it means to be gay throughout different eras, focusing on \"three existences\" that are connected through themes of sexuality, desire, pain, and inheritance.",
+     "translations": []
+    },
+    "shortSynopsis": {
+     "text": "Explores what it means to be gay throughout different eras, focusing on \"three existences\" that are connected through themes of sexuality, desire, pain, and inheritance.",
+     "translations": []
+    },
+    "censorRatingId": "HO00000006",
+    "censorRatingNote": {
+     "text": "for violence/bloody images, graphic nudity, sexual content and language.",
+     "translations": []
+    },
+    "releaseDate": "2026-11-06",
+    "runtimeInMinutes": 160,
+    "trailers": [],
+    "trailerUrl": null,
+    "displayPriority": 50,
+    "castAndCrew": [
+     {
+      "castAndCrewMemberId": "0000001260",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00002799",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003355",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003534",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003535",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003536",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003537",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003538",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003539",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003540",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003541",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003542",
+      "roles": [
+       "Director",
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00003543",
+      "roles": [
+       "Director",
+       "Producer"
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "castAndCrewMemberId": "0000001260"
+     },
+     {
+      "castAndCrewMemberId": "HO00002799"
+     },
+     {
+      "castAndCrewMemberId": "HO00003355"
+     },
+     {
+      "castAndCrewMemberId": "HO00003534"
+     },
+     {
+      "castAndCrewMemberId": "HO00003535"
+     },
+     {
+      "castAndCrewMemberId": "HO00003536"
+     },
+     {
+      "castAndCrewMemberId": "HO00003537"
+     },
+     {
+      "castAndCrewMemberId": "HO00003538"
+     },
+     {
+      "castAndCrewMemberId": "HO00003539"
+     },
+     {
+      "castAndCrewMemberId": "HO00003540"
+     },
+     {
+      "castAndCrewMemberId": "HO00003541"
+     }
+    ],
+    "directors": [
+     {
+      "castAndCrewMemberId": "HO00003542"
+     },
+     {
+      "castAndCrewMemberId": "HO00003543"
+     }
+    ],
+    "producers": [
+     {
+      "castAndCrewMemberId": "HO00003542"
+     },
+     {
+      "castAndCrewMemberId": "HO00003543"
+     }
+    ],
+    "genreIds": [
+     "0000000007"
+    ],
+    "externalIds": {
+     "moviexchangeReleaseId": null,
+     "corporateId": null
+    },
+    "hopk": "HO00001543",
+    "hoCode": "F000002215",
+    "eventId": null,
+    "distributorName": "Netflix"
+   },
+   {
+    "id": "HO00001597",
+    "title": {
+     "text": "Ray Gunn",
+     "translations": []
+    },
+    "synopsis": {
+     "text": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder, and a multimedia star named Venus Nova.",
+     "translations": []
+    },
+    "shortSynopsis": {
+     "text": "Follows Raymund Gunn, the last human private detective, in a futuristic world inhabited by humans and aliens.",
+     "translations": []
+    },
+    "censorRatingId": "HO00000002",
+    "censorRatingNote": {
+     "text": "for violence, action, language, some suggestive material and thematic elements.",
+     "translations": []
+    },
+    "releaseDate": "2026-12-04",
+    "runtimeInMinutes": 119,
+    "trailers": [],
+    "trailerUrl": null,
+    "displayPriority": 50,
+    "castAndCrew": [
+     {
+      "castAndCrewMemberId": "0000000003",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000000807",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000001263",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000001264",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000001405",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000003323",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000003324",
+      "roles": [
+       "Actor"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000003325",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "0000003326",
+      "roles": [
+       "Producer"
+      ]
+     },
+     {
+      "castAndCrewMemberId": "HO00001734",
+      "roles": [
+       "Director",
+       "Producer"
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "castAndCrewMemberId": "0000000003"
+     },
+     {
+      "castAndCrewMemberId": "0000000807"
+     },
+     {
+      "castAndCrewMemberId": "0000001405"
+     },
+     {
+      "castAndCrewMemberId": "0000003323"
+     },
+     {
+      "castAndCrewMemberId": "0000003324"
+     }
+    ],
+    "directors": [
+     {
+      "castAndCrewMemberId": "HO00001734"
+     }
+    ],
+    "producers": [
+     {
+      "castAndCrewMemberId": "0000001263"
+     },
+     {
+      "castAndCrewMemberId": "0000001264"
+     },
+     {
+      "castAndCrewMemberId": "0000003325"
+     },
+     {
+      "castAndCrewMemberId": "0000003326"
+     },
+     {
+      "castAndCrewMemberId": "HO00001734"
+     }
+    ],
+    "genreIds": [
+     "0000000002",
+     "0000000003"
+    ],
+    "externalIds": {
+     "moviexchangeReleaseId": null,
+     "corporateId": null
+    },
+    "hopk": "HO00001597",
+    "hoCode": "F000002292",
+    "eventId": null,
+    "distributorName": "Netflix"
+   }
+  ],
+  "castAndCrew": [
+   {
+    "id": "0000003243",
+    "name": {
+     "givenName": "Lee",
+     "familyName": "Chang-dong",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003527",
+    "name": {
+     "givenName": "Cho",
+     "familyName": "Yeo-jeong",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003528",
+    "name": {
+     "givenName": "Jeon",
+     "familyName": "Do-yeon",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003529",
+    "name": {
+     "givenName": "Zo",
+     "familyName": "In-Sung",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003530",
+    "name": {
+     "givenName": "Sul",
+     "familyName": "Kyung-Gu",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003531",
+    "name": {
+     "givenName": "Lee",
+     "familyName": "Joon-dong",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003532",
+    "name": {
+     "givenName": "David",
+     "familyName": "Levine",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003533",
+    "name": {
+     "givenName": "Chadwick",
+     "familyName": "Prichard",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000001260",
+    "name": {
+     "givenName": "Miguel",
+     "familyName": "Bernardeau",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00002799",
+    "name": {
+     "givenName": "Glenn",
+     "familyName": "Close",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003355",
+    "name": {
+     "givenName": "Lorenzo",
+     "familyName": "Zurzolo",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003534",
+    "name": {
+     "givenName": "Pen\u00e9lope",
+     "familyName": "Cruz",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003535",
+    "name": {
+     "givenName": "Julio",
+     "familyName": "Torres",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003536",
+    "name": {
+     "givenName": "Antonio",
+     "familyName": "de la Torre",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003537",
+    "name": {
+     "givenName": "Lola",
+     "familyName": "Due\u00f1as",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003538",
+    "name": {
+     "givenName": "Guitarricadelafuente",
+     "familyName": " ",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003539",
+    "name": {
+     "givenName": "Carlos",
+     "familyName": "Gonz\u00e1lez",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003540",
+    "name": {
+     "givenName": "Milo",
+     "familyName": "Quifes",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003541",
+    "name": {
+     "givenName": "Natalia",
+     "familyName": "de Molina",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003542",
+    "name": {
+     "givenName": "Javier",
+     "familyName": "Ambrossi",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00003543",
+    "name": {
+     "givenName": "Javier",
+     "familyName": "Calvo",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000000003",
+    "name": {
+     "givenName": "Scarlett ",
+     "familyName": "Johansson",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000000807",
+    "name": {
+     "givenName": "Tom",
+     "familyName": "Waits",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000001263",
+    "name": {
+     "givenName": "David",
+     "familyName": "Ellison",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000001264",
+    "name": {
+     "givenName": "Dana",
+     "familyName": "Goldberg",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000001405",
+    "name": {
+     "givenName": "Sam",
+     "familyName": "Rockwell",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000003323",
+    "name": {
+     "givenName": "John",
+     "familyName": "Ratzenberger",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000003324",
+    "name": {
+     "givenName": "Jamie",
+     "familyName": "Costa",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000003325",
+    "name": {
+     "givenName": "Lisa",
+     "familyName": "Beroud",
+     "middleName": null
+    }
+   },
+   {
+    "id": "0000003326",
+    "name": {
+     "givenName": "John",
+     "familyName": "Lasseter",
+     "middleName": null
+    }
+   },
+   {
+    "id": "HO00001734",
+    "name": {
+     "givenName": "Brad",
+     "familyName": "Bird",
+     "middleName": null
+    }
+   }
+  ],
+  "attributes": [
+   {
+    "id": "0000000006",
+    "name": {
+     "text": "Open Captioning",
+     "translations": []
+    },
+    "shortName": {
+     "text": "OC",
+     "translations": []
+    },
+    "description": null,
+    "importantMessage": null,
+    "displayPriority": 100,
+    "isPromoted": true
+   },
+   {
+    "id": "0000000001",
+    "name": {
+     "text": "35MM Film",
+     "translations": []
+    },
+    "shortName": {
+     "text": "35MM",
+     "translations": []
+    },
+    "description": null,
+    "importantMessage": null,
+    "displayPriority": 100,
+    "isPromoted": false
+   },
+   {
+    "id": "0000000010",
+    "name": {
+     "text": "Q&A",
+     "translations": []
+    },
+    "shortName": {
+     "text": "Q&A",
+     "translations": []
+    },
+    "description": null,
+    "importantMessage": null,
+    "displayPriority": 100,
+    "isPromoted": true
+   }
+  ]
+ }
+}

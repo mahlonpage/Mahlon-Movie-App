@@ -4,6 +4,11 @@ import { cleanTitle, type TmdbMatch } from './tmdb.ts';
 
 export const sourceId = (f: SourceFilm) => `${f.theater}/${f.slug}`;
 
+/** "Redux" or "Director's Final Cut": TMDB files every cut under one film, so the cut becomes a tag. */
+export const versionOf = (title: string): string | null =>
+  title.match(/\b(redux|(?:the\s+)?(?:director.s\s+)?(?:final|extended|theatrical)\s+(?:cut|version))\)?$/i)?.[1]!
+    ?.replace(/^the\s+/i, '').replace(/^./, (c) => c.toUpperCase()) ?? null;
+
 /** Turns theater pages into films, joining pages that are the same movie. */
 export function merge(
   sources: SourceFilm[],
@@ -11,7 +16,9 @@ export function merge(
   firstSeen: (id: string, f: SourceFilm) => LocalTime,
 ): Film[] {
   const groups = new Map<string, SourceFilm[]>();
-  for (const f of sources) {
+  for (const source of sources) {
+    const version = versionOf(source.title);
+    const f = version && !source.attrs.includes(version) ? { ...source, attrs: [...source.attrs, version] } : source;
     const m = tmdb[sourceId(f)];
     const key = m?.id ? `tmdb:${m.id}` : `title:${fold(cleanTitle(f.title))}`;
     groups.set(key, [...(groups.get(key) ?? []), f]);
@@ -21,13 +28,15 @@ export function merge(
     group.sort((a, b) => a.title.length - b.title.length);
     const f = group[0]!;
     const m = tmdb[sourceId(f)];
+    // Theaters differ in what they say about a film; take the first that says it.
+    const any = <K extends keyof SourceFilm>(k: K) => group.find((g) => g[k])?.[k] ?? null;
     return {
       key, tmdbId: m?.id ?? null, uncertain: group.some((g) => tmdb[sourceId(g)]?.uncertain),
       title: m?.title ?? cleanTitle(f.title),
-      director: f.director ?? m?.director ?? null,
-      year: m?.year ?? f.year, runtime: f.runtime ?? m?.runtime ?? null,
-      country: f.country, cast: f.cast, description: f.description || m?.overview || '',
-      poster: m?.poster ?? f.image, still: !m?.poster,
+      director: m?.director ?? any('director'),
+      year: m?.year ?? any('year'), runtime: any('runtime') ?? m?.runtime ?? null,
+      country: any('country'), cast: any('cast'), description: any('description') || m?.overview || '',
+      poster: m?.poster ?? any('image'), still: !m?.poster,
       rating: m?.rating ?? null, wide: m?.wide ?? false,
       // A tag belongs to the film only if every version has it; otherwise it stays on its own screenings.
       attrs: f.attrs.filter((a) => group.every((g) => g.attrs.includes(a))),
