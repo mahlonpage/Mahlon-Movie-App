@@ -230,6 +230,25 @@
     "type": "score",
     "points": 10
    }
+  },
+  {
+   "id": "alert-every",
+   "name": "Every new film",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "any",
+     "op": "is",
+     "value": null
+    }
+   ],
+   "action": {
+    "type": "alert",
+    "on": [
+     "film"
+    ]
+   }
   }
  ],
  "workHours": "dim",
