@@ -10,6 +10,7 @@ on:
       test_alert: { description: Send a test notification, type: boolean, default: false }
 permissions:
   contents: write
+  actions: read
 concurrency: { group: update, cancel-in-progress: false }
 jobs:
   update:
@@ -37,6 +38,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST_ALERT: ${{ inputs.test_alert }}
           APP_URL: https://mahlonpage.github.io/Mahlon-Movie-App/
+          RUNS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Save
         working-directory: data
         run: |
@@ -48,3 +50,15 @@ jobs:
             git pull --rebase origin data
           done
           exit 1
+      # The script reports sources that fail. This covers the run itself crashing; once per streak, not every run.
+      - name: Alert if this run crashed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          previous=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion' || true)
+          if [ -z "$NTFY_TOPIC" ] || [ "$previous" = failure ]; then exit 0; fi
+          curl -sS --fail --retry 3 -o /dev/null -H 'Title: Movie app problem: update crashed' -H "Click: $RUN_URL" \
+            -d 'The last update did not finish. Tap to see the log.' "https://ntfy.sh/$NTFY_TOPIC"

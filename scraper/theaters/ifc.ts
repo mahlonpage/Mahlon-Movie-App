@@ -195,6 +195,8 @@ export const ifc: Theater = {
       }
     }
     if (failures > slugs.size / 2) throw new Error(`${failures} of ${slugs.size} IFC film pages failed`);
+    if (!Object.values(next).some((c) => c.film.screenings.some((s) => s.start >= now)))
+      throw new Error('IFC film pages listed no showtimes; their layout may have changed');
     for (const [k, c] of Object.entries(next)) {
       const last = c.film.screenings.at(-1)?.start.slice(0, 10) ?? c.film.opens;
       if (last && last < addDays(today, -1) && !home.has(k) && !soon.includes(k)) delete next[k];

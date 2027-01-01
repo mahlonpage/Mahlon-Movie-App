@@ -1,7 +1,7 @@
 import type { SourceFilm } from '../shared/types.ts';
 import { dayNumber } from '../shared/time.ts';
 import { fold } from '../shared/letterboxd.ts';
-import { get } from './http.ts';
+import { get, HttpError } from './http.ts';
 
 export interface TmdbMatch {
   id: number | null;
@@ -66,6 +66,14 @@ function isWide(d: any): boolean {
   const today = Date.now() / 86_400_000;
   const recent = us.some((r: any) => r.type === 3 && Math.abs(today - dayNumber(r.release_date)) < 150);
   return recent && (d.budget >= 15_000_000 || d.popularity >= 15);
+}
+
+/** Returns what is wrong with TMDB, or null. */
+export async function checkTmdb(): Promise<string | null> {
+  if (!hasTmdb) return 'The TMDB_API_KEY secret is not set.';
+  try { await api('/configuration'); return null; } catch (e) {
+    return e instanceof HttpError && e.status === 401 ? 'TMDB refused the TMDB_API_KEY secret.' : (e as Error).message;
+  }
 }
 
 const details = (id: number) => api(`/movie/${id}`, { append_to_response: 'credits,release_dates,alternative_titles' });

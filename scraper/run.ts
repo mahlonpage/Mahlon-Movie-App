@@ -5,12 +5,12 @@ import { withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
 import { addDays, nyNow } from '../shared/time.ts';
 import { updateLists } from './mdblist.ts';
+import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
 import { detect, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
-import { hasTmdb, match, type TmdbMatch } from './tmdb.ts';
+import { checkTmdb, hasTmdb, match, type TmdbMatch } from './tmdb.ts';
 
-interface Status { checkedAt: string | null; error: string | null; failingSince: string | null; warned: boolean }
 interface State {
   pages: Record<string, PageCache>;
   tmdb: Record<string, TmdbMatch & { override?: number }>;
@@ -25,6 +25,7 @@ interface State {
 
 const DIR = process.env.DATA_DIR ?? '.data';
 const APP_URL = process.env.APP_URL;
+const RUNS_URL = process.env.RUNS_URL;
 mkdirSync(DIR, { recursive: true });
 const load = <T>(name: string): T | null => {
   const p = join(DIR, name);
@@ -44,17 +45,8 @@ const state: State = {
 const now = nyNow();
 const alerts: Alert[] = [];
 
-function report(id: string, name: string, error: string | null, ok: boolean) {
-  const s = (state.status[id] ??= { checkedAt: null, error: null, failingSince: null, warned: false });
-  s.error = error;
-  if (ok) { s.checkedAt = new Date().toISOString(); s.failingSince = null; s.warned = false; return; }
-  console.warn(`${name}: ${error}`);
-  s.failingSince ??= new Date().toISOString();
-  if (!s.warned && hoursSince(s.failingSince) >= 24) {
-    s.warned = true;
-    alerts.push({ title: `${name} has not updated for a day`, message: error ?? '', click: APP_URL });
-  }
-}
+const check = (id: string, name: string, error: string | null, graceHours: number, okAt?: string) =>
+  alerts.push(...report(state.status, id, name, error, { graceHours, okAt, click: RUNS_URL ?? APP_URL }));
 
 // 1. Theaters. A few minutes of slack, because GitHub's timer drifts.
 const active = theaters.filter((t) => config.theaters[t.id]?.enabled);
@@ -62,16 +54,15 @@ for (const t of active) {
   if (hoursSince(state.status[t.id]?.checkedAt) * 60 < config.theaters[t.id]!.everyMinutes - 5) continue;
   try {
     state.pages[t.id] = await t.fetch(state.pages[t.id] ?? {}, now);
-    report(t.id, t.name, null, true);
+    check(t.id, t.name, null, 6);
   } catch (e) {
-    report(t.id, t.name, (e as Error).message, false);
+    check(t.id, t.name, (e as Error).message, 6);
   }
 }
 const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map((p) => p.film));
 
 // 2. TMDB matches: weekly when matched, daily when not, at once when you correct one.
-if (!hasTmdb) console.warn('TMDB_API_KEY is not set: no posters or list matching');
-else for (const f of sources) {
+if (hasTmdb) for (const f of sources) {
   const id = sourceId(f), old = state.tmdb[id], override = config.matches[id];
   if (old && old.override === override && (!old.id || old.rating !== undefined) && hoursSince(old.checkedAt) < (old.id ? 168 : 24)) continue;
   try {
@@ -79,9 +70,13 @@ else for (const f of sources) {
   } catch (e) { console.warn(`tmdb ${id}: ${(e as Error).message}`); }
 }
 
+check('tmdb', 'TMDB', await checkTmdb(), 6);
+
 // 3. Lists from MDBList, daily. My Letterboxd export is uploaded from the app, so it is only read here.
 const lists = await updateLists(config.lists, load<ListsFile>('lists.json') ?? {});
 save('lists.json', lists);
+for (const l of config.lists) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 48, lists[l.url]!.checkedAt);
+for (const id of Object.keys(state.status)) if (id.startsWith('list:') && !(id.slice(5) in lists)) delete state.status[id];
 const lb = load<LetterboxdFile>('letterboxd.json');
 
 // 4. Merge. Films present on a theater's first run count as new from their opening date, not from today.
