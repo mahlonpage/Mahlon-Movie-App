@@ -67,23 +67,6 @@
    }
   },
   {
-   "id": "5ce82474-a8a5-406a-aa04-add9885f5448",
-   "name": "Letterboxd 4+",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "lbRating",
-     "op": "gte",
-     "value": 4
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 3
-   }
-  },
-  {
    "id": "13dff6db-00a1-45e4-a73d-f11ef38be0ed",
    "name": "Attribute is 35mm or attribute is 16mm or attribute is 4K or attribute is IMAX or attribute is 35mm",
    "enabled": true,
