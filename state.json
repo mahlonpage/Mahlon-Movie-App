@@ -2703,290 +2703,314 @@
   "ifc/black-christmas": {
    "id": 16938,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:04.430Z",
+   "checkedAt": "2027-01-01T19:16:44.236Z",
    "title": "Black Christmas",
    "director": "Bob Clark",
    "year": 1974,
    "runtime": 98,
    "poster": "https://image.tmdb.org/t/p/w500/ym0QcbrKNujzDyAU1IHGYUdRWub.jpg",
    "overview": "As the residents of the Pi Kappa Sigma sorority house prepare for the festive season, a stranger begins to harass them with a series of obscene phone calls.",
-   "wide": false
+   "wide": false,
+   "rating": 7
   },
   "ifc/coward": {
    "id": 1437981,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:05.060Z",
+   "checkedAt": "2027-01-01T19:16:44.439Z",
    "title": "Coward",
    "director": "Lukas Dhont",
    "year": 2026,
    "runtime": 127,
    "poster": "https://image.tmdb.org/t/p/w500/jhBDAdVy7qPglzcBsPDMJXQ9Cls.jpg",
    "overview": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
-   "wide": false
+   "wide": false,
+   "rating": 7.5
   },
   "ifc/the-devils": {
    "id": 31767,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:05.657Z",
+   "checkedAt": "2027-01-01T19:16:44.630Z",
    "title": "The Devils",
    "director": "Ken Russell",
    "year": 1971,
    "runtime": 112,
    "poster": "https://image.tmdb.org/t/p/w500/y1k7eiOFc6fzm8XeTa1kNGx6JIs.jpg",
    "overview": "In 17th-century Loudun, charismatic priest Father Grandier becomes the target of a political and religious conspiracy when Sister Jeanne’s obsession sparks accusations of possession and witchcraft, unleashing mass hysteria and a shocking struggle for power.",
-   "wide": false
+   "wide": false,
+   "rating": 7.6
   },
   "ifc/funny-games": {
    "id": 10234,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:06.055Z",
+   "checkedAt": "2027-01-01T19:16:44.767Z",
    "title": "Funny Games",
    "director": "Michael Haneke",
    "year": 1997,
    "runtime": 109,
    "poster": "https://image.tmdb.org/t/p/w500/48uCNgdyYIoN4ayWjTpLaqSDcWI.jpg",
    "overview": "Two psychotic young men take a mother, father, and son hostage in their vacation cabin and force them to play sadistic \"games\" with one another for their own amusement.",
-   "wide": false
+   "wide": false,
+   "rating": 7.3
   },
   "ifc/gremlins": {
    "id": 927,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:06.635Z",
+   "checkedAt": "2027-01-01T19:16:44.891Z",
    "title": "Gremlins",
    "director": "Joe Dante",
    "year": 1984,
    "runtime": 106,
    "poster": "https://image.tmdb.org/t/p/w500/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
    "overview": "A struggling inventor gifts his son a mysterious creature for Christmas, warning him to follow three strict care rules. Once those rules are broken, the adorable pet spawns a horde of mischievous, reptilian monsters that tear apart their quiet town on Christmas Eve.",
-   "wide": false
+   "wide": false,
+   "rating": 7.2
   },
   "ifc/the-history-of-concrete": {
    "id": 1596296,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:06.797Z",
+   "checkedAt": "2027-01-01T19:16:44.940Z",
    "title": "The History of Concrete",
    "director": "John Wilson",
    "year": 2026,
    "runtime": 101,
    "poster": "https://image.tmdb.org/t/p/w500/2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg",
    "overview": "After attending a workshop on how to write and sell a Hallmark movie, filmmaker John Wilson tries to use the same formula to sell a documentary about concrete.",
-   "wide": false
+   "wide": false,
+   "rating": 6.9
   },
   "ifc/josephine": {
    "id": 1299329,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:07.407Z",
+   "checkedAt": "2027-01-01T19:16:45.261Z",
    "title": "Josephine",
    "director": "Beth de Araújo",
    "year": 2026,
    "runtime": 121,
    "poster": "https://image.tmdb.org/t/p/w500/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
    "overview": "After an eight-year-old girl witnesses a brutal assault, her trauma manifests in violent behaviour, straining her parents' relationship as they struggle to seek justice and restore a sense of safety.",
-   "wide": false
+   "wide": false,
+   "rating": 8.4
   },
   "ifc/la-bola-negra": {
    "id": 1422041,
    "uncertain": true,
-   "checkedAt": "2027-01-01T18:47:07.747Z",
+   "checkedAt": "2027-01-01T19:16:45.372Z",
    "title": "LA BOLA NEGRA",
    "director": "Javier Ambrossi, Javier Calvo",
    "year": 2026,
    "runtime": 159,
    "poster": "https://image.tmdb.org/t/p/w500/jT5SR5qc9KvVg7HUEmjMWEUYMce.jpg",
    "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
-   "wide": true
+   "wide": true,
+   "rating": 7.8
   },
   "ifc/la-gradiva": {
    "id": 1154730,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:07.910Z",
+   "checkedAt": "2027-01-01T19:16:45.457Z",
    "title": "La Gradiva",
    "director": "Marine Atlan",
    "year": 2026,
    "runtime": 145,
    "poster": "https://image.tmdb.org/t/p/w500/y6AkOgTEPM9nTJUOeyvHqlf6Bgp.jpg",
    "overview": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
-   "wide": false
+   "wide": false,
+   "rating": 7.2
   },
   "ifc/look-back": {
    "id": 1591675,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:08.631Z",
+   "checkedAt": "2027-01-01T19:16:45.703Z",
    "title": "Look Back",
    "director": "Hirokazu Kore-eda",
    "year": 2026,
    "runtime": 100,
    "poster": "https://image.tmdb.org/t/p/w500/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
    "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
-   "wide": false
+   "wide": false,
+   "rating": 8.5
   },
   "ifc/naza": {
    "id": 1755291,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:09.240Z",
+   "checkedAt": "2027-01-01T19:16:45.870Z",
    "title": "NAZA",
    "director": "Yuval Abraham, Rachel Szor",
    "year": 2026,
    "runtime": 77,
    "poster": "https://image.tmdb.org/t/p/w500/AguwqW48n0hHonbZxm9HVJVB9Xy.jpg",
    "overview": "Filmed at night from Tel Aviv rooftops, this investigative documentary examines the civilian casualties of Israel's military operations in Gaza and the systems behind targeted killings of Palestinians.",
-   "wide": false
+   "wide": false,
+   "rating": 8.1
   },
   "ifc/possible-love": {
    "id": 1483525,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:09.687Z",
+   "checkedAt": "2027-01-01T19:16:45.953Z",
    "title": "Possible Love",
    "director": "Lee Chang-dong",
    "year": 2026,
    "runtime": 167,
    "poster": "https://image.tmdb.org/t/p/w500/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
    "overview": "Documentary filmmaker Ye-ji and her wealthy husband Sang-woo cross paths with Ho-seok, a laid-off, traumatized striker, and his wife, Mi-ok. As filming pulls them together, socioeconomic imbalances and unspoken tensions put both marriages to the test.",
-   "wide": false
+   "wide": false,
+   "rating": 7.4
   },
   "ifc/rose": {
    "id": 1176962,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:10.262Z",
+   "checkedAt": "2027-01-01T19:16:46.138Z",
    "title": "Rose",
    "director": "Markus Schleinzer",
    "year": 2026,
    "runtime": 94,
    "poster": "https://image.tmdb.org/t/p/w500/4k3ph6BoeZr7IMiQx8ioEV8d9cJ.jpg",
    "overview": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
-   "wide": false
+   "wide": false,
+   "rating": 7.8
   },
   "ifc/trouble-every-day": {
    "id": 40723,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:10.508Z",
+   "checkedAt": "2027-01-01T19:16:46.196Z",
    "title": "Trouble Every Day",
    "director": "Claire Denis",
    "year": 2001,
    "runtime": 101,
    "poster": "https://image.tmdb.org/t/p/w500/jn4799m6uB5P6ZUarlnxvZEZDFp.jpg",
    "overview": "Newlyweds Shane and June arrive in Paris for their honeymoon. In the process of trying to find a cure for his strange, bloodthirsty disease, Shane stumbles upon the story of a doctor and his flesh eating wife.",
-   "wide": false
+   "wide": false,
+   "rating": 5.8
   },
   "ifc/coward-open-captioning": {
    "id": 1437981,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:10.695Z",
+   "checkedAt": "2027-01-01T19:16:46.354Z",
    "title": "Coward",
    "director": "Lukas Dhont",
    "year": 2026,
    "runtime": 127,
    "poster": "https://image.tmdb.org/t/p/w500/jhBDAdVy7qPglzcBsPDMJXQ9Cls.jpg",
    "overview": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
-   "wide": false
+   "wide": false,
+   "rating": 7.5
   },
   "ifc/la-bola-negra-open-captioning": {
    "id": 1422041,
    "uncertain": true,
-   "checkedAt": "2027-01-01T18:47:10.819Z",
+   "checkedAt": "2027-01-01T19:16:46.385Z",
    "title": "LA BOLA NEGRA",
    "director": "Javier Ambrossi, Javier Calvo",
    "year": 2026,
    "runtime": 159,
    "poster": "https://image.tmdb.org/t/p/w500/jT5SR5qc9KvVg7HUEmjMWEUYMce.jpg",
    "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
-   "wide": true
+   "wide": true,
+   "rating": 7.8
   },
   "ifc/rose-open-captioning": {
    "id": 1176962,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:11.080Z",
+   "checkedAt": "2027-01-01T19:16:46.544Z",
    "title": "Rose",
    "director": "Markus Schleinzer",
    "year": 2026,
    "runtime": 94,
    "poster": "https://image.tmdb.org/t/p/w500/4k3ph6BoeZr7IMiQx8ioEV8d9cJ.jpg",
    "overview": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
-   "wide": false
+   "wide": false,
+   "rating": 7.8
   },
   "ifc/maddies-secret": {
    "id": 1517868,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:11.237Z",
+   "checkedAt": "2027-01-01T19:16:46.576Z",
    "title": "Maddie's Secret",
    "director": "John Early",
    "year": 2026,
    "runtime": 100,
    "poster": "https://image.tmdb.org/t/p/w500/vADal7sH7E9xFr4w2k4V3EPSzF6.jpg",
    "overview": "A plucky dishwasher leaps to viral superstardom at a trendy food content creation company. While her life seems picturesque — complete with an adoring husband, ride-or-die best friend and a cupboard full of woman-owned ethically-sourced chili crisp to boot — mounting professional pressures threaten to reawaken a hidden secret from her troubled past.",
-   "wide": false
+   "wide": false,
+   "rating": 5.2
   },
   "ifc/steal-this-story-please": {
    "id": 1492865,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:11.390Z",
+   "checkedAt": "2027-01-01T19:16:46.629Z",
    "title": "Steal This Story, Please!",
    "director": "Carl Deal, Tia Lessin",
    "year": 2026,
    "runtime": 98,
    "poster": "https://image.tmdb.org/t/p/w500/k2ErhhkdIcvdZpb0WbKhjBZWQi0.jpg",
    "overview": "New York-based independent investigative journalist Amy Goodman has been reporting from hotspots around the world for decades: from East Timor to Morocco, Nigeria, and Gaza, and closer to home during 9/11 and the Iraq War. Goodman and a small group of colleagues present the daily online, TV, and radio news program Democracy Now!, which has been on the air since 1996 with no government funding, thanks to contributions from donors, foundations, and news consumers.",
-   "wide": false
+   "wide": false,
+   "rating": 6.5
   },
   "ifc/daisies": {
    "id": 46919,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:11.961Z",
+   "checkedAt": "2027-01-01T19:16:46.811Z",
    "title": "Daisies",
    "director": "Věra Chytilová",
    "year": 1966,
    "runtime": 76,
    "poster": "https://image.tmdb.org/t/p/w500/8sxMhdn3i1Pn8OlGCBBjr9rjP1y.jpg",
    "overview": "Two teenage girls embark on a series of destructive pranks in which they consume and destroy the world around them.",
-   "wide": false
+   "wide": false,
+   "rating": 7.3
   },
   "ifc/light-pillar": {
    "id": 1601885,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:12.133Z",
+   "checkedAt": "2027-01-01T19:16:46.843Z",
    "title": "Light Pillar",
    "director": "Zao Xu",
    "year": 2027,
    "runtime": 90,
    "poster": "https://image.tmdb.org/t/p/w500/7G9LpBvpUQXz0IlAodOLMb7zawq.jpg",
    "overview": "In the not-too-distant future, janitor Zha (Da Peng) tends the grounds of a bankrupt film studio, accompanied only by a cat who used to act in the studio’s movies. Unable to pay Zha’s salary, the studio’s owner offers him a virtual reality headset as partial compensation. Zha is soon drawn into a fantasy world, where he embarks on a romantic journey with a beautiful female player who promises him a ticket to the moon if he can get her the money for it. Set against the backdrop of a fading film industry, acclaimed animator Xu Zao makes a formally daring debut with Light Pillar, weaving hand-drawn animation and live action into a poignant meditation on one man's search for belonging.",
-   "wide": false
+   "wide": false,
+   "rating": null
   },
   "ifc/minnie-and-moskowitz": {
    "id": 24349,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:12.294Z",
+   "checkedAt": "2027-01-01T19:16:46.876Z",
    "title": "Minnie and Moskowitz",
    "director": "John Cassavetes",
    "year": 1971,
    "runtime": 115,
    "poster": "https://image.tmdb.org/t/p/w500/pufOqUEeEzbUma3WfnLS0AHiMl5.jpg",
    "overview": "Depressed and jaded after being dumped by her married boyfriend, aging beauty Minnie Moore wonders if she'll ever find love.  After shaggy-haired parking lot attendant Seymour Moskowitz comes to her defense from an angry and rebuffed blind date, he falls hopelessly in love with her despite their myriad differences.  Minnie reluctantly agrees to a date with Moskowitz, and, slowly but surely, an unlikely romance blossoms between the two.",
-   "wide": false
+   "wide": false,
+   "rating": 6.6
   },
   "ifc/pulse": {
    "id": 27324,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:12.876Z",
+   "checkedAt": "2027-01-01T19:16:47.083Z",
    "title": "Pulse",
    "director": "Kiyoshi Kurosawa",
    "year": 2001,
    "runtime": 119,
    "poster": "https://image.tmdb.org/t/p/w500/c3zEimDraIyMSasPMGDaNOrhnzn.jpg",
    "overview": "In the immense city of Tokyo, the darkness of the afterlife lures some of its inhabitants desperately trying to escape the sadness and isolation of the modern world.",
-   "wide": false
+   "wide": false,
+   "rating": 6.7
   },
   "ifc/tangles": {
    "id": 1316999,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:13.444Z",
+   "checkedAt": "2027-01-01T19:16:47.193Z",
    "title": "Tangles",
    "director": "Leah Nelson",
    "year": 2026,
    "runtime": 102,
    "poster": "https://image.tmdb.org/t/p/w500/agQGw5Cux2CYaxI8UHlLbta2bgw.jpg",
    "overview": "A young San Francisco artist is forced to return to the conservative small town where her dysfunctional family lives to take care of her mother, having to deal with the cruel reality of her mom's Alzheimer disease and become the daughter they need.",
-   "wide": false
+   "wide": false,
+   "rating": null
   },
   "ifc/national-theatre-live-hay-fever": {
    "id": null,
@@ -2996,137 +3020,147 @@
   "ifc/in-a-whisper": {
    "id": 1119547,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:14.215Z",
+   "checkedAt": "2027-01-01T19:16:47.397Z",
    "title": "In a Whisper",
    "director": "Leyla Bouzid",
    "year": 2026,
    "runtime": 113,
    "poster": "https://image.tmdb.org/t/p/w500/1oaCfhtCedWJY7Vz0ncxq34fSUP.jpg",
    "overview": "Back in Tunisia for her uncle's funeral, Lilia reunites with a family that knows nothing about her life in Paris, particularly her romantic life. Determined to uncover the mystery behind her uncle's sudden death, Lilia finds herself confronted with family secrets.",
-   "wide": false
+   "wide": false,
+   "rating": 6.6
   },
   "ifc/lucy-schulman": {
    "id": 1514813,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:14.393Z",
+   "checkedAt": "2027-01-01T19:16:47.428Z",
    "title": "Lucy Schulman",
    "director": "Ellie Sachs",
    "year": 2027,
    "runtime": 94,
    "poster": "https://image.tmdb.org/t/p/w500/nrU0zAi3uxNs7cXMVGyW3T9VD0j.jpg",
    "overview": "After a crushing breakup, Lucy moves back in with her eccentric single dad and dives into bad dates, false starts, and growing pains.",
-   "wide": false
+   "wide": false,
+   "rating": null
   },
   "ifc/everytime": {
    "id": 1655419,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:14.968Z",
+   "checkedAt": "2027-01-01T19:16:47.554Z",
    "title": "Everytime",
    "director": "Sandra Wollner",
    "year": 2026,
    "runtime": 124,
    "poster": "https://image.tmdb.org/t/p/w500/pK9GKlofqqWvBxO42aqJ8X34Pzg.jpg",
    "overview": "A tragedy brings a mother, daughter, and teenage boy together. Struggling with blame and forgiveness, the unlikely trio take a trip to Tenerife for a family holiday that never happened. Under the glow of the sun, past and present quietly start to overlap.",
-   "wide": false
+   "wide": false,
+   "rating": 7.1
   },
   "ifc/hard-ticket-to-hawaii": {
    "id": 26011,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:15.124Z",
+   "checkedAt": "2027-01-01T19:16:47.587Z",
    "title": "Hard Ticket to Hawaii",
    "director": "Andy Sidaris",
    "year": 1987,
    "runtime": 96,
    "poster": "https://image.tmdb.org/t/p/w500/yZBHqhCZYAAihDBgMvQziITtLUO.jpg",
    "overview": "A Molokai-based civilian pilot and an undercover DEA agent intercept a delivery of diamonds intended for druglord Seth Romero. Seth, his henchmen, and other island undesirables launch a full-scale assault on the duo. If they're going to survive, they'll need the help of agent Rowdy Abilene and his partner/kickboxing expert Jade.",
-   "wide": false
+   "wide": false,
+   "rating": 5
   },
   "ifc/perfect-blue": {
    "id": 10494,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:15.752Z",
+   "checkedAt": "2027-01-01T19:16:47.710Z",
    "title": "Perfect Blue",
    "director": "Satoshi Kon",
    "year": 1998,
    "runtime": 82,
    "poster": "https://image.tmdb.org/t/p/w500/6WTiOCfDPP8XV4jqfloiVWf7KHq.jpg",
    "overview": "Rising pop star Mima Kirigoe quits singing to pursue a career as an actress. After she takes up a role on a popular detective show, her handlers and collaborators begin turning up murdered. Harboring feelings of guilt and haunted by visions of her former self, Mima's reality and fantasy meld into a frenzied paranoia.",
-   "wide": false
+   "wide": false,
+   "rating": 8.3
   },
   "ifc/dazed-and-confused": {
    "id": 9571,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:15.929Z",
+   "checkedAt": "2027-01-01T19:16:47.743Z",
    "title": "Dazed and Confused",
    "director": "Richard Linklater",
    "year": 1993,
    "runtime": 102,
    "poster": "https://image.tmdb.org/t/p/w500/msG9awbLhVZwv1Eh9Ge7SofMexW.jpg",
    "overview": "The adventures of a group of Texas teens on their last day of school in 1976, centering on student Randall Floyd, who moves easily among stoners, jocks and geeks. Floyd is a star athlete, but he also likes smoking weed, which presents a conundrum when his football coach demands he sign a \"no drugs\" pledge.",
-   "wide": false
+   "wide": false,
+   "rating": 7.3
   },
   "ifc/the-shining": {
    "id": 694,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:16.514Z",
+   "checkedAt": "2027-01-01T19:16:47.872Z",
    "title": "The Shining",
    "director": "Stanley Kubrick",
    "year": 1980,
    "runtime": 144,
    "poster": "https://image.tmdb.org/t/p/w500/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
    "overview": "Jack Torrance accepts a caretaker job at the Overlook Hotel, where he, along with his wife Wendy and their son Danny, must live isolated from the rest of the world for the winter. But they aren't prepared for the madness that lurks within.",
-   "wide": false
+   "wide": false,
+   "rating": 8.2
   },
   "ifc/seconds": {
    "id": 20620,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:17.148Z",
+   "checkedAt": "2027-01-01T19:16:48.184Z",
    "title": "Seconds",
    "director": "John Frankenheimer",
    "year": 1966,
    "runtime": 107,
    "poster": "https://image.tmdb.org/t/p/w500/5G3q3OvulFTnFdiouaZdD8wjtIc.jpg",
    "overview": "An unhappy middle-aged banker agrees to a procedure that will fake his death and give him a completely new look and identity; one that comes with its own price.",
-   "wide": false
+   "wide": false,
+   "rating": 7.4
   },
   "ifc/mean-streets": {
    "id": 203,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:17.762Z",
+   "checkedAt": "2027-01-01T19:16:48.326Z",
    "title": "Mean Streets",
    "director": "Martin Scorsese",
    "year": 1973,
    "runtime": 112,
    "poster": "https://image.tmdb.org/t/p/w500/9msfwOeGc9uL1iRRTBdEf15XonC.jpg",
    "overview": "A small-time hood must choose from among love, friendship and the chance to rise within the mob.",
-   "wide": false
+   "wide": false,
+   "rating": 7
   },
   "ifc/videodrome": {
    "id": 837,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:18.169Z",
+   "checkedAt": "2027-01-01T19:16:48.491Z",
    "title": "Videodrome",
    "director": "David Cronenberg",
    "year": 1983,
    "runtime": 88,
    "poster": "https://image.tmdb.org/t/p/w500/qqqkiZSU9EBGZ1KiDmfn07S7qvv.jpg",
    "overview": "As the president of a trashy TV channel, Max Renn is desperate for new programming to attract viewers. When he happens upon \"Videodrome,\" a TV show dedicated to gratuitous torture and punishment, Max sees a potential hit and broadcasts the show on his channel. However, after his girlfriend auditions for the show and never returns, Max investigates the truth behind Videodrome and discovers that the graphic violence may not be as fake as he thought.",
-   "wide": false
+   "wide": false,
+   "rating": 7.2
   },
   "ifc/enter-the-void": {
    "id": 34647,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:18.499Z",
+   "checkedAt": "2027-01-01T19:16:48.608Z",
    "title": "Enter the Void",
    "director": "Gaspar Noé",
    "year": 2010,
    "runtime": 161,
    "poster": "https://image.tmdb.org/t/p/w500/skICGEadyeI3qiXbA1Pjx6sOoWU.jpg",
    "overview": "This psychedelic tour of life after death is seen entirely from the point of view of Oscar, a young American drug dealer and addict living in Tokyo with his prostitute sister, Linda. When Oscar is killed by police during a bust gone bad, his spirit journeys from the past -- where he sees his parents before their deaths -- to the present -- where he witnesses his own autopsy -- and then to the future, where he looks out for his sister from beyond the grave.",
-   "wide": false
+   "wide": false,
+   "rating": 7.3
   }
  },
- "lb": {},
  "seen": {
   "films": {
    "ifc/black-christmas": "2026-12-11T00:00",
@@ -3429,14 +3463,15 @@
  ],
  "status": {
   "ifc": {
-   "checkedAt": "2027-01-01T18:47:03.782Z",
+   "checkedAt": "2027-01-01T19:16:43.996Z",
    "error": null,
    "failingSince": null,
    "warned": false
   }
  },
- "lbConfig": "",
- "lbTriedAt": null,
  "outbox": [],
- "waiting": {}
+ "waiting": {},
+ "lb": {},
+ "lbConfig": "",
+ "lbTriedAt": null
 }
