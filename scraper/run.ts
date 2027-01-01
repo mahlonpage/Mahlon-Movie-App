@@ -12,7 +12,7 @@ import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
 import { detect, seed, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
-import { checkTmdb, hasTmdb, match, type TmdbMatch } from './tmdb.ts';
+import { checkTmdb, hasTmdb, match, MATCHER, type TmdbMatch } from './tmdb.ts';
 
 interface State {
   pages: Record<string, PageCache>;
@@ -74,7 +74,8 @@ const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map
 // 2. TMDB matches: weekly when matched, daily when not, at once when you correct one.
 if (hasTmdb) for (const f of sources) {
   const id = sourceId(f), old = state.tmdb[id], override = config.matches[id];
-  if (old && old.override === override && (!old.id || old.rating !== undefined) && hoursSince(old.checkedAt) < (old.id ? 168 : 24)) continue;
+  const doubtful = old && !override && (!old.id || old.uncertain) && old.matcher !== MATCHER;
+  if (old && !doubtful && old.override === override && (!old.id || old.rating !== undefined) && hoursSince(old.checkedAt) < (old.id ? 168 : 24)) continue;
   try {
     state.tmdb[id] = { ...await match(f, override), override };
   } catch (e) { console.warn(`tmdb ${id}: ${(e as Error).message}`); }

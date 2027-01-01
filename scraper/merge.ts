@@ -32,7 +32,8 @@ export function merge(
     const any = <K extends keyof SourceFilm>(k: K) => group.find((g) => g[k])?.[k] ?? null;
     return {
       key, tmdbId: m?.id ?? null, uncertain: group.some((g) => tmdb[sourceId(g)]?.uncertain),
-      title: m?.title ?? cleanTitle(f.title),
+      // Some TMDB titles are typed in capitals.
+      title: m?.title && (m.title !== m.title.toUpperCase() || fold(m.title) !== fold(cleanTitle(f.title))) ? m.title : cleanTitle(f.title),
       director: m?.director ?? any('director'),
       year: m?.year ?? any('year'), runtime: any('runtime') ?? m?.runtime ?? null,
       country: any('country'), cast: any('cast'), description: any('description') || m?.overview || '',

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { SourceFilm } from '../shared/types.ts';
 import { merge, versionOf } from '../scraper/merge.ts';
-import { simplerTitles } from '../scraper/tmdb.ts';
+import { scoreMatch, simplerTitles } from '../scraper/tmdb.ts';
 import { calm, datedTimes, parseFilm, parseWeek } from '../scraper/theaters/filmforum.ts';
 import { noteFor, parseCalendar } from '../scraper/theaters/metrograph.ts';
 import { addDay } from '../scraper/theaters/paris.ts';
@@ -78,6 +78,29 @@ describe('Paris Theater', () => {
     expect(f.screenings).toHaveLength(1);
     expect(f.screenings[0]).toMatchObject({ start: '2027-01-04T18:30', attrs: ['35mm', 'Q&A'], availability: 'available' });
     expect(f.screenings[0]!.url).toMatch(/^https:\/\/tickets\.paristheaternyc\.com\/order\/showtimes\/2001-\d+\/seats$/);
+  });
+});
+
+describe('matching harder titles', () => {
+  const listed = (title: string, director: string | null, year: number, runtime: number) => ({ title, director, year, runtime });
+  const tmdb = (titles: string[], director: string, year: number, runtime: number, obvious = false) => ({ titles, directors: [director], year, runtime, obvious });
+  it('accepts a re-release and a longer cut by the same director', () => {
+    expect(scoreMatch(listed('Apocalypse Now', 'Francis Ford Coppola', 2019, 183), tmdb(['Apocalypse Now'], 'Francis Ford Coppola', 1979, 147))).toBeGreaterThanOrEqual(6);
+  });
+  it('still prefers the right one when a director remade their own film', () => {
+    const f = listed('Funny Games', 'Michael Haneke', 2007, 111);
+    expect(scoreMatch(f, tmdb(['Funny Games'], 'Michael Haneke', 2007, 111))).toBeGreaterThan(scoreMatch(f, tmdb(['Funny Games'], 'Michael Haneke', 1997, 109)));
+  });
+  it('accepts another spelling when TMDB itself is sure, but not for a different director or length', () => {
+    expect(scoreMatch(listed('Seven', null, 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeGreaterThanOrEqual(4);
+    expect(scoreMatch(listed('Seven', null, 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127))).toBeLessThan(4);
+    expect(scoreMatch(listed('Seven', 'Someone Else', 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeLessThan(4);
+    expect(scoreMatch(listed('Seven', null, 1995, 75), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeLessThan(4);
+  });
+  it('knows a director despite spelling, and rejects a remake by someone else', () => {
+    expect(scoreMatch(listed('The Day He Arrives', 'Hong Sangsoo', 2012, 90), tmdb(['The Day He Arrives'], 'Hong Sang-soo', 2011, 79))).toBeGreaterThanOrEqual(6);
+    expect(scoreMatch(listed('The Wizard of Oz', 'Victor Flemming', 1939, 102), tmdb(['The Wizard of Oz'], 'Victor Fleming', 1939, 102))).toBe(9);
+    expect(scoreMatch(listed('Solaris', 'Andrei Tarkovsky', 1976, 167), tmdb(['Solaris'], 'Steven Soderbergh', 2002, 99))).toBeLessThan(4);
   });
 });
 

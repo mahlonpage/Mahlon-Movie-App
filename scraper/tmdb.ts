@@ -7,6 +7,8 @@ export interface TmdbMatch {
   id: number | null;
   uncertain: boolean;
   checkedAt: string;
+  /** Which version of the matching made this, so better matching gets another go at the doubtful ones. */
+  matcher?: number;
   title?: string;
   director?: string | null;
   year?: number | null;
@@ -45,26 +47,50 @@ export function simplerTitles(title: string): string[] {
   return [...new Set([bare, shown, after, before])].filter((x): x is string => !!x && x !== t);
 }
 
-const surnames = (s: string) => s.split(/,|&|\/|\band\b/i).map((n) => fold(n).split(' ').at(-1)!).filter(Boolean);
+/** Raise this when matching improves. */
+export const MATCHER = 2;
+
+/** One letter added, missing or changed. */
+function nearly(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  return Math.max(a.length, b.length) - i - j <= 1;
+}
+
+/** Shares a director, allowing for "Hong Sangsoo" and "Hong Sang-soo", names in either order, and small typos. */
+function sameDirector(text: string, theirs: string[]): boolean {
+  const names = text.split(/,|&|\/|\band\b/i).map(fold).filter(Boolean), others = theirs.map(fold);
+  const words = others.join(' ').split(' '), joined = others.map((n) => n.replaceAll(' ', ''));
+  return names.some((n) => {
+    const last = n.split(' ').at(-1)!;
+    return words.includes(last) || joined.includes(n.replaceAll(' ', '')) || (last.length > 5 && words.some((w) => nearly(w, last)));
+  });
+}
 
 /** Higher is surer; 4 is accepted, 6 is trusted without a flag. */
 export function scoreMatch(f: Pick<SourceFilm, 'title' | 'director' | 'year' | 'runtime'>, c: {
   titles: string[]; year: number | null; runtime: number | null; directors: string[];
+  /** TMDB's own first answer for this title and year, and a film many people have rated. */
+  obvious?: boolean;
 }): number {
   const want = fold(cleanTitle(f.title));
   const titles = c.titles.map(fold);
   let n = titles.includes(want) ? 3 : titles.some((t) => t && (t.startsWith(want + ' ') || want.startsWith(t + ' ') || want.endsWith(' ' + t))) ? 1 : 0;
+  // TMDB's search knows other spellings, such as "Seven" for "Se7en".
+  if (!n && c.obvious) n = 2;
+  const director = f.director && c.directors.length ? sameDirector(f.director, c.directors) : null;
+  if (director !== null) n += director ? 3 : -2;
+  // Same title and director: a later year is a re-release, and a longer running time another cut.
+  const sure = director === true && titles.includes(want);
   if (f.year && c.year) {
     const d = Math.abs(f.year - c.year);
-    n += d === 0 ? 2 : d === 1 ? 1 : -2;
-  }
-  if (f.director && c.directors.length) {
-    const theirs = c.directors.map(fold).join(' ').split(' ');
-    n += surnames(f.director).some((s) => theirs.includes(s)) ? 3 : -2;
+    n += d === 0 ? 2 : d === 1 ? 1 : sure && f.year > c.year ? 0 : -2;
   }
   if (f.runtime && c.runtime) {
     const d = Math.abs(f.runtime - c.runtime);
-    n += d <= 5 ? 1 : d > 20 ? -1 : 0;
+    n += d <= 5 ? 1 : d > 20 && !(sure && f.runtime > c.runtime) ? -1 : 0;
   }
   return n;
 }
@@ -91,7 +117,7 @@ const directorsOf = (d: any): string[] =>
 const yearOf = (d: any) => (d.release_date ? +d.release_date.slice(0, 4) : null);
 
 const toMatch = (d: any, uncertain: boolean): TmdbMatch => ({
-  id: d.id, uncertain, checkedAt: new Date().toISOString(),
+  id: d.id, uncertain, checkedAt: new Date().toISOString(), matcher: MATCHER,
   title: d.title, director: directorsOf(d).join(', ') || null, year: yearOf(d), runtime: d.runtime || null,
   poster: d.poster_path ? `https://image.tmdb.org/t/p/w500${d.poster_path}` : null,
   overview: d.overview || '', wide: isWide(d),
@@ -100,7 +126,7 @@ const toMatch = (d: any, uncertain: boolean): TmdbMatch => ({
 });
 
 export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch> {
-  const none: TmdbMatch = { id: null, uncertain: false, checkedAt: new Date().toISOString() };
+  const none: TmdbMatch = { id: null, uncertain: false, checkedAt: new Date().toISOString(), matcher: MATCHER };
   if (override === 0) return none;
   if (override) return toMatch(await details(override), false);
   for (const title of [f.title, ...simplerTitles(f.title)]) {
@@ -115,18 +141,21 @@ async function search(f: SourceFilm): Promise<TmdbMatch | null> {
   const searches = [api('/search/movie', { query })];
   if (f.year) searches.push(api('/search/movie', { query, primary_release_year: String(f.year) }));
   const found = new Map<number, any>();
-  for (const r of await Promise.all(searches)) for (const c of r.results.slice(0, 8)) found.set(c.id, c);
+  const results = await Promise.all(searches);
+  const first = f.year ? results[1].results[0] : null;
+  const obvious = first?.vote_count >= 500 ? first.id : null;
+  for (const r of results) for (const c of r.results.slice(0, 8)) found.set(c.id, c);
 
   // Rank on the cheap fields, then read full credits for the front-runners only.
   const rough = (c: any) => scoreMatch({ ...f, director: null, runtime: null },
     { titles: [c.title, c.original_title], year: yearOf(c), runtime: null, directors: [] });
-  const top = [...found.values()].sort((a, b) => rough(b) - rough(a)).slice(0, 6);
+  const top = [...found.values()].sort((a, b) => Number(b.id === obvious) - Number(a.id === obvious) || rough(b) - rough(a)).slice(0, 6);
   let best: { d: any; n: number } | null = null;
   for (const c of top) {
     const d = await details(c.id);
     const n = scoreMatch(f, {
       titles: [d.title, d.original_title, ...(d.alternative_titles?.titles ?? []).map((t: any) => t.title)],
-      year: yearOf(d), runtime: d.runtime || null, directors: directorsOf(d),
+      year: yearOf(d), runtime: d.runtime || null, directors: directorsOf(d), obvious: d.id === obvious,
     });
     if (!best || n > best.n) best = { d, n };
   }
