@@ -69,7 +69,7 @@
   {
    "id": "alert-watchlist",
    "name": "Watchlist film",
-   "enabled": true,
+   "enabled": false,
    "match": "all",
    "conditions": [
     {
