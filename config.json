@@ -265,11 +265,6 @@
     {
      "field": "attr",
      "op": "is",
-     "value": "35mm"
-    },
-    {
-     "field": "attr",
-     "op": "is",
      "value": "16mm"
     },
     {
@@ -281,11 +276,6 @@
      "field": "attr",
      "op": "is",
      "value": "IMAX"
-    },
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "35mm"
     }
    ],
    "action": {
