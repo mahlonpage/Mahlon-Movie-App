@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-01T23:12:46.935Z",
+ "updatedAt": "2027-01-01T23:33:54.037Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T23:04:12.133Z",
+   "checkedAt": "2027-01-01T23:33:46.882Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-01T23:04:08.774Z",
+   "checkedAt": "2027-01-01T23:33:47.506Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-01T23:04:07.749Z",
+   "checkedAt": "2027-01-01T23:33:46.355Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-01T23:04:08.367Z",
+   "checkedAt": "2027-01-01T23:33:53.861Z",
    "error": null
   }
  ],
@@ -789,7 +789,7 @@
    "rating": 7.3,
    "wide": false,
    "attrs": [],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -800,16 +800,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-01T17:35",
-     "theater": "metrograph",
-     "start": "2027-01-01T17:35",
-     "url": "https://metrograph.com/film/9999002148-assault-on-precinct-13/",
-     "format": "DCP",
-     "availability": "soldout",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-02T18:15",
      "theater": "metrograph",
@@ -1180,9 +1170,9 @@
      "id": "metrograph:9999001236-boogie-nights:2027-01-02T14:50",
      "theater": "metrograph",
      "start": "2027-01-02T14:50",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31742",
+     "url": "https://metrograph.com/film/9999001236-boogie-nights/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -3984,18 +3974,6 @@
      "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
-     "note": null
-    },
-    {
-     "id": "paris:2001-3427",
-     "theater": "paris",
-     "start": "2027-01-01T17:55",
-     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3427/seats",
-     "availability": "available",
-     "format": "35mm",
-     "attrs": [
-      "35mm"
-     ],
      "note": null
     },
     {
