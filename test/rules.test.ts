@@ -114,6 +114,13 @@ describe('alerts', () => {
     expect(titles([{ ...points, action: { type: 'score', points: 1 } }, loud])).toEqual([]);
     expect(titles([points, loud, rule({ type: 'hide' }, { field: 'watchlist', op: 'is', value: null })])).toEqual([]);
   });
+  it('can announce every new film, once each', () => {
+    const seen = empty(), c = ctx({ rules: [rule({ type: 'alert', on: ['film'] }, { field: 'any', op: 'is', value: null })] });
+    const other = film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }], screenings: [show('o', '2027-01-06T20:00')] });
+    seed([film()], 'ifc', seen, c.now);
+    expect(detect([film(), other], seen, c)).toMatchObject([{ title: 'On sale: Other' }]);
+    expect(detect([film(), other], seen, c)).toEqual([]);
+  });
   it('ignores a scoring rule that depends on the score', () => {
     expect(evaluate(film(), ctx({ rules: [rule({ type: 'score', points: 5 }, { field: 'score', op: 'gte', value: 0 })] })).score).toBe(0);
   });

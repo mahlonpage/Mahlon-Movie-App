@@ -157,5 +157,8 @@ function App() {
     : <Login onToken={setToken} />;
 }
 
+// iPhones can ignore the no-zoom settings in the page, but not this.
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+
 render(<App />, document.getElementById('app')!);
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js');

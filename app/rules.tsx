@@ -10,7 +10,7 @@ const FIELDS: Record<Field, [string, Kind]> = {
   watchlist: ['On my watchlist', 'flag'], seen: ['I have seen it', 'flag'], list: ['On list', 'pick'],
   myRating: ['My rating (of 5)', 'number'], lbRating: ['Letterboxd average (of 5)', 'number'], rating: ['TMDB rating (of 10)', 'number'], attr: ['Attribute', 'pick'],
   director: ['Director', 'text'], title: ['Title', 'text'], year: ['Year', 'number'], runtime: ['Minutes long', 'number'],
-  theater: ['Theater', 'pick'], wide: ['Wide release', 'flag'], new: ['Newly added', 'flag'], workHours: ['During work hours', 'flag'], score: ['My score', 'number'],
+  theater: ['Theater', 'pick'], wide: ['Wide release', 'flag'], new: ['Newly added', 'flag'], workHours: ['During work hours', 'flag'], score: ['My score', 'number'], any: ['Every film', 'flag'],
 };
 const OPS: Record<Kind, [Op, string][]> = {
   flag: [['is', 'yes'], ['not', 'no']], pick: [['is', 'is'], ['not', 'is not']],
@@ -149,6 +149,7 @@ function ByScore({ type, config, count, update }: { type: 'alert' | 'hide'; conf
       {[...new Set([...steps, ...(now === null ? [] : [now])])].map((n) => <option key={n} value={n}>{text(n)}</option>)}
     </select></div>;
 }
+const EVERY: Rule = { id: 'alert-every', name: 'Every new film', enabled: true, match: 'all', conditions: [{ field: 'any', op: 'is', value: null }], action: { type: 'alert', on: ['film'] } };
 const isScoreRule = (r: Rule, type: Type) => r.id === `${type}-score`;
 const films = (n: number) => `${n} film${n === 1 ? '' : 's'}`;
 
@@ -165,7 +166,7 @@ export function Rules({ config, update, films: all, ctx }: { config: Config; upd
     onDelete={() => { update((c) => drop(c, editing.rule.id)); done(); }}
     onSave={(r) => { update((c) => (c.rules.some((x) => x.id === r.id) ? change(c, r.id, r) : { ...c, rules: [...c.rules, r] })); done(); }} />;
 
-  const of = (type: Type) => config.rules.filter((r) => r.action.type === type && !isScoreRule(r, type));
+  const of = (type: Type) => config.rules.filter((r) => r.action.type === type && !isScoreRule(r, type) && r.id !== EVERY.id);
   const about = (r: Rule) => {
     const text = describe(r), simple = r.conditions.length === 1 && topics(config).some((t) => isFor(r, t, r.action.type) && nameOf(t) === r.name);
     const c = r.conditions[0];
@@ -204,6 +205,10 @@ export function Rules({ config, update, films: all, ctx }: { config: Config; upd
       <section>
         <h2>Alerts</h2>
         <p class="muted">Notify your phone when tickets go on sale, or a Q&A or special format is added, for:</p>
+        <label class="item every"><input type="checkbox" checked={config.rules.some((r) => r.id === EVERY.id && r.enabled)} onChange={(e) => {
+          const on = e.currentTarget.checked;
+          update((c) => ({ ...c, rules: [...c.rules.filter((r) => r.id !== EVERY.id), ...(on ? [EVERY] : [])] }));
+        }} /><div><b>Every new film</b><span class="muted">When its first tickets go on sale at a theater</span></div></label>
         <ByScore type="alert" config={config} count={count} update={update} />
         {of('alert').map(row)}
         {add('alert', { type: 'alert', on: ['film', 'special'] }, 'Search, or type a director')}
@@ -251,7 +256,7 @@ function RuleEditor({ rule, config, count, isNew, onSave, onCancel, onDelete }: 
             <select aria-label="Condition" value={c.field} onChange={(e) => {
               const field = e.currentTarget.value as Field, k = FIELDS[field][1];
               setC(i, { field, op: OPS[k][0]![0], value: k === 'pick' ? options(field)[0]?.[0] ?? null : null });
-            }}>{(Object.keys(FIELDS) as Field[]).filter((f) => f !== 'score' || a.type !== 'score').map((f) => <option key={f} value={f}>{FIELDS[f][0]}</option>)}</select>
+            }}>{(Object.keys(FIELDS) as Field[]).filter((f) => f !== 'any' && (f !== 'score' || a.type !== 'score')).map((f) => <option key={f} value={f}>{FIELDS[f][0]}</option>)}</select>
             <select aria-label="Comparison" value={c.op} onChange={(e) => setC(i, { op: e.currentTarget.value as Op })}>{OPS[kind].map(([o, l]) => <option key={o} value={o}>{l}</option>)}</select>
             {kind === 'pick' && (options(c.field).length
               ? <select aria-label="Value" value={String(c.value)} onChange={(e) => setC(i, { value: e.currentTarget.value })}>{options(c.field).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>

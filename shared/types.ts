@@ -91,7 +91,9 @@ export type Field =
   | 'title' | 'director'
   | 'myRating' | 'lbRating' | 'rating' | 'year' | 'runtime'
   /** The total from scoring rules. Scoring rules themselves cannot use it. */
-  | 'score';
+  | 'score'
+  /** True of every film. */
+  | 'any';
 export type Op = 'is' | 'not' | 'gte' | 'lte';
 export interface Condition { field: Field; op: Op; value: string | number | null }
 

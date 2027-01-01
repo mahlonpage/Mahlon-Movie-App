@@ -79,6 +79,7 @@ function test(c: Condition, f: Film, s: Screening | null, ctx: Ctx): boolean {
     case 'year': return num(f.year);
     case 'runtime': return num(f.runtime);
     case 'score': return num(scoreOf(f, s, ctx));
+    case 'any': return yes(true);
   }
 }
 
