@@ -3,8 +3,8 @@ import { keyOnDevice, newKey, openEither, seal, type Device, type Sealed } from 
 import { myDevice } from './auth.ts';
 import { withDefaults } from '../shared/config.ts';
 
-export const OWNER = 'mahlonpage';
-export const REPO = 'Mahlon-Movie-App';
+declare const __REPO__: string;
+export const [OWNER, REPO] = __REPO__.split('/') as [string, string];
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/data`;
 
@@ -12,23 +12,33 @@ const headers = (token: string) => ({
   authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28',
 });
 
+/** GitHub no longer accepts this device's token: it ran out or was deleted. */
+export class TokenError extends Error {
+  constructor() { super('Your GitHub token has expired or was deleted.'); }
+}
+
 /** Explains what is wrong with a token, or returns null when it belongs to the repo's owner. */
 export async function checkToken(token: string): Promise<string | null> {
   const r = await fetch('https://api.github.com/user', { headers: headers(token) });
   if (r.status === 401) return 'GitHub did not accept that token. Check that you copied all of it.';
   if (!r.ok) return `GitHub returned an error (${r.status}). Try again in a minute.`;
-  return (await r.json()).login?.toLowerCase() === OWNER ? null : `That token does not belong to ${OWNER}.`;
+  return (await r.json()).login?.toLowerCase() === OWNER.toLowerCase() ? null : `That token does not belong to ${OWNER}.`;
 }
 
-async function raw<T>(name: string): Promise<T | null> {
+/** With a token this asks GitHub directly, since the public copy can be minutes old. */
+async function raw<T>(name: string, token?: string): Promise<T | null> {
+  if (token) {
+    const r = await fetch(`${contents(name)}?ref=data`, { headers: { ...headers(token), accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).catch(() => null);
+    if (r?.ok) return r.json();
+  }
   const r = await fetch(`${RAW}/${name}?t=${Math.floor(Date.now() / 60_000)}`);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`Could not load ${name} (${r.status})`);
   return r.json();
 }
-export const loadFilms = () => raw<FilmsFile>('films.json');
-export const loadLists = () => raw<ListsFile>('lists.json');
-export const loadDiary = () => raw<DiaryFile>('diary.json');
+export const loadFilms = (token?: string) => raw<FilmsFile>('films.json', token);
+export const loadLists = (token?: string) => raw<ListsFile>('lists.json', token);
+export const loadDiary = (token?: string) => raw<DiaryFile>('diary.json', token);
 export const loadLetterboxd = () => raw<LetterboxdFile>('letterboxd.json');
 
 const decode = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
@@ -43,6 +53,7 @@ const contents = (name: string) => `${API}/contents/${name}`;
 async function readFile(token: string, name: string): Promise<{ text: string | null; sha?: string }> {
   const r = await fetch(`${contents(name)}?ref=data`, { headers: headers(token), cache: 'no-store' });
   if (r.status === 404) return { text: null };
+  if (r.status === 401) throw new TokenError();
   if (!r.ok) throw new Error(`Could not load ${name} (${r.status})`);
   const j = await r.json();
   return { text: decode(j.content ?? ''), sha: j.sha };
@@ -58,16 +69,25 @@ async function writeFile(token: string, name: string, make: (text: string | null
       body: JSON.stringify({ message, branch: 'data', sha, content: encode(JSON.stringify(value, null, 1) + '\n') }),
     });
     if (r.ok) return;
+    if (r.status === 401) throw new TokenError();
     if (r.status === 403) throw new Error('Your token cannot write. It needs Contents: Read and write on this repo.');
-    if (r.status === 404) throw new Error('GitHub could not find the data branch. Run the "Update movies" action once, and check your token covers this repo.');
+    if (r.status === 404) throw new Error(`There is no movie data yet, or your token does not cover ${OWNER}/${REPO}. Get movies on the Films tab first.`);
     // 409 means the scraper committed at the same moment; read again and retry.
     if (r.status !== 409) throw new Error(`GitHub did not save it (${r.status})`);
   }
   throw new Error('GitHub was busy. Try again.');
 }
 
+/** Starts the "Update movies" action, for when GitHub's timer is late or something was just changed. */
+export async function requestUpdate(token: string): Promise<void> {
+  const r = await fetch(`${API}/dispatches`, { method: 'POST', headers: headers(token), body: JSON.stringify({ event_type: 'update' }) });
+  if (r.ok) return;
+  if (r.status === 401) throw new TokenError();
+  throw new Error(r.status === 403 || r.status === 404 ? `Your token cannot start updates. It needs Contents: Read and write on ${OWNER}/${REPO}.` : `GitHub did not start the update (${r.status}).`);
+}
+
 /** `fresh` is false when offline, where this is only the last copy and must not be saved back. */
-export async function loadConfig(token: string): Promise<{ config: Config; fresh: boolean }> {
+export async function loadConfig(token: string): Promise<{ config: Config; fresh: boolean; expired?: boolean }> {
   try {
     const { text } = await readFile(token, 'config.json');
     const config = withDefaults(text ? JSON.parse(text) : null);
@@ -75,7 +95,7 @@ export async function loadConfig(token: string): Promise<{ config: Config; fresh
     return { config, fresh: true };
   } catch (e) {
     const saved = localStorage.getItem('config');
-    if (saved) return { config: withDefaults(JSON.parse(saved)), fresh: false };
+    if (saved) return { config: withDefaults(JSON.parse(saved)), fresh: false, expired: e instanceof TokenError };
     throw e;
   }
 }

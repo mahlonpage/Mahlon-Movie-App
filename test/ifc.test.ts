@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseComingSoon, parseFilm, parseHome } from '../scraper/theaters/ifc.ts';
-import { attrsFrom, openingDate, parseDate, parseTime } from '../scraper/theaters/text.ts';
+import { parseComingSoon, parseDays, parseFilm, parseHome } from '../scraper/theaters/ifc.ts';
+import { attrsFrom, checkGaps, openingDate, parseDate, parseTime } from '../scraper/theaters/text.ts';
 
 const NOW = '2027-01-01T12:00';
 const page = (n: string) => readFileSync(new URL(`./fixtures/${n}.html`, import.meta.url), 'utf8');
@@ -13,6 +13,16 @@ describe('IFC pages', () => {
     expect(home.size).toBe(28);
     expect(home.has('look-back')).toBe(true);
     expect(parseComingSoon(page('coming-soon'))).toHaveLength(17);
+  });
+  it('can check film pages against the homepage days', () => {
+    const days = parseDays(page('home'), NOW), starts = film('look-back').screenings.map((s) => s.start.slice(0, 10));
+    expect(days.get('look-back')!.length).toBeGreaterThan(3);
+    expect(days.get('look-back')!.filter((d) => d > '2027-01-01' && !starts.includes(d))).toEqual([]);
+  });
+  it('accepts a small gap but not a broken page', () => {
+    expect(() => checkGaps('X', ['a'], 50)).not.toThrow();
+    expect(() => checkGaps('X', ['a', 'b'], 10)).toThrow('2 of 10');
+    expect(() => checkGaps('X', [], 0)).not.toThrow();
   });
   it('reads showtimes, sold-out Q&As and a missing year', () => {
     const f = film('look-back');

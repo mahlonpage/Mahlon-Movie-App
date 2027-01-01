@@ -75,7 +75,7 @@ describe('alerts', () => {
   });
   it('announces a new watchlist film once, and ignores others', () => {
     const seen = empty();
-    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx())).toMatchObject([{ title: 'On sale: Film' }]);
+    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx())).toMatchObject([{ title: 'Tickets available: Film' }]);
   });
   it('notices a Q&A added to an existing showtime', () => {
     const seen = empty();
@@ -88,7 +88,7 @@ describe('alerts', () => {
     expect(check([])).toEqual([]);
     expect(check([none])).toEqual([]);
     expect(check([{ ...show('q', '2027-01-06T19:00', ['Q&A']), availability: 'soldout' }])).toEqual([]);
-    expect(check([show('a', '2027-01-05T20:00')])).toEqual(['On sale: Film']);
+    expect(check([show('a', '2027-01-05T20:00')])).toEqual(['Tickets available: Film']);
     expect(check([show('a', '2027-01-05T20:00')])).toEqual([]);
   });
   it('does not re-announce films known before this change, but still catches later sales', () => {
@@ -106,7 +106,7 @@ describe('alerts', () => {
     seed([two], 'metrograph', silent, ctx().now);
     expect(detect([two], silent, ctx())).toEqual([]);
     const loud = detect([two], seen, ctx());
-    expect(loud).toMatchObject([{ title: 'On sale: Film' }]);
+    expect(loud).toMatchObject([{ title: 'Tickets available: Film' }]);
     expect(loud[0]!.message).toContain('Metrograph · Fri, Jan 8');
     expect(detect([two], seen, ctx())).toEqual([]);
   });
@@ -123,7 +123,7 @@ describe('alerts', () => {
     const seen = empty(), c = ctx({ rules: [rule({ type: 'alert', on: ['film'] }, { field: 'any', op: 'is', value: null })] });
     const other = film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }], screenings: [show('o', '2027-01-06T20:00')] });
     seed([film()], 'ifc', seen, c.now);
-    expect(detect([film(), other], seen, c)).toMatchObject([{ title: 'On sale: Other' }]);
+    expect(detect([film(), other], seen, c)).toMatchObject([{ title: 'Tickets available: Other' }]);
     expect(detect([film(), other], seen, c)).toEqual([]);
   });
   it('ignores a scoring rule that depends on the score', () => {

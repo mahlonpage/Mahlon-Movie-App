@@ -3,7 +3,7 @@ import type { LocalTime, Screening, SourceFilm } from '../../shared/types.ts';
 import { addDays, weekday } from '../../shared/time.ts';
 import { getText, sleep } from '../http.ts';
 import type { Theater } from './index.ts';
-import { attrsFrom, fingerprint, openingDate, parseDate, parseTime, squash } from './text.ts';
+import { attrsFrom, checkGaps, fingerprint, openingDate, parseDate, parseTime, squash } from './text.ts';
 
 const BASE = 'https://filmforum.org';
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -26,8 +26,8 @@ const lines = ($: cheerio.CheerioAPI, el: cheerio.Cheerio<any>): string[] => {
 
 export interface Listed { start: LocalTime; captions: boolean }
 
-/** The homepage grid: today and the next six days, labelled only by weekday. */
-export function parseWeek(html: string, now: LocalTime): Map<string, Listed[]> {
+/** The homepage grid: today and the next six days, labelled only by weekday. Showings it cannot read go in `unread`. */
+export function parseWeek(html: string, now: LocalTime, unread: string[] = []): Map<string, Listed[]> {
   const $ = cheerio.load(html);
   const films = new Map<string, Listed[]>();
   const labels = $('.showtimes-table #tabs > ul li').toArray().map((li) => DAYS.indexOf(squash($(li).text()).slice(0, 3).toLowerCase()));
@@ -36,13 +36,13 @@ export function parseWeek(html: string, now: LocalTime): Map<string, Listed[]> {
   if (!first) return films;
   labels.forEach((day, i) => {
     const date = addDays(first, i);
-    if (weekday(date) !== day) return;
     $(`.showtimes-table #tabs-${i} p`).each((_, p) => {
       const slug = slugOf($(p).find('a[href*="/film/"]').first().attr('href'));
       if (!slug) return;
       $(p).children('span').not('.alert').each((_, t) => {
-        const time = parseTime($(t).text());
-        if (time) films.set(slug, [...(films.get(slug) ?? []), { start: `${date}T${time}`, captions: /\(OC\)/i.test($(t).text()) }]);
+        const time = weekday(date) === day && parseTime($(t).text());
+        if (!time) { if (squash($(t).text())) unread.push(`${slug} ${squash($(t).text())}`); }
+        else films.set(slug, [...(films.get(slug) ?? []), { start: `${date}T${time}`, captions: /\(OC\)/i.test($(t).text()) }]);
       });
     });
   });
@@ -131,8 +131,9 @@ export const filmforum: Theater = {
   name: 'Film Forum',
   async fetch(cache, now) {
     const home = await getText(`${BASE}/`);
-    const week = parseWeek(home, now);
+    const unread: string[] = [], week = parseWeek(home, now, unread);
     if (!week.size) throw new Error('Film Forum listed no showtimes; its homepage may have changed');
+    checkGaps('Film Forum', unread, unread.length + [...week.values()].flat().length);
     const slugs = new Set([...week.keys(), ...filmLinks(await getText(`${BASE}/now_playing`)), ...filmLinks(await getText(`${BASE}/coming_soon`))]);
     const next: typeof cache = {};
     let failures = 0;

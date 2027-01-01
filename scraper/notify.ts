@@ -66,7 +66,7 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx): Alert[] {
     const hits = rules.flatMap((r) => {
       const on: Trigger[] = r.action.type === 'alert' ? r.action.on : [];
       const pick = (list: typeof upcoming) => list.filter((s) => !hidden.has(s.id) && matches(r, f, s, ctx));
-      if (on.includes('film') && pick(firstTickets).length) return [{ r, kind: 'On sale', shows: pick(firstTickets) }];
+      if (on.includes('film') && pick(firstTickets).length) return [{ r, kind: 'Tickets available', shows: pick(firstTickets) }];
       if (on.includes('special') && pick(special).length) return [{ r, kind: 'Special screening', shows: pick(special) }];
       if (on.includes('screening') && pick(added).length) return [{ r, kind: 'New showtimes', shows: pick(added) }];
       return [];
@@ -89,6 +89,14 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx): Alert[] {
     });
   }
   return alerts;
+}
+
+/** Where GitHub Pages puts the app for "owner/name". */
+export function appUrl(repo: string | undefined): string | undefined {
+  const [owner, name] = repo?.split('/') ?? [];
+  if (!owner || !name) return undefined;
+  const host = `${owner.toLowerCase()}.github.io`;
+  return name.toLowerCase() === host ? `https://${host}/` : `https://${host}/${name}/`;
 }
 
 export function summarize(alerts: Alert[], appUrl?: string): Alert[] {

@@ -134,7 +134,8 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
     onClick={() => setQuick(quick.includes(k) ? quick.filter((x) => x !== k) : [...quick, k])}>{label}</button>;
   const card = ({ e, shows }: (typeof posters)[number]) => {
     const { film } = e, mine = myRating(film, me);
-    const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
+    // Which cut it is, such as "Redux", only matters once you pick a showing.
+    const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))].filter((t) => !/\b(redux|cut|version)$/i.test(t));
     const dim = shows.every((x) => x.faint);
     const at = byTheater(shows, (x) => x.s);
     return <li key={film.key}><button class={`film ${dim ? 'dim' : ''}`} style={frame(many ? at.map(([t]) => t) : [])} onClick={() => setOpen({ key: film.key })}>

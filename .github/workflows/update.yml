@@ -4,20 +4,27 @@ on:
     # Every 15 minutes, 8am to 8pm in New York. Times here are UTC, so the range covers both summer and
     # winter; the script skips the extra hour. The odd minutes avoid GitHub's busiest moments.
     - cron: '4,19,34,49 0,12-23 * * *'
+  # Sent by the app: when showtimes are old, when a setting needs fresh data, or from "Check now".
+  repository_dispatch:
+    types: [update]
+  # New matching or theater code takes effect at once.
+  push:
+    branches: [main]
+    paths: ['scraper/**', 'shared/**', '.github/workflows/update.yml']
   workflow_dispatch:
     inputs:
       test_alert: { description: Send a test notification, type: boolean, default: false }
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency: { group: update, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci --omit=dev
       - name: Open the data branch
@@ -37,7 +44,6 @@ jobs:
           MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST_ALERT: ${{ inputs.test_alert }}
-          APP_URL: https://mahlonpage.github.io/Mahlon-Movie-App/
           RUNS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Save
         working-directory: data
@@ -50,6 +56,11 @@ jobs:
             git pull --rebase origin data
           done
           exit 1
+      # GitHub turns timers off after 60 days without a change to the code. Turning it on again restarts that clock.
+      - name: Keep the timer on
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow enable update.yml --repo "$GITHUB_REPOSITORY" || true
       # The script reports sources that fail. This covers the run itself crashing; once per streak, not every run.
       - name: Alert if this run crashed
         if: failure()

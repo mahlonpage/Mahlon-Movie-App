@@ -2,9 +2,9 @@ import { render, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
-import { nyNow } from '../shared/time.ts';
+import { isOpen, nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
-import { checkToken, keptTickets, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, loadSealed, OWNER, REPO, saveConfig, saveLetterboxd, saveTickets } from './github.ts';
+import { checkToken, keptTickets, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, loadSealed, OWNER, REPO, requestUpdate, saveConfig, saveLetterboxd, saveTickets, TokenError } from './github.ts';
 import { Browse, type View } from './browse.tsx';
 import { Rules } from './rules.tsx';
 import { Tickets } from './tickets.tsx';
@@ -45,9 +45,9 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
         <label>Password<input name="password" type="password" required autocomplete={setup ? 'new-password' : 'current-password'} /></label>
         {setup && <label>GitHub token<input name="token" type="password" required autocomplete="off" placeholder="github_pat_…" /></label>}
         {setup && <details><summary>How do I get a token?</summary><ol>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's token page</a>.</li>
-          <li>Choose <b>Only select repositories</b> and pick <b>{OWNER}/{REPO}</b>.</li>
-          <li>Under repository permissions, set <b>Contents</b> to <b>Read and write</b>.</li>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Movie%20app&expires_in=366&contents=write" target="_blank" rel="noopener">GitHub's token page</a>, signed in as <b>{OWNER}</b>. Most of it is filled in, and it lasts a year.</li>
+          <li>Under repository access, choose <b>Only select repositories</b> and pick <b>{OWNER}/{REPO}</b>.</li>
+          <li>Check that under permissions, <b>Contents</b> says <b>Read and write</b>.</li>
           <li>Generate it and paste it here. It is encrypted and stays on this device.</li>
         </ol></details>}
         <label class="check"><input type="checkbox" checked={stay} onChange={(e) => setStay(e.currentTarget.checked)} />Stay unlocked on this device</label>
@@ -72,6 +72,11 @@ const TABS: [Tab, string, ComponentChildren][] = [
   ['settings', 'Settings', <><circle cx="12" cy="12" r="6.3" /><circle cx="12" cy="12" r="2.5" /><path stroke-width="3.4" stroke-linecap="butt" d="M12 5.6V2.8M12 21.2v-2.8M5.6 12H2.8M21.2 12h-2.8M7.5 7.5l-2-2M18.5 18.5l-2-2M7.5 16.5l-2 2M18.5 5.5l-2 2" /></>],
 ];
 
+/** Settings the updater works from. Changing one starts an update, so the result shows within a minute or two. */
+const needsUpdate = (c: Config) => JSON.stringify([c.lists, c.watchlistUrl, c.letterboxdUser, c.devices, c.matches, Object.entries(c.theaters).filter(([, t]) => t.enabled).map(([id]) => id)]);
+const MINUTE = 60_000;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 /** Reloads when a newer version of the app is out, unless that would interrupt something. */
 async function refreshApp(busy: () => boolean) {
   const mine = document.querySelector<HTMLScriptElement>('script[type=module][src*="assets/"]')?.getAttribute('src');
@@ -80,7 +85,7 @@ async function refreshApp(busy: () => boolean) {
   if (page.includes('assets/index-') && !page.includes(mine) && !busy() && !document.querySelector('dialog[open], form')) location.reload();
 }
 
-function Main({ token, onLock }: { token: string; onLock: () => void }) {
+function Main({ token, onLock, onNewToken }: { token: string; onLock: () => void; onNewToken: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
   const [config, setConfig] = useState<Config>();
   const [tickets, setTickets] = useState<Ticket[] | null>(keptTickets);
@@ -97,16 +102,61 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const ticketChanges = useRef<Parameters<ChangeTickets>[0][]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const writing = useRef(false);
+  const [expired, setExpired] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [checkError, setCheckError] = useState('');
+  const updatedAt = useRef('');
+  /** A new copy of the app, with nowhere to save until its first update has run. */
+  const unused = useRef(false);
+  const ranFor = useRef('');
+  const waiting = useRef(false), again = useRef(false);
 
-  async function load() {
+  /** Starts an update and shows its results when they arrive. */
+  async function check() {
+    if (waiting.current) return;
+    waiting.current = true; again.current = false; setChecking(true); setCheckError('');
+    const before = updatedAt.current;
     try {
-      const [films, lb, lists, diary, { tickets: t, averages, readers }] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null), loadDiary().catch(() => null),
+      localStorage.setItem('askedAt', String(Date.now()));
+      await requestUpdate(token);
+      let done = false;
+      for (let i = 0; i < 20 && !done; i++) {
+        await wait(i ? 15_000 : 30_000);
+        const films = await loadFilms(token).catch(() => null);
+        done = !!films && films.updatedAt > before;
+      }
+      if (!done) throw new Error(`No update has arrived. Check that “Update movies” is turned on in the Actions tab of ${OWNER}/${REPO}.`);
+      await load(true);
+      // Settings cannot be saved until the first update has made somewhere to keep them.
+      if (pending.current) flush();
+    } catch (e) {
+      if (e instanceof TokenError) setExpired(true);
+      setCheckError((e as Error).message);
+    }
+    waiting.current = false; setChecking(false);
+    // Something else was changed while this ran.
+    if (again.current) check();
+  }
+  /** GitHub's timer can run late or skip, so opening the app brings old showtimes up to date. */
+  function checkIfOld(at: string | undefined) {
+    const old = (t: number, minutes: number) => Date.now() - t > minutes * MINUTE;
+    if (at && isOpen(new Date()) && old(Date.parse(at), 20) && old(Number(localStorage.getItem('askedAt')), 10)) check();
+  }
+
+  async function load(live = false) {
+    const from = live ? token : undefined;
+    try {
+      const [films, lb, lists, diary, { tickets: t, averages, readers }] = await Promise.all([loadFilms(from), loadLetterboxd().catch(() => null), loadLists(from).catch(() => null), loadDiary(from).catch(() => null),
         loadSealed(token).catch(() => ({ tickets: undefined, averages: null, readers: null }))]);
       // A change not saved yet is newer than what GitHub has.
       if (t !== undefined && !ticketChanges.current.length) setTickets(t);
       if (t) setReaders(readers);
-      // GitHub's public copy can lag a few minutes behind an import made here, so keep the newer one.
-      setFiles((was) => ({ films, lists, diary, averages, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
+      // GitHub's public copy can lag a few minutes behind an import or update made here, so keep the newer one.
+      const older = !!films && films.updatedAt < updatedAt.current;
+      unused.current = !films && !updatedAt.current;
+      if (films && !older) updatedAt.current = films.updatedAt;
+      setFiles((was) => ({ films: older ? was!.films : films ?? was?.films ?? null, lists: older ? was!.lists : lists, diary: older ? was!.diary : diary, averages, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
+      if (!live) checkIfOld(films?.updatedAt);
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
   }
@@ -124,13 +174,15 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   }, [config, readers]);
   useEffect(() => {
     load();
-    loadConfig(token).then(async ({ config, fresh }) => {
+    loadConfig(token).then(async ({ config, fresh, expired }) => {
       setConfig(config);
+      ranFor.current = needsUpdate(config);
+      if (expired) setExpired(true);
       // Let the next update encrypt Letterboxd averages for this device too.
       const mine = fresh ? await auth.myDevice().catch(() => null) : null;
       if (mine && !config.devices.some((d) => d.id === mine.device.id))
         update((c) => ({ ...c, devices: [...c.devices, mine.device].slice(-10) }));
-    }).catch((e) => setError(e.message));
+    }).catch((e) => { if (e instanceof TokenError) setExpired(true); setError(e.message); });
     let last = Date.now();
     const wake = () => {
       if (document.visibilityState === 'hidden') { flush(); return; }
@@ -143,7 +195,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
 
   async function flush() {
     clearTimeout(timer.current);
-    if (writing.current || !(pending.current || ticketChanges.current.length)) return;
+    if (writing.current || unused.current || !(pending.current || ticketChanges.current.length)) return;
     writing.current = true;
     setSave('saving');
     try {
@@ -153,6 +205,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
         if (c) {
           await saveConfig(token, c);
           if (pending.current === c) pending.current = undefined;
+          if (ranFor.current !== needsUpdate(c)) { ranFor.current = needsUpdate(c); again.current = true; check(); }
         }
         if (changes.length) {
           const t = await saveTickets(token, latest.current?.devices ?? [], (had) => changes.reduce((l, f) => f(l), had));
@@ -161,7 +214,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
         }
       }
       setSave('saved'); setTimeout(() => setSave((s) => (s === 'saved' ? '' : s)), 2000);
-    } catch (e) { setSave((e as Error).message); }
+    } catch (e) { if (e instanceof TokenError) setExpired(true); setSave((e as Error).message); }
     writing.current = false;
   }
   const saveSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(flush, 1200); };
@@ -182,18 +235,21 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config, files?.diary, files?.averages), now, tickets: tickets ?? [] } : null, [config, files, now, tickets]);
   const all = useMemo(() => (ctx && files?.films ? files.films.films.map((f) => evaluate(f, ctx)) : []), [ctx, files]);
 
-  if (error && !(files && config)) return <main class="login"><p class="error">{error}</p><button class="primary" onClick={() => location.reload()}>Try again</button></main>;
+  const renew = expired && <p class="notice renew">Your GitHub token has expired or was deleted, so nothing can be saved. <button class="link" onClick={onNewToken}>Add a new one</button></p>;
+  if (error && !(files && config)) return <main class="login"><p class="error">{error}</p>{expired ? <button class="primary" onClick={onNewToken}>Add a new token</button> : <button class="primary" onClick={() => location.reload()}>Try again</button>}</main>;
   if (!files || !ctx) return <main class="login"><p class="muted">Loading…</p></main>;
   return (
     <>
+      {renew}
       {tab === 'settings'
-        ? <Settings config={ctx.config} update={update} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary} averages={files.averages}
+        ? <Settings config={ctx.config} update={update} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary} averages={files.averages} checking={checking} checkError={checkError} onCheck={check}
             onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} onLock={onLock} />
         : tab === 'rules' ? <Rules config={ctx.config} update={update} films={all} ctx={ctx} />
         : files.films
           ? tab === 'tickets' ? <Tickets tickets={tickets} films={all} ctx={ctx} update={update} change={changeTickets} file={files.films} />
             : <Browse view={tab} films={all} ctx={ctx} update={update} change={changeTickets} file={files.films} />
-          : <main class="login"><h1>No movies yet</h1><p class="muted">Run the “Update movies” action once on GitHub, then reload. It can take a few minutes the first time.</p></main>}
+          : <main class="login"><h1>No movies yet</h1><p class="muted">{checking ? 'Reading the theaters. The first time takes a few minutes, and they appear here by themselves.' : 'Get the first showtimes from the theaters.'}</p>
+            {checkError && <p class="error" role="alert">{checkError}</p>}<button class="primary" disabled={checking} onClick={check}>{checking ? 'Getting movies…' : 'Get movies'}</button></main>}
       {save && <div class={`toast ${save !== 'saving' && save !== 'saved' ? 'bad' : ''}`} role="status">
         {save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : <>{save} <button class="link" onClick={flush}>Retry</button></>}
       </div>}
@@ -209,7 +265,7 @@ function App() {
   useEffect(() => { auth.resume().then(setToken); }, []);
   if (token === undefined) return null;
   return token
-    ? <Main token={token} onLock={() => auth.lock().then(() => setToken(null))} />
+    ? <Main token={token} onLock={() => auth.lock().then(() => setToken(null))} onNewToken={() => auth.forget().then(() => setToken(null))} />
     : <Login onToken={setToken} />;
 }
 

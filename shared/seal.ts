@@ -13,7 +13,7 @@ const unb64 = (s: string): Bytes => Uint8Array.from(atob(s), (c) => c.charCodeAt
 export interface Device { id: string; key: string }
 export interface Sealed { iv: string; data: string; keys: Record<string, string> }
 
-/** The data key, derived from the MDBList secret so each run can reopen the last one's file. */
+/** The data key, derived from one of the repo's secrets so each run can reopen the last one's file. */
 export async function dataKey(secret: string): Promise<CryptoKey> {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'HKDF', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: new TextEncoder().encode('letterboxd averages') },

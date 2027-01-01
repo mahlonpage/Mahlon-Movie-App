@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { isDue, parseAverages, REFERENCE, updateAverages } from '../scraper/averages.ts';
+import { appUrl } from '../scraper/notify.ts';
 import { newDevice, openOnDevice } from '../shared/seal.ts';
 import type { Averages } from '../shared/types.ts';
 
@@ -39,4 +40,15 @@ it('keeps old ratings when the key is refused, without leaking it', async () => 
   const r = await updateAverages([{ id: 7, year: 1980 }], 'my-secret', [], null);
   expect(r.error).toContain('refused');
   expect(r.error).not.toContain('my-secret');
+});
+
+it('gives devices a key even without MDBList, so a new one can read the tickets', async () => {
+  const phone = await newDevice();
+  const r = await updateAverages([], 'tmdb-key', [phone.device], null);
+  expect(r.asked).toBe(0);
+  expect(await openOnDevice(r.file!, phone.device.id, phone.priv)).toEqual({});
+});
+
+it('works out a fork\'s own address', () => {
+  expect(['Ann/Movies-App', 'ann/Ann.github.io', undefined].map(appUrl)).toEqual(['https://ann.github.io/Movies-App/', 'https://ann.github.io/', undefined]);
 });

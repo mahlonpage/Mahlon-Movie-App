@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { LocalTime, Screening, SourceFilm } from '../../shared/types.ts';
 import { getText } from '../http.ts';
 import type { Theater } from './index.ts';
-import { attrsFrom, fingerprint, parseDate, parseTime, squash } from './text.ts';
+import { attrsFrom, checkGaps, fingerprint, parseDate, parseTime, squash } from './text.ts';
 
 const CALENDAR = 'https://metrograph.com/nyc/';
 const DATE = /\b(?:(?:sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)(?:day)?,?\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b/gi;
@@ -24,8 +24,8 @@ export function noteFor(text: string, date: string, now: LocalTime): string | nu
   return mine.join('; ') || null;
 }
 
-/** The whole season is one page: a block per day, a card per film, a link per showing. */
-export function parseCalendar(html: string, now: LocalTime): SourceFilm[] {
+/** The whole season is one page: a block per day, a card per film, a link per showing. Links it cannot read go in `unread`. */
+export function parseCalendar(html: string, now: LocalTime, unread: string[] = []): SourceFilm[] {
   const $ = cheerio.load(html);
   const films = new Map<string, SourceFilm>();
   $('[id^="calendar-list-day-"]').each((_, day) => {
@@ -60,7 +60,7 @@ export function parseCalendar(html: string, now: LocalTime): SourceFilm[] {
       const times = $(item).find('.showtimes a').toArray();
       for (const t of times) {
         const time = parseTime($(t).text());
-        if (!time) continue;
+        if (!time) { unread.push(`${slug} ${date} ${squash($(t).text())}`); continue; }
         const link = $(t).attr('href')?.trim() || null, start = `${date}T${time}`;
         const sold = $(t).hasClass('sold_out') || /sold\s*out/i.test($(t).attr('title') ?? '');
         const s: Screening = {
@@ -80,7 +80,8 @@ export const metrograph: Theater = {
   id: 'metrograph',
   name: 'Metrograph',
   async fetch(_, now) {
-    const films = parseCalendar(await getText(CALENDAR), now);
+    const unread: string[] = [], films = parseCalendar(await getText(CALENDAR), now, unread);
+    checkGaps('Metrograph', unread, unread.length + films.flatMap((f) => f.screenings).length);
     if (!films.some((f) => f.screenings.some((s) => s.start >= now)))
       throw new Error('Metrograph listed no showtimes; its calendar may have changed');
     const fetchedAt = new Date().toISOString();

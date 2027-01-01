@@ -5,11 +5,14 @@ import { parseExport } from '../shared/letterboxd.ts';
 import { unzipCsv } from './unzip.ts';
 import type { Update } from './main.tsx';
 
-interface Props { config: Config; update: Update; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null; onImport: (lb: LetterboxdFile) => Promise<void>; onLock: () => void }
+interface Props { config: Config; update: Update; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null; checking: boolean; checkError: string; onCheck: () => void; onImport: (lb: LetterboxdFile) => Promise<void>; onLock: () => void }
 
-export function Settings({ config, update, file, lb, lists, diary, averages, onImport, onLock }: Props) {
+export function Settings({ config, update, file, lb, lists, diary, averages, checking, checkError, onCheck, onImport, onLock }: Props) {
   const [importing, setImporting] = useState('');
   const ago = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'never');
+
+  const feed = diary?.user === config.letterboxdUser ? diary : null;
+  const rated = Object.values(averages ?? {}).filter((a) => a.rating !== null).length;
 
   return (
     <main class="settings">
@@ -20,8 +23,8 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
           const got = lists?.[config.watchlistUrl], uploaded = lb?.watchlist.length ?? 0;
           return <div class="item"><div><b>Watchlist</b>
             {got?.ids.length ? <span class="muted">{got.ids.length} films from MDBList, checked {ago(got.checkedAt)}</span> : <>
-              <span class="error">{!config.watchlistUrl ? 'No link yet.' : !got ? 'Loads at the next check.' : /no movies/.test(got.error ?? '') ? 'MDBList has not filled this list yet.' : got.error}</span>
-              {uploaded > 0 && <span class="muted">Using the {uploaded} films you uploaded until it does.</span>}</>}
+              {!config.watchlistUrl ? <span class="muted">{uploaded ? `${uploaded} films from your Letterboxd import.` : 'Import your Letterboxd .zip below, or link a copy on MDBList.'}</span> : <span class="error">{!got ? 'Loads at the next check.' : /no movies/.test(got.error ?? '') ? 'MDBList has not filled this list yet.' : got.error}</span>}
+              {!!config.watchlistUrl && uploaded > 0 && <span class="muted">Using the {uploaded} films you uploaded until it does.</span>}</>}
             {!!got?.ids.length && got.error && <span class="error">{got.error}</span>}</div>
             {config.watchlistUrl && <a href={config.watchlistUrl} target="_blank" rel="noopener">View</a>}
             <button class="link" onClick={() => {
@@ -30,7 +33,7 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
               const url = text && listUrl(text);
               if (url === null) return alert('Paste a link like mdblist.com/lists/you/external/123');
               update((c) => ({ ...c, watchlistUrl: url }));
-            }}>Change</button></div>;
+            }}>{config.watchlistUrl ? 'Change' : 'Link'}</button></div>;
         })()}
         {config.lists.map((l) => {
           const got = lists?.[l.url];
@@ -60,9 +63,16 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
       </section>
 
       <section><h2>Letterboxd</h2>
+        <div class="item"><div><b>Username</b><span class="muted">{config.letterboxdUser || 'Add yours and films you log are marked as seen.'}</span></div>
+          <button class="link" onClick={() => {
+            const user = prompt('Your Letterboxd username', config.letterboxdUser)?.trim().replace(/^(https?:\/\/)?(www\.)?letterboxd\.com\//i, '').replace(/^@|\/.*$/g, '');
+            if (user === undefined) return;
+            if (!/^\w*$/.test(user)) return alert('That does not look like a Letterboxd username.');
+            update((c) => ({ ...c, letterboxdUser: user }));
+          }}>{config.letterboxdUser ? 'Change' : 'Add'}</button></div>
         <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated. Imported ${ago(lb.importedAt)}.` : 'Import your films and ratings.'}</p>
-        <p class="muted">{averages ? `Averages: ${Object.values(averages).filter((a) => a.rating !== null).length} films have a Letterboxd rating.` : 'Letterboxd averages appear on this device after the next update. Until then you see TMDB ratings.'}</p>
-        {config.letterboxdUser && <p class={diary?.error ? 'error' : 'muted'}>{diary?.error ? `Could not read your Letterboxd feed: ${diary.error}` : diary ? `Feed: ${Object.keys(diary.films).length} recent films, checked ${ago(diary.checkedAt)}.` : 'Your feed of newly logged films loads at the next check.'}</p>}
+        <p class="muted">{averages ? rated ? `Averages: ${rated} films have a Letterboxd rating.` : 'You see TMDB ratings. To get Letterboxd averages, add the MDBLIST_API_KEY secret on GitHub.' : 'Letterboxd averages appear on this device after the next update. Until then you see TMDB ratings.'}</p>
+        {config.letterboxdUser && <p class={feed?.error ? 'error' : 'muted'}>{feed?.error ? `Could not read your Letterboxd feed: ${feed.error}` : feed ? `Feed: ${Object.keys(feed.films).length} recent films, checked ${ago(feed.checkedAt)}.` : 'Your feed of newly logged films loads at the next check.'}</p>}
         <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat if you rate films without logging them, or change old ratings.</p>
         <label class="add file">{importing === 'busy' ? 'Importing…' : 'Import Letterboxd .zip'}
           <input type="file" accept=".zip,application/zip" disabled={importing === 'busy'} onChange={async (e) => {
@@ -77,7 +87,9 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
       </section>
 
       <section><h2>Theaters</h2>
-        <p class="muted">Checked between 8am and 8pm, New York time.</p>
+        <p class="muted">Checked between 8am and 8pm, New York time, and when you open the app after a gap.</p>
+        <button class="add" disabled={checking} onClick={onCheck}>{checking ? 'Checking… this takes a minute or two' : 'Check now'}</button>
+        {checkError && <p class="error" role="alert">{checkError}</p>}
         {THEATERS.map((t) => {
           const s = config.theaters[t.id] ?? { enabled: true, everyMinutes: 15 }, st = file?.theaters.find((x) => x.id === t.id);
           const set = (x: Partial<typeof s>) => update((c) => ({ ...c, theaters: { ...c.theaters, [t.id]: { ...s, ...x } } }));

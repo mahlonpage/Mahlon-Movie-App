@@ -3,7 +3,7 @@ import type { Availability, LocalTime, Screening, SourceFilm } from '../../share
 import { addDays } from '../../shared/time.ts';
 import { getText, sleep } from '../http.ts';
 import type { Theater } from './index.ts';
-import { attrsFrom, fingerprint, openingDate, parseDate, parseTime, squash } from './text.ts';
+import { attrsFrom, checkGaps, fingerprint, openingDate, parseDate, parseTime, squash } from './text.ts';
 
 const BASE = 'https://www.ifccenter.com';
 const slugOf = (href = '') => href.match(/\/films\/([^/?#]+)/)?.[1] ?? null;
@@ -30,6 +30,19 @@ export function parseHome(html: string): Map<string, string> {
     add(slugOf($(li).find('.ipe-title a').attr('href')), squash($(li).children('p').text())));
   return new Map([...parts].map(([k, v]) =>
     [k, fingerprint([...new Set(v)].sort().join('|'))]));
+}
+
+/** The days each film plays, from the homepage, to check its own page against. */
+export function parseDays(html: string, now: LocalTime): Map<string, string[]> {
+  const $ = cheerio.load(html), days = new Map<string, string[]>();
+  $('.daily-schedule').each((_, day) => {
+    const date = parseDate($(day).children('h3').text(), now);
+    $(day).children('ul').children('li').each((_, li) => {
+      const slug = slugOf($(li).find('a[href*="/films/"]').first().attr('href'));
+      if (slug && date && $(li).find('ul.times li').length) days.set(slug, [...(days.get(slug) ?? []), date]);
+    });
+  });
+  return days;
 }
 
 export function parseComingSoon(html: string): string[] {
@@ -121,7 +134,8 @@ export const ifc: Theater = {
   id: 'ifc',
   name: 'IFC Center',
   async fetch(cache, now) {
-    const home = parseHome(await getText(BASE + '/'));
+    const front = await getText(BASE + '/');
+    const home = parseHome(front), days = parseDays(front, now);
     const soon = parseComingSoon(await getText(BASE + '/coming-soon/'));
     if (!home.size) throw new Error('IFC homepage listed no films; its layout may have changed');
 
@@ -129,6 +143,9 @@ export const ifc: Theater = {
     const slugs = new Set([...home.keys(), ...soon,
       // A film between runs can drop off both pages while still having tickets on sale.
       ...Object.entries(cache).filter(([, c]) => c.film?.screenings.some((s) => s.start >= now)).map(([k]) => k)]);
+    // Today is left out, since past showings drop off.
+    const lacks = (slug: string, film?: SourceFilm) =>
+      (days.get(slug) ?? []).filter((d) => d > today && !film?.screenings.some((s) => s.start.startsWith(d)));
     const next: typeof cache = {};
     let failures = 0;
     for (const slug of slugs) {
@@ -136,7 +153,7 @@ export const ifc: Theater = {
       const sign = home.get(slug) ?? 'soon';
       const age = old ? Date.now() - Date.parse(old.fetchedAt) : Infinity;
       const hasEvent = old?.film?.screenings.some((s) => s.note && s.start >= now);
-      if (old && old.sign === sign && age < (hasEvent ? 1 : 6) * 3_600_000) { next[slug] = old; continue; }
+      if (old && old.sign === sign && age < (hasEvent || lacks(slug, old.film).length ? 1 : 6) * 3_600_000) { next[slug] = old; continue; }
       try {
         await sleep(400);
         const film = parseFilm(await getText(`${BASE}/films/${slug}/`), slug, now);
@@ -151,6 +168,8 @@ export const ifc: Theater = {
     if (failures > slugs.size / 2) throw new Error(`${failures} of ${slugs.size} IFC film pages failed`);
     if (!Object.values(next).some((c) => c.film.screenings.some((s) => s.start >= now)))
       throw new Error('IFC film pages listed no showtimes; their layout may have changed');
+    checkGaps('IFC Center', [...days.keys()].flatMap((slug) => lacks(slug, next[slug]?.film).map((d) => `${slug} ${d}`)),
+      [...days.values()].flat().filter((d) => d > today).length);
     for (const [k, c] of Object.entries(next)) {
       const last = c.film.screenings.at(-1)?.start.slice(0, 10) ?? c.film.opens;
       if (last && last < addDays(today, -1) && !home.has(k) && !soon.includes(k)) delete next[k];

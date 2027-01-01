@@ -96,6 +96,7 @@ fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: .9rem; color:
 .cond > :first-child { grid-column: 1 / 3; } .cond > button { grid-column: 3; grid-row: 1; min-height: 44px; text-align: center; }
 .cond input, .cond select { background: var(--bg); }
 .toast { position: fixed; left: 14px; right: 14px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 3; width: fit-content; max-width: 480px; margin: auto; padding: 10px 16px; background: var(--text); color: var(--bg); border-radius: 8px; }
+.renew { margin: 12px 14px 0; } .renew .link { min-height: 0; font-weight: 700; }
 .toast.bad { background: #5a1f18; color: #fff; }
 .file { position: relative; display: grid; align-items: center; font-size: 1rem; color: var(--text); }
 .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

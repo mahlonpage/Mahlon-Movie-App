@@ -11,7 +11,7 @@ import { updateDiary } from './feed.ts';
 import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
 import { trackRuns, type Runs } from './runs.ts';
-import { detect, seed, send, summarize, type Alert, type Seen } from './notify.ts';
+import { appUrl, detect, seed, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
 import { checkTmdb, hasTmdb, match, MATCHER, type TmdbMatch } from './tmdb.ts';
 
@@ -35,7 +35,7 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isOpen(new Date())) {
 }
 
 const DIR = process.env.DATA_DIR ?? '.data';
-const APP_URL = process.env.APP_URL;
+const APP_URL = appUrl(process.env.GITHUB_REPOSITORY);
 const RUNS_URL = process.env.RUNS_URL;
 mkdirSync(DIR, { recursive: true });
 const load = <T>(name: string): T | null => {
@@ -98,12 +98,14 @@ if (/^\w+$/.test(config.letterboxdUser)) {
   check('feed', 'Letterboxd feed', diary.error, 24, diary.checkedAt);
 }
 
-// Letterboxd averages, saved encrypted. Optional: without the secret the app shows TMDB's.
+// Letterboxd averages, saved encrypted. Optional: without the secret the app shows TMDB's. The file is still made,
+// empty, because its key is also how a new device comes to read the tickets.
 const mdbKey = process.env.MDBLIST_API_KEY?.trim();
 let averages: Averages | null = null;
-if (mdbKey) {
-  const wanted = new Map(sources.map((f) => state.tmdb[sourceId(f)]).filter((m) => m?.id).map((m) => [m!.id!, { id: m!.id!, year: m!.year ?? null }]));
-  const r = await updateAverages([...wanted.values()], mdbKey, config.devices, load<Sealed>('ratings.json'));
+const secret = mdbKey || process.env.TMDB_API_KEY?.trim();
+if (secret) {
+  const wanted = new Map((mdbKey ? sources : []).map((f) => state.tmdb[sourceId(f)]).filter((m) => m?.id).map((m) => [m!.id!, { id: m!.id!, year: m!.year ?? null }]));
+  const r = await updateAverages([...wanted.values()], secret, config.devices, load<Sealed>('ratings.json'));
   averages = r.averages;
   if (r.file) save('ratings.json', r.file);
   if (r.asked) check('averages', 'Letterboxd averages', r.error, 60);

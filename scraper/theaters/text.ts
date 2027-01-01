@@ -31,6 +31,12 @@ export function parseTime(text: string): string | null {
   return `${String(h).padStart(2, '0')}:${m[2]}`;
 }
 
+/** Puts up with the odd gap, but a source missing many showtimes counts as broken, so its last good copy is kept. */
+export function checkGaps(name: string, missing: string[], all: number): void {
+  if (missing.length > all / 10) throw new Error(`${name}: ${missing.length} of ${all} listed showtimes could not be read; its site may have changed`);
+  if (missing.length) console.warn(`${name}: could not read ${missing.join(', ')}`);
+}
+
 export function attrsFrom(text: string): string[] {
   const has: [string, RegExp][] = [
     ['35mm', /\b35\s?mm\b/i], ['70mm', /\b70\s?mm\b/i], ['16mm', /\b16\s?mm\b/i],
