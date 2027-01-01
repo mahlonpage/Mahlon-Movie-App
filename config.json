@@ -249,6 +249,63 @@
     "type": "score",
     "points": -10
    }
+  },
+  {
+   "id": "cfaa17c9-96df-4476-bb15-e1b83739de74",
+   "name": "seen and no special thing",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "seen",
+     "op": "is",
+     "value": null
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "35mm"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "70mm"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Q&A"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Intro"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Guest"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Live music"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Atmos"
+    },
+    {
+     "field": "attr",
+     "op": "not",
+     "value": "Special event"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
