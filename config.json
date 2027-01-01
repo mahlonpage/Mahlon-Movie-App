@@ -253,7 +253,7 @@
    ],
    "action": {
     "type": "score",
-    "points": 2
+    "points": 3
    }
   },
   {
@@ -270,7 +270,7 @@
    ],
    "action": {
     "type": "score",
-    "points": 1
+    "points": 2
    }
   },
   {
