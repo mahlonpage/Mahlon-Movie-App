@@ -5,6 +5,7 @@ import { THEATERS } from '../shared/config.ts';
 import { addDays } from '../shared/time.ts';
 import { canGo, inWhen, type When } from '../shared/when.ts';
 import type { Update } from './main.tsx';
+import { FilmPoints, noImage, points } from './rules.tsx';
 
 const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...o });
 const dayFmt = f({ weekday: 'short', month: 'short', day: 'numeric' });
@@ -21,7 +22,6 @@ const dayName = (d: string, now: string, fmt = dayFmt) =>
   d === now.slice(0, 10) ? 'Today' : d === addDays(now, 1) ? 'Tomorrow' : fmt.format(asDate(d));
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
-const points = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 const SORTS = { score: 'My score', date: 'Soonest', rating: 'Rating', title: 'Title', theater: 'By theater' };
 type Sort = keyof typeof SORTS;
@@ -31,9 +31,6 @@ const remembered = <T extends string>(key: string, options: Record<T, string>, o
   const v = localStorage.getItem(key);
   return v && v in options ? v as T : otherwise;
 };
-
-/** Leaves a plain panel, not a broken-picture icon. */
-const noImage = (ev: Event) => { (ev.currentTarget as HTMLElement).style.visibility = 'hidden'; };
 
 const shortName = (id: string) => THEATERS.find((t) => t.id === id)?.short ?? id;
 const Place = ({ id }: { id: string }) => <span class={`place t-${id}`}>{shortName(id)}</span>;
@@ -102,7 +99,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
   const empty = view === 'films' ? !posters.length : !rows.length;
 
   const many = file.theaters.length > 1;
-  const stale = file.theaters.filter((t) => t.error || !t.checkedAt || Date.now() - Date.parse(t.checkedAt) > 6 * 3_600_000);
+  const stale = file.theaters.filter((t) => t.error || !t.checkedAt || Date.now() - Date.parse(t.checkedAt) > 10 * 3_600_000);
   const since = (t: (typeof stale)[number]) => (t.checkedAt ? new Date(t.checkedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '');
   const oldest = stale.filter((t) => t.checkedAt).sort((a, b) => a.checkedAt!.localeCompare(b.checkedAt!))[0];
   const staleText = oldest && `${stale.length === file.theaters.length && stale.length > 1 ? 'Showtimes were' : `${stale.filter((t) => t.checkedAt).map((t) => shortName(t.id)).join(', ')} showtimes were`} last checked ${since(oldest)} and may be out of date.`;
@@ -252,12 +249,13 @@ function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Eval
           <div>
             <h2>{film.title}</h2>
             <p class="muted">{[film.director, film.year, film.runtime && `${film.runtime} min`, film.country].filter(Boolean).join(' · ')}</p>
-            <p><Average film={film} me={me} />{' '}
+            <p class="sub"><Average film={film} me={me} />{' '}
               {isSeen(film, me) ? `Seen${mine ? `, you gave it ${stars(mine)}` : ''}` : onWatchlist(film, me) ? 'On your watchlist' : ''}</p>
             <Tags tags={[...attrsOf(film, null), ...listsOf(film, me)]} />
           </div>
         </div>
-        {e.reasons.length > 0 && <p class="why"><b>Score {points(e.score)}</b> {e.reasons.map((r) => `${r.name} ${points(r.points)}`).join(', ')}</p>}
+        <details class="why"><summary><span><b>Score {points(e.score)}</b> {e.reasons.filter((r) => r.points).map((r) => `${r.name} ${points(r.points)}`).join(', ')}</span> <span class="link">Change</span></summary>
+          <FilmPoints film={film} ctx={ctx} update={update} /></details>
         {e.hiddenBy && <p class="notice">Hidden: {e.hiddenBy}</p>}
 
         {days.map((d) => { const onDay = shown.filter((x) => x.s.start.startsWith(d)); return <section key={d} class="day"><h3>{dayName(d, now, longDay)}</h3>

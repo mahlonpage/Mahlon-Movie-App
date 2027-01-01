@@ -79,6 +79,7 @@ function test(c: Condition, f: Film, s: Screening | null, ctx: Ctx): boolean {
     case 'rating': return num(f.rating ?? null);
     case 'year': return num(f.year);
     case 'runtime': return num(f.runtime);
+    case 'score': return num(scoreOf(f, s, ctx));
   }
 }
 
@@ -88,6 +89,10 @@ export function matches(r: Rule, f: Film, s: Screening | null, ctx: Ctx): boolea
   const t = (c: Condition) => test(c, f, s, ctx);
   return r.match === 'any' ? r.conditions.some(t) : r.conditions.every(t);
 }
+
+const scoring = (ctx: Ctx) => ctx.config.rules.filter((r) => r.enabled && r.action.type === 'score' && !r.conditions.some((c) => c.field === 'score'));
+const scoreOf = (f: Film, s: Screening | null, ctx: Ctx) =>
+  scoring(ctx).reduce((n, r) => n + (r.action.type === 'score' && matches(r, f, s, ctx) ? r.action.points : 0), 0);
 
 export interface ScoredScreening { s: Screening; score: number; work: boolean; hiddenBy: string | null }
 export interface Evaluated {
@@ -101,7 +106,7 @@ export interface Evaluated {
 /** Scores every upcoming screening; the film takes the score of its best visible one. */
 export function evaluate(f: Film, ctx: Ctx): Evaluated {
   const rules = ctx.config.rules.filter((r) => r.enabled);
-  const reasonsFor = (s: Screening | null) => rules.flatMap((r) =>
+  const reasonsFor = (s: Screening | null) => scoring(ctx).flatMap((r) =>
     r.action.type === 'score' && matches(r, f, s, ctx) ? [{ name: r.name, points: r.action.points }] : []);
   const total = (rs: { points: number }[]) => rs.reduce((n, r) => n + r.points, 0);
   const hider = (s: Screening | null) => rules.find((r) => r.action.type === 'hide' && matches(r, f, s, ctx))?.name ?? null;

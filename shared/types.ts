@@ -89,7 +89,9 @@ export type Field =
   | 'watchlist' | 'seen' | 'wide' | 'new' | 'workHours'
   | 'list' | 'attr' | 'theater'
   | 'title' | 'director'
-  | 'myRating' | 'lbRating' | 'rating' | 'year' | 'runtime';
+  | 'myRating' | 'lbRating' | 'rating' | 'year' | 'runtime'
+  /** The total from scoring rules. Scoring rules themselves cannot use it. */
+  | 'score';
 export type Op = 'is' | 'not' | 'gte' | 'lte';
 export interface Condition { field: Field; op: Op; value: string | number | null }
 

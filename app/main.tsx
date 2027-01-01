@@ -6,6 +6,7 @@ import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
 import { checkToken, loadAverages, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
 import { Browse, type View } from './browse.tsx';
+import { Rules } from './rules.tsx';
 import { Settings } from './settings.tsx';
 import './style.css';
 
@@ -60,8 +61,8 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
 }
 
 export type Update = (change: (c: Config) => Config) => void;
-type Tab = View | 'settings';
-const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['settings', 'Settings']];
+type Tab = View | 'rules' | 'settings';
+const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['rules', 'Rules'], ['settings', 'Settings']];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
@@ -132,8 +133,9 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   return (
     <>
       {tab === 'settings'
-        ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary} averages={files.averages}
-            onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} ctx={ctx} onLock={onLock} />
+        ? <Settings config={ctx.config} update={update} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary} averages={files.averages}
+            onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} onLock={onLock} />
+        : tab === 'rules' ? <Rules config={ctx.config} update={update} films={all} ctx={ctx} />
         : files.films
           ? <Browse view={tab} films={all} ctx={ctx} update={update} file={files.films} />
           : <main class="login"><h1>No movies yet</h1><p class="muted">Run the “Update movies” action once on GitHub, then reload. It can take a few minutes the first time.</p></main>}

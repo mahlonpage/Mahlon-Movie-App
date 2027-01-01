@@ -1,5 +1,5 @@
 import type { Film, Trigger } from '../shared/types.ts';
-import { attrsOf, matches, type Ctx } from '../shared/rules.ts';
+import { attrsOf, evaluate, matches, type Ctx } from '../shared/rules.ts';
 import { THEATERS } from '../shared/config.ts';
 
 /** What has already been noticed, so each thing is announced at most once. */
@@ -61,9 +61,11 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx): Alert[] {
     for (const s of upcoming) seen.screenings[s.id] = s.attrs;
     if (ctx.config.hiddenFilms.includes(f.key)) continue;
 
+    // What is hidden in the app should not buzz the phone either.
+    const hidden = new Set(evaluate(f, ctx).screenings.filter((x) => x.hiddenBy).map((x) => x.s.id));
     const hits = rules.flatMap((r) => {
       const on: Trigger[] = r.action.type === 'alert' ? r.action.on : [];
-      const pick = (list: typeof upcoming) => list.filter((s) => matches(r, f, s, ctx));
+      const pick = (list: typeof upcoming) => list.filter((s) => !hidden.has(s.id) && matches(r, f, s, ctx));
       if (on.includes('film') && pick(firstTickets).length) return [{ r, kind: 'On sale', shows: pick(firstTickets) }];
       if (on.includes('special') && pick(special).length) return [{ r, kind: 'Special screening', shows: pick(special) }];
       if (on.includes('screening') && pick(added).length) return [{ r, kind: 'New showtimes', shows: pick(added) }];

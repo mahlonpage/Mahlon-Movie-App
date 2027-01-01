@@ -1,10 +1,8 @@
 name: Update movies
 on:
   schedule:
-    # Weekly while the app is being built. When it is ready, use the 15-minute line instead;
-    # it avoids the quarter hour, when GitHub's queue is longer. Per-theater timing is set in the app.
-    # - cron: '4,19,34,49 * * * *'
-    - cron: '19 14 * * 1'
+    # Hourly, 8am to 11pm in New York. Times here are UTC, so the range covers both summer and winter.
+    - cron: '19 0-4,12-23 * * *'
   workflow_dispatch:
     inputs:
       test_alert: { description: Send a test notification, type: boolean, default: false }

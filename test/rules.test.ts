@@ -105,6 +105,18 @@ describe('alerts', () => {
     expect(loud[0]!.message).toContain('Metrograph · Fri, Jan 8');
     expect(detect([two], seen, ctx())).toEqual([]);
   });
+  it('can go by total score, and never mentions hidden films', () => {
+    const points = rule({ type: 'score', points: 2 }, { field: 'attr', op: 'is', value: '70mm' });
+    const loud = rule({ type: 'alert', on: ['film'] }, { field: 'score', op: 'gte', value: 2 });
+    const titles = (rules: Rule[], f = film()) => detect([f], empty(), ctx({ rules })).map((a) => a.message);
+    expect(titles([points, loud])).toHaveLength(1);
+    expect(titles([points, loud])[0]).toContain('8:00 PM');
+    expect(titles([{ ...points, action: { type: 'score', points: 1 } }, loud])).toEqual([]);
+    expect(titles([points, loud, rule({ type: 'hide' }, { field: 'watchlist', op: 'is', value: null })])).toEqual([]);
+  });
+  it('ignores a scoring rule that depends on the score', () => {
+    expect(evaluate(film(), ctx({ rules: [rule({ type: 'score', points: 5 }, { field: 'score', op: 'gte', value: 0 })] })).score).toBe(0);
+  });
   it('combines more than five', () => {
     expect(summarize(Array(6).fill({ title: 't', message: '' }))).toHaveLength(1);
   });

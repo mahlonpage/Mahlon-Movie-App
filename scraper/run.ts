@@ -58,9 +58,9 @@ await Promise.all(active.map(async (t) => {
   if (hoursSince(state.status[t.id]?.checkedAt) * 60 < config.theaters[t.id]!.everyMinutes - 5) return;
   try {
     state.pages[t.id] = await t.fetch(state.pages[t.id] ?? {}, now);
-    check(t.id, t.name, null, 6);
+    check(t.id, t.name, null, 10);
   } catch (e) {
-    check(t.id, t.name, (e as Error).message, 6);
+    check(t.id, t.name, (e as Error).message, 10);
   }
 }));
 const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map((p) => p.film));
@@ -74,7 +74,7 @@ if (hasTmdb) for (const f of sources) {
   } catch (e) { console.warn(`tmdb ${id}: ${(e as Error).message}`); }
 }
 
-check('tmdb', 'TMDB', await checkTmdb(), 6);
+check('tmdb', 'TMDB', await checkTmdb(), 10);
 
 // 3. Lists from MDBList, daily. My Letterboxd export is uploaded from the app, so it is only read here.
 const lists = await updateLists(allLists(config), load<ListsFile>('lists.json') ?? {});
