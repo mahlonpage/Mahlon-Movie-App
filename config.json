@@ -289,6 +289,40 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "09238e4a-e44f-4713-ada5-29bbc17d1c83",
+   "name": "Letterboxd 3.5+",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "lbRating",
+     "op": "gte",
+     "value": 3.5
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
+  },
+  {
+   "id": "5ce82474-a8a5-406a-aa04-add9885f5448",
+   "name": "Letterboxd 4+",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "lbRating",
+     "op": "gte",
+     "value": 4
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
