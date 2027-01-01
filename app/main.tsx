@@ -5,7 +5,7 @@ import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
 import { checkToken, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
-import { Browse } from './browse.tsx';
+import { Browse, type View } from './browse.tsx';
 import { Settings } from './settings.tsx';
 import './style.css';
 
@@ -60,15 +60,15 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
 }
 
 export type Update = (change: (c: Config) => Config) => void;
-type Tab = 'new' | 'playing' | 'soon' | 'settings';
-const TABS: [Tab, string][] = [['playing', 'Playing'], ['new', 'New'], ['soon', 'Coming soon'], ['settings', 'Settings']];
+type Tab = View | 'settings';
+const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['settings', 'Settings']];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null }>();
   const [config, setConfig] = useState<Config>();
   const [error, setError] = useState('');
   const [save, setSave] = useState<'' | 'saving' | 'saved' | string>('');
-  const [tab, setTab] = useState<Tab>('playing');
+  const [tab, setTab] = useState<Tab>('films');
   const [now, setNow] = useState(nyNow());
   const pending = useRef<Config | undefined>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -128,7 +128,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
         ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary}
             onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} ctx={ctx} onLock={onLock} />
         : files.films
-          ? <Browse key={tab} view={tab} films={all} ctx={ctx} update={update} file={files.films} />
+          ? <Browse view={tab} films={all} ctx={ctx} update={update} file={files.films} />
           : <main class="login"><h1>No movies yet</h1><p class="muted">Run the “Update movies” action once on GitHub, then reload. It can take a few minutes the first time.</p></main>}
       {save && <div class={`toast ${save !== 'saving' && save !== 'saved' ? 'bad' : ''}`} role="status">
         {save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : <>{save} <button class="link" onClick={flush}>Retry</button></>}

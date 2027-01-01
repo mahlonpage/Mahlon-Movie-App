@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { FilmsFile, Screening } from '../shared/types.ts';
-import { attrsOf, isNew, isSeen, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type ScoredScreening } from '../shared/rules.ts';
+import { attrsOf, isSeen, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type ScoredScreening } from '../shared/rules.ts';
 import { addDays } from '../shared/time.ts';
+import { canGo, inWhen, type When } from '../shared/when.ts';
 import type { Update } from './main.tsx';
 
 const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...o });
@@ -23,66 +24,65 @@ const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not se
 const EVENTS = ['Q&A', 'Intro', 'Guest', 'Special event'];
 const PRINTS = ['35mm', '70mm', '16mm'];
 
-interface Props { view: 'new' | 'playing' | 'soon'; films: Evaluated[]; ctx: Ctx; update: Update; file: FilmsFile }
+export type View = 'films' | 'times';
+interface Props { view: View; films: Evaluated[]; ctx: Ctx; update: Update; file: FilmsFile }
 
 export function Browse({ view, films, ctx, update, file }: Props) {
   const { now, me } = ctx, today = now.slice(0, 10);
-  const [day, setDay] = useState('');
+  const [when, setWhen] = useState<When>('');
   const [theater, setTheater] = useState('');
   const [query, setQuery] = useState('');
   const [quick, setQuick] = useState<Quick[]>([]);
   const [sort, setSort] = useState<Sort>(() => (localStorage.getItem('sort') as Sort) ?? 'score');
   const [showHidden, setShowHidden] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ key: string; screening?: string } | null>(null);
 
-  const inView = useMemo(() => films.filter(({ film, screenings }) => {
-    const soon = !!film.opens && film.opens > today;
-    return view === 'soon' ? soon : view === 'new' ? isNew(film, ctx) : screenings.length > 0;
-  }), [films, view]);
-  const days = useMemo(() => [...new Set(inView.flatMap((e) => e.screenings.map((x) => x.s.start.slice(0, 10))))].sort(), [inView]);
+  const days = useMemo(() => [...new Set([today, ...films.flatMap((e) =>
+    e.screenings.filter((x) => canGo(x.s)).map((x) => x.s.start.slice(0, 10)))])].sort(), [films, today]);
 
   const fits = (e: Evaluated, x: ScoredScreening) =>
-    (!day || x.s.start.startsWith(day)) && (!theater || x.s.theater === theater)
+    canGo(x.s) && inWhen(x.s.start, when, now) && (!theater || x.s.theater === theater)
     && (!quick.includes('offwork') || !x.work)
     && (!quick.includes('events') || x.s.attrs.some((a) => EVENTS.includes(a)))
     && (!quick.includes('film') || attrsOf(e.film, x.s).some((a) => PRINTS.includes(a)));
-  const byScreening = !!day || quick.some((q) => q !== 'watchlist' && q !== 'unseen');
 
   const q = fold(query.trim());
-  const found = inView.flatMap((e) => {
+  const found = films.flatMap((e) => {
     const { film } = e;
     if (q && !fold(`${film.title} ${film.director} ${film.cast} ${film.sources.map((s) => s.title).join(' ')}`).includes(q)) return [];
-    if (theater && !film.sources.some((s) => s.theater === theater)) return [];
     if (quick.includes('watchlist') && !onWatchlist(film, me)) return [];
     if (quick.includes('unseen') && isSeen(film, me)) return [];
     const shows = e.screenings.filter((x) => fits(e, x));
-    if (byScreening && !shows.length) return [];
-    const visible = shows.filter((x) => !x.hiddenBy);
-    const hidden = !!e.hiddenBy || (byScreening && !visible.length);
+    if (!shows.length) return [];
+    const visible = e.hiddenBy ? [] : shows.filter((x) => !x.hiddenBy);
     const use = visible.length ? visible : shows;
-    return [{ e, hidden, shows: use, next: use[0]?.s.start ?? film.opens ?? '9999', score: use.length ? Math.max(...use.map((x) => x.score)) : e.score }];
+    return [{ e, hidden: !visible.length, shows: use, all: shows, next: use[0]!.s.start, score: Math.max(...use.map((x) => x.score)) }];
   });
-  const hiddenCount = found.filter((x) => x.hidden).length;
-  const list = found.filter((x) => showHidden || !x.hidden).sort((a, b) =>
+  const posters = found.filter((x) => showHidden || !x.hidden).sort((a, b) =>
     (sort === 'score' ? b.score - a.score : sort === 'rating' ? (b.e.film.rating ?? -1) - (a.e.film.rating ?? -1)
       : sort === 'title' ? a.e.film.title.localeCompare(b.e.film.title) : 0)
     || a.next.localeCompare(b.next) || a.e.film.title.localeCompare(b.e.film.title));
+  const times = found.flatMap(({ e, all }) => all.map((x) => ({ e, x, hidden: !!(e.hiddenBy || x.hiddenBy) })));
+  const rows = times.filter((r) => showHidden || !r.hidden)
+    .sort((a, b) => a.x.s.start.localeCompare(b.x.s.start) || b.x.score - a.x.score);
+  const hiddenCount = view === 'films' ? found.filter((x) => x.hidden).length : times.filter((r) => r.hidden).length;
+  const empty = view === 'films' ? !posters.length : !rows.length;
 
   const stale = file.theaters.filter((t) => t.error || !t.checkedAt || Date.now() - Date.parse(t.checkedAt) > 6 * 3_600_000);
-  const current = films.find((e) => e.film.key === open);
+  const current = films.find((e) => e.film.key === open?.key);
   return (
     <main class="browse">
       <header>
         <div class="row">
           <input type="search" placeholder="Search" aria-label="Search title, director or cast" value={query} onInput={(e) => setQuery(e.currentTarget.value)} />
-          <select aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.currentTarget.value as Sort); localStorage.setItem('sort', e.currentTarget.value); }}>
+          {view === 'films' && <select aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.currentTarget.value as Sort); localStorage.setItem('sort', e.currentTarget.value); }}>
             {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
+          </select>}
         </div>
-        {view !== 'soon' && days.length > 0 && <div class="strip" aria-label="Day">
-          <button aria-pressed={!day} onClick={() => setDay('')}>Any day</button>
-          {days.map((d) => <button key={d} aria-pressed={day === d} onClick={() => setDay(d)}>{dayName(d, now)}</button>)}
-        </div>}
+        <div class="strip" aria-label="Day">
+          {[['', 'Any day'], [today, 'Today'], ['weekend', 'This weekend'], ...days.filter((d) => d !== today).map((d) => [d, dayName(d, now)])].map(([d, label]) =>
+            <button key={d} aria-pressed={when === d} onClick={() => { setWhen(d!); scrollTo(0, 0); }}>{label}</button>)}
+        </div>
         <div class="strip" aria-label="Filters">
           {file.theaters.length > 1 && file.theaters.map((t) =>
             <button key={t.id} aria-pressed={theater === t.id} onClick={() => setTheater(theater === t.id ? '' : t.id)}>{t.name}</button>)}
@@ -91,12 +91,14 @@ export function Browse({ view, films, ctx, update, file }: Props) {
         </div>
       </header>
       {stale.map((t) => <p key={t.id} class="notice">{t.name} {t.checkedAt ? `was last checked ${new Date(t.checkedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : 'has not been checked yet'}. Showtimes may be out of date.</p>)}
-      {list.length === 0 && <p class="empty">Nothing matches.{(q || quick.length || day || theater) ? ' Try clearing a filter.' : ''}</p>}
-      <ul class="grid">{list.map(({ e, hidden, shows, next, score }) => {
+      {empty && <p class="empty">{q || quick.length || theater ? 'Nothing matches. Try clearing a filter.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>}
+
+      {view === 'films' && <ul class="grid">{posters.map(({ e, hidden, shows, next, score }) => {
         const { film } = e, mine = myRating(film, me);
-        const tags = [...new Set(byScreening ? shows.flatMap((x) => attrsOf(film, x.s)) : attrsOf(film, null))];
-        const dim = ctx.config.workHours === 'dim' && shows.length > 0 && shows.every((x) => x.work);
-        return <li key={film.key}><button class={`film ${hidden || dim ? 'dim' : ''}`} onClick={() => setOpen(film.key)}>
+        const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
+        const dim = ctx.config.workHours === 'dim' && shows.every((x) => x.work);
+        const oneDay = when !== '' && when !== 'weekend';
+        return <li key={film.key}><button class={`film ${hidden || dim ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key })}>
           <span class={`poster ${film.still ? 'still' : ''}`}>
             {film.poster ? <img src={film.poster} alt="" loading="lazy" /> : null}
             {score !== 0 && <b class="score" aria-label={`Score ${points(score)}`}>{points(score)}</b>}
@@ -108,26 +110,45 @@ export function Browse({ view, films, ctx, update, file }: Props) {
             {film.rating != null && <span class="lb">TMDB {film.rating.toFixed(1)}</span>}
             {isSeen(film, me) && <span>{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
           </span>
-          <span class="sub when">{day ? shows.map((x) => time(x.s.start)).join(', ') : shows.length ? `${dayName(next.slice(0, 10), now)} ${time(next)}` : film.opens ? `Opens ${dayName(film.opens, now)}` : ''}</span>
+          <span class="sub when">{oneDay ? shows.map((x) => time(x.s.start)).join(', ') : `${dayName(next.slice(0, 10), now)} ${time(next)}${shows.length > 1 ? ` + ${shows.length - 1} more` : ''}`}</span>
           <Tags tags={[...tags, ...listsOf(film, me)]} />
         </button></li>;
-      })}</ul>
-      {hiddenCount > 0 && <button class="link center" onClick={() => setShowHidden(!showHidden)}>{showHidden ? 'Hide' : 'Show'} {hiddenCount} hidden</button>}
-      {current && <FilmSheet e={current} ctx={ctx} update={update} file={file} day={day} onClose={() => setOpen(null)} />}
+      })}</ul>}
+
+      {view === 'times' && [...new Set(rows.map((r) => r.x.s.start.slice(0, 10)))].map((d) => <section key={d} class="agenda">
+        <h2>{dayName(d, now, longDay)}</h2>
+        <ul>{rows.filter((r) => r.x.s.start.startsWith(d)).map(({ e: { film }, x, hidden }) =>
+          <li key={x.s.id}><button class={`slot ${hidden || (x.work && ctx.config.workHours === 'dim') ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
+            <b>{time(x.s.start)}</b>
+            <span class="thumb">{film.poster && <img src={film.poster.replace('/w500/', '/w154/')} alt="" loading="lazy" />}</span>
+            <span class="what">
+              <strong>{film.title}</strong>
+              <span class="sub">{[film.director, film.runtime && `${film.runtime} min`, file.theaters.length > 1 && file.theaters.find((t) => t.id === x.s.theater)?.name].filter(Boolean).join(' · ')}</span>
+              <Tags tags={[...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
+            </span>
+            {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
+          </button></li>)}</ul>
+      </section>)}
+
+      {(hiddenCount > 0) && <button class="link center" onClick={() => setShowHidden(!showHidden)}>{showHidden ? 'Hide' : 'Show'} {hiddenCount} hidden</button>}
+      {current && <FilmSheet key={open!.key} e={current} ctx={ctx} update={update} file={file} when={when} screening={open!.screening} onClose={() => setOpen(null)} />}
     </main>
   );
 }
 
 const Tags = ({ tags }: { tags: string[] }) => tags.length ? <span class="tags">{tags.map((t) => <i key={t}>{t}</i>)}</span> : null;
 
-function FilmSheet({ e, ctx, update, file, day, onClose }: { e: Evaluated; ctx: Ctx; update: Update; file: FilmsFile; day: string; onClose: () => void }) {
+function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Evaluated; ctx: Ctx; update: Update; file: FilmsFile; when: When; screening?: string; onClose: () => void }) {
   const { film } = e, { now, me, config } = ctx, mine = myRating(film, me);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(screening ?? null);
   const [all, setAll] = useState(false);
-  useEffect(() => { dialog.current?.showModal(); }, []);
+  useEffect(() => {
+    dialog.current?.showModal();
+    if (screening) dialog.current?.querySelector('.detail')?.scrollIntoView({ block: 'center' });
+  }, []);
   const byHand = config.hiddenFilms.includes(film.key);
-  const shown = e.screenings.filter((x) => (all || !x.hiddenBy) && (all || !day || x.s.start.startsWith(day)));
+  const shown = e.screenings.filter((x) => all || x.s.id === screening || (!x.hiddenBy && inWhen(x.s.start, when, now)));
   const days = [...new Set(shown.map((x) => x.s.start.slice(0, 10)))];
   return (
     <dialog ref={dialog} class="sheet" onClose={onClose} onClick={(ev) => { if (ev.target === dialog.current) dialog.current?.close(); }}>
