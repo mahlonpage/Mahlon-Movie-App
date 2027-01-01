@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Config, FilmsFile, LetterboxdFile } from '../shared/types.ts';
+import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
 import { addDays, nyNow } from '../shared/time.ts';
-import { fetchLetterboxd, lookup } from './letterboxd.ts';
+import { updateLists } from './mdblist.ts';
 import { merge, sourceId } from './merge.ts';
 import { detect, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
@@ -14,13 +14,10 @@ interface Status { checkedAt: string | null; error: string | null; failingSince:
 interface State {
   pages: Record<string, PageCache>;
   tmdb: Record<string, TmdbMatch & { override?: number }>;
-  lb: Record<string, { slug: string | null; rating: number | null; checkedAt: string }>;
   seen: Seen;
   /** Theaters whose first, silent run is done. */
   seeded: string[];
   status: Record<string, Status>;
-  lbConfig: string;
-  lbTriedAt: string | null;
   outbox: Alert[];
   /** source id -> when it first appeared but could not yet be looked up */
   waiting: Record<string, string>;
@@ -41,7 +38,7 @@ const config = withDefaults(savedConfig);
 if (!savedConfig) save('config.json', config);
 
 const state: State = {
-  pages: {}, tmdb: {}, lb: {}, seen: { films: {}, screenings: {} }, seeded: [], status: {}, lbConfig: '', lbTriedAt: null, outbox: [], waiting: {},
+  pages: {}, tmdb: {}, seen: { films: {}, screenings: {} }, seeded: [], status: {}, outbox: [], waiting: {},
   ...load<State>('state.json'),
 };
 const now = nyNow();
@@ -73,56 +70,32 @@ for (const t of active) {
 const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map((p) => p.film));
 
 // 2. TMDB matches: weekly when matched, daily when not, at once when you correct one.
-if (!hasTmdb) console.warn('TMDB_API_KEY is not set: no posters or Letterboxd matching');
+if (!hasTmdb) console.warn('TMDB_API_KEY is not set: no posters or list matching');
 else for (const f of sources) {
   const id = sourceId(f), old = state.tmdb[id], override = config.matches[id];
-  if (old && old.override === override && hoursSince(old.checkedAt) < (old.id ? 168 : 24)) continue;
+  if (old && old.override === override && (!old.id || old.rating !== undefined) && hoursSince(old.checkedAt) < (old.id ? 168 : 24)) continue;
   try {
     state.tmdb[id] = { ...await match(f, override), override };
   } catch (e) { console.warn(`tmdb ${id}: ${(e as Error).message}`); }
 }
 
-// 3. Letterboxd: my films daily (or when its settings change), averages weekly.
-let lb = load<LetterboxdFile>('letterboxd.json');
-const lbConfig = JSON.stringify([config.letterboxd.username, config.letterboxd.lists]);
-const lbStatus = state.status.letterboxd;
-const lbWait = lbStatus?.failingSince ? 3 : config.letterboxd.everyHours - 0.2;
-if (config.letterboxd.username && (lbConfig !== state.lbConfig || hoursSince(state.lbTriedAt) >= lbWait)) {
-  state.lbTriedAt = new Date().toISOString();
-  state.lbConfig = lbConfig;
-  try {
-    const r = await fetchLetterboxd(config.letterboxd, lb);
-    lb = r.file;
-    save('letterboxd.json', lb);
-    report('letterboxd', 'Letterboxd', r.error, true);
-  } catch (e) {
-    report('letterboxd', 'Letterboxd', (e as Error).message, false);
-  }
-}
-const ids = [...new Set(sources.map((f) => state.tmdb[sourceId(f)]?.id).filter((x): x is number => !!x))];
-for (const id of ids) {
-  if (hoursSince(state.lb[id]?.checkedAt) < (state.lb[id]?.slug ? 168 : 24)) continue;
-  try {
-    state.lb[id] = { ...await lookup(id), checkedAt: new Date().toISOString() };
-  } catch (e) {
-    console.warn(`Letterboxd film lookups stopped: ${(e as Error).message}`);
-    break; // Probably blocked or rate-limited: leave the rest for the next run.
-  }
-}
+// 3. Lists from MDBList, daily. My Letterboxd export is uploaded from the app, so it is only read here.
+const lists = await updateLists(config.lists, load<ListsFile>('lists.json') ?? {});
+save('lists.json', lists);
+const lb = load<LetterboxdFile>('letterboxd.json');
 
 // 4. Merge. Films present on a theater's first run count as new from their opening date, not from today.
-const films = merge(sources, state.tmdb, state.lb, (id, f) => {
+const films = merge(sources, state.tmdb, (id, f) => {
   const seen = state.seen.films[id];
   if (seen) return seen;
   return !state.seeded.includes(f.theater) && f.opens && f.opens < now.slice(0, 10) ? `${f.opens}T00:00` : now;
 });
-const ctx = { config, me: personal(lb), now };
+const ctx = { config, me: personal(lb, lists, config), now };
 
-// 5. Alerts. Hold a new film back (up to 6 hours) while TMDB or Letterboxd is failing, so that
+// 5. Alerts. Hold a new film back (up to 6 hours) while TMDB is failing, so that
 // "on my watchlist" is judged on real data instead of being missed for good.
 const ready = (id: string) => {
-  const m = state.tmdb[id];
-  if (!hasTmdb || state.seen.films[id] || (m && (!m.id || state.lb[m.id]))) { delete state.waiting[id]; return true; }
+  if (!hasTmdb || state.seen.films[id] || state.tmdb[id]) { delete state.waiting[id]; return true; }
   return hoursSince(state.waiting[id] ??= new Date().toISOString()) > 6;
 };
 for (const t of active) {
@@ -142,7 +115,6 @@ const live = new Set(sources.map(sourceId));
 const yesterday = addDays(now, -1);
 for (const id of Object.keys(state.tmdb)) if (!live.has(id)) delete state.tmdb[id];
 for (const id of Object.keys(state.waiting)) if (!live.has(id)) delete state.waiting[id];
-for (const id of Object.keys(state.lb)) if (!ids.includes(+id)) delete state.lb[id];
 const current = new Set(films.flatMap((f) => f.screenings.map((s) => s.id)));
 for (const id of Object.keys(state.seen.screenings)) if (!current.has(id)) delete state.seen.screenings[id];
 // A film gone for 120 days counts as new if it comes back.
@@ -151,7 +123,6 @@ for (const [id, at] of Object.entries(state.seen.films)) if (!live.has(id) && at
 const file: FilmsFile = {
   updatedAt: new Date().toISOString(),
   theaters: active.map((t) => ({ id: t.id, name: t.name, checkedAt: state.status[t.id]?.checkedAt ?? null, error: state.status[t.id]?.error ?? null })),
-  letterboxd: { checkedAt: state.status.letterboxd?.checkedAt ?? null, error: state.status.letterboxd?.error ?? null },
   films: films.map((f) => ({ ...f, screenings: f.screenings.filter((s) => s.start >= yesterday) })),
 };
 save('films.json', file);

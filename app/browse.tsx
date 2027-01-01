@@ -16,7 +16,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
 export const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
 const points = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
-const SORTS = { score: 'My score', date: 'Soonest', rating: 'Letterboxd', title: 'Title' };
+const SORTS = { score: 'My score', date: 'Soonest', rating: 'TMDB rating', title: 'Title' };
 type Sort = keyof typeof SORTS;
 type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'offwork';
 const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film'], ['offwork', 'Outside work']];
@@ -64,7 +64,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
   });
   const hiddenCount = found.filter((x) => x.hidden).length;
   const list = found.filter((x) => showHidden || !x.hidden).sort((a, b) =>
-    (sort === 'score' ? b.score - a.score : sort === 'rating' ? (b.e.film.lbRating ?? -1) - (a.e.film.lbRating ?? -1)
+    (sort === 'score' ? b.score - a.score : sort === 'rating' ? (b.e.film.rating ?? -1) - (a.e.film.rating ?? -1)
       : sort === 'title' ? a.e.film.title.localeCompare(b.e.film.title) : 0)
     || a.next.localeCompare(b.next) || a.e.film.title.localeCompare(b.e.film.title));
 
@@ -105,7 +105,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
           <strong>{film.title}</strong>
           <span class="sub">{film.director ?? film.year}</span>
           <span class="sub">
-            {film.lbRating !== null && <span class="lb">★ {film.lbRating.toFixed(1)}</span>}
+            {film.rating != null && <span class="lb">TMDB {film.rating.toFixed(1)}</span>}
             {isSeen(film, me) && <span>{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
           </span>
           <span class="sub when">{day ? shows.map((x) => time(x.s.start)).join(', ') : shows.length ? `${dayName(next.slice(0, 10), now)} ${time(next)}` : film.opens ? `Opens ${dayName(film.opens, now)}` : ''}</span>
@@ -138,7 +138,7 @@ function FilmSheet({ e, ctx, update, file, day, onClose }: { e: Evaluated; ctx: 
           <div>
             <h2>{film.title}</h2>
             <p class="muted">{[film.director, film.year, film.runtime && `${film.runtime} min`, film.country].filter(Boolean).join(' · ')}</p>
-            <p>{film.lbRating !== null && <span class="lb">★ {film.lbRating.toFixed(2)} </span>}
+            <p>{film.rating != null && <span class="lb">TMDB {film.rating.toFixed(1)}/10 </span>}
               {isSeen(film, me) ? `Seen${mine ? `, you gave it ${stars(mine)}` : ''}` : onWatchlist(film, me) ? 'On your watchlist' : ''}</p>
             <Tags tags={[...attrsOf(film, null), ...listsOf(film, me)]} />
           </div>

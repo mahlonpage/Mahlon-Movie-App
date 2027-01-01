@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { defaultConfig } from '../shared/config.ts';
+import { defaultConfig, listUrl, withDefaults } from '../shared/config.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import type { Condition, Config, Film, Rule, Screening } from '../shared/types.ts';
 import { inWorkHours, marketHolidays } from '../shared/workhours.ts';
 import { detect, summarize, type Seen } from '../scraper/notify.ts';
 import { merge } from '../scraper/merge.ts';
 import { cleanTitle, scoreMatch } from '../scraper/tmdb.ts';
-import { listPath, parseItems, parseRating } from '../scraper/letterboxd.ts';
+import { parseList } from '../scraper/mdblist.ts';
+import { parseExport } from '../shared/letterboxd.ts';
+import { unzipCsv } from '../app/unzip.ts';
 import { parseFilm } from '../scraper/theaters/ifc.ts';
 import { readFileSync } from 'node:fs';
 
@@ -14,14 +16,14 @@ const show = (id: string, start: string, attrs: string[] = []): Screening =>
   ({ id, theater: 'ifc', start, url: 'https://x.test', availability: 'available', format: null, attrs, note: null });
 const film = (x: Partial<Film> = {}): Film => ({
   key: 'tmdb:1', tmdbId: 1, uncertain: false, title: 'Film', director: 'A. Director', year: 1970, runtime: 100, country: null, cast: null,
-  description: '', poster: null, still: false, lbSlug: 'film', lbRating: 4, wide: false, attrs: [], opens: null, firstSeen: '2027-01-01T00:00',
+  description: '', poster: null, still: false, rating: 7.5, wide: false, attrs: [], opens: null, firstSeen: '2027-01-01T00:00',
   sources: [{ id: 'ifc/film', theater: 'ifc', url: 'u', title: 'Film' }], screenings: [show('a', '2027-01-05T14:00'), show('b', '2027-01-05T20:00', ['70mm'])], ...x,
 });
 const rule = (action: Rule['action'], ...conditions: Condition[]): Rule => ({ id: 'r', name: 'r', enabled: true, match: 'all', conditions, action });
-const ctx = (c: Partial<Config> = {}, seen: Record<string, number | null> = {}): Ctx => ({
-  config: { ...defaultConfig, ...c }, now: '2027-01-02T12:00',
-  me: personal({ username: 'x', seen, watchlist: ['film'], lists: { Top: ['film'] } }),
-});
+const ctx = (c: Partial<Config> = {}, seen: Record<string, number | null> = {}): Ctx => {
+  const config = { ...defaultConfig, lists: [{ label: 'Top', url: 'u' }], ...c };
+  return { config, now: '2027-01-02T12:00', me: personal({ importedAt: '', seen, watchlist: ['film|1970'] }, { u: { ids: [1], checkedAt: '', error: null } }, config) };
+};
 
 describe('rules', () => {
   it('adds scores and uses the best screening', () => {
@@ -30,8 +32,8 @@ describe('rules', () => {
     expect(e.screenings.map((s) => s.score)).toEqual([1, 2]);
   });
   it('hides low-rated films, but not unrated ones', () => {
-    expect(evaluate(film(), ctx({}, { film: 2 })).hiddenBy).toBe('Seen and rated low');
-    expect(evaluate(film(), ctx({}, { film: null })).hiddenBy).toBeNull();
+    expect(evaluate(film(), ctx({}, { 'film|1971': 2 })).hiddenBy).toBe('Seen and rated low');
+    expect(evaluate(film(), ctx({}, { 'film|1970': null })).hiddenBy).toBeNull();
   });
   it('hides only work-hour showtimes, and the film when nothing is left', () => {
     const c = ctx({ workHours: 'hide' });
@@ -68,7 +70,7 @@ describe('alerts', () => {
   });
   it('announces a new watchlist film once, and ignores others', () => {
     const seen = empty();
-    expect(detect([film(), film({ key: 'x', lbSlug: 'other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx(), false)).toMatchObject([{ title: 'New: Film' }]);
+    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx(), false)).toMatchObject([{ title: 'New: Film' }]);
   });
   it('notices a Q&A added to an existing showtime', () => {
     const seen = empty();
@@ -94,7 +96,7 @@ describe('matching', () => {
   });
   it('merges versions and keeps captions on their own showtimes', () => {
     const load = (n: string) => parseFilm(readFileSync(new URL(`./fixtures/${n}.html`, import.meta.url), 'utf8'), n, '2027-01-01T12:00')!;
-    const [f, ...rest] = merge([load('la-bola-negra-oc'), load('la-bola-negra')], {}, {}, () => '2027-01-01T00:00');
+    const [f, ...rest] = merge([load('la-bola-negra-oc'), load('la-bola-negra')], {}, () => '2027-01-01T00:00');
     expect(rest).toEqual([]);
     expect(f!.title).toBe('La Bola Negra');
     expect(f!.attrs).not.toContain('Open captions');
@@ -102,14 +104,36 @@ describe('matching', () => {
   });
 });
 
-describe('Letterboxd', () => {
-  it('reads posters, ratings and paging', () => {
-    const html = '<ul><li><div data-item-slug="a"></div><span class="rating rated-7"></span></li><li><div data-item-slug="b"></div></li></ul><a class="next" href="#">Older</a>';
-    expect(parseItems(html)).toEqual({ items: [{ slug: 'a', rating: 3.5 }, { slug: 'b', rating: null }], next: true });
+describe('Letterboxd export', () => {
+  it('reads seen films, ratings and watchlist, with quoted titles', () => {
+    const r = parseExport({
+      'watched.csv': 'Date,Name,Year,Letterboxd URI\r\n2024-01-01,"Good, the Bad & the ""Ugly""",1966,u\r\n2024-01-01,Amélie,2001,u\r\n',
+      'ratings.csv': 'Date,Name,Year,Letterboxd URI,Rating\n2024-01-01,Amélie,2001,u,4.5\n',
+      'watchlist.csv': 'Date,Name,Year,Letterboxd URI\n2024-01-01,Film,1970,u',
+    });
+    expect(r).toMatchObject({ seen: { 'good the bad and the ugly|1966': null, 'amelie|2001': 4.5 }, watchlist: ['film|1970'] });
+    expect(() => parseExport({ 'other.csv': '' })).toThrow('not a Letterboxd export');
   });
-  it('accepts only list links', () => {
-    expect(listPath('https://letterboxd.com/some_one/list/top-500/detail/')).toBe('/some_one/list/top-500/');
-    expect(listPath('https://evil.test/a/list/b')).toBeNull();
+  it('unzips the real thing and skips deleted entries', async () => {
+    const zip = readFileSync(new URL('./fixtures/export.zip', import.meta.url));
+    const files = await unzipCsv(new Blob([zip]));
+    expect(Object.keys(files).sort()).toEqual(['ratings.csv', 'watched.csv', 'watchlist.csv']);
+    expect(files['watched.csv']).toContain('Daisies');
+    await expect(unzipCsv(new Blob(['not a zip, just some text here']))).rejects.toThrow('not a .zip');
   });
-  it('reads the average', () => expect(parseRating('"aggregateRating":{"bestRating":5,"ratingValue":4.51,"x":1}')).toBe(4.51));
+});
+
+describe('lists', () => {
+  it('keeps movies only and refuses other answers', () => {
+    expect(parseList([{ id: 5, mediatype: 'movie' }, { id: 6, mediatype: 'show' }])).toEqual([5]);
+    expect(() => parseList({ error: 'x' })).toThrow();
+  });
+  it('accepts only MDBList links', () => {
+    expect(listUrl('mdblist.com/lists/a/b-c?x=1')).toBe('https://mdblist.com/lists/a/b-c');
+    expect(listUrl('https://evil.test/mdblist.com/lists/a/b')).toBeNull();
+  });
+  it('adds the starting lists to settings saved by the first version', () => {
+    expect(withDefaults({ rules: [], letterboxd: { lists: [] } } as never).lists).toHaveLength(3);
+    expect(withDefaults({ lists: [] }).lists).toEqual([]);
+  });
 });

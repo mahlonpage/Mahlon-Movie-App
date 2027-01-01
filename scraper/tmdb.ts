@@ -1,5 +1,6 @@
 import type { SourceFilm } from '../shared/types.ts';
 import { dayNumber } from '../shared/time.ts';
+import { fold } from '../shared/letterboxd.ts';
 import { get } from './http.ts';
 
 export interface TmdbMatch {
@@ -13,6 +14,7 @@ export interface TmdbMatch {
   poster?: string | null;
   overview?: string;
   wide?: boolean;
+  rating?: number | null;
 }
 
 const KEY = process.env.TMDB_API_KEY?.trim() ?? '';
@@ -25,9 +27,6 @@ async function api(path: string, params: Record<string, string> = {}): Promise<a
   const r = await get(`https://api.themoviedb.org/3${path}?${q}`, bearer ? { authorization: `Bearer ${KEY}` } : {});
   return r.json();
 }
-
-export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  .replace(/&/g, ' and ').replace(/['’‘]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export function cleanTitle(t: string): string {
   return t
@@ -79,6 +78,8 @@ const toMatch = (d: any, uncertain: boolean): TmdbMatch => ({
   title: d.title, director: directorsOf(d).join(', ') || null, year: yearOf(d), runtime: d.runtime || null,
   poster: d.poster_path ? `https://image.tmdb.org/t/p/w500${d.poster_path}` : null,
   overview: d.overview || '', wide: isWide(d),
+  // A handful of votes says little, so wait for a few.
+  rating: d.vote_count >= 10 ? Math.round(d.vote_average * 10) / 10 : null,
 });
 
 export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch> {

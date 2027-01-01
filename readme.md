@@ -1,6 +1,6 @@
 # Movies
 
-A personal phone web app for New York movie theaters, starting with IFC Center. It shows what's new and playing as posters, ranks films with my own rules and Letterboxd data, and sends alerts through ntfy.
+A personal phone web app for New York movie theaters, starting with IFC Center. It shows what's new and playing as posters, ranks films with my own rules, Letterboxd export and lists, and sends alerts through ntfy.
 
 App: https://mahlonpage.github.io/Mahlon-Movie-App/
 
@@ -8,13 +8,13 @@ App: https://mahlonpage.github.io/Mahlon-Movie-App/
 1. In **Settings > Secrets and variables > Actions**, add `TMDB_API_KEY` and `NTFY_TOPIC`.
 2. In **Actions > Update movies**, choose **Run workflow** (tick the test notification to check alerts).
 3. Open the app, choose a password, and paste a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to this repo with **Contents: Read and write**.
-4. In the app's Settings, add a Letterboxd username and any lists.
+4. In the app's Settings, import the `.zip` from Letterboxd's data export, and add any public MDBList lists.
 
 ## How it works
-- `scraper/` runs in GitHub Actions (weekly while the app is being built, every 15 minutes later), reads the theaters, TMDB and Letterboxd, and sends alerts.
+- `scraper/` runs in GitHub Actions (weekly while the app is being built, every 15 minutes later), reads the theaters, TMDB and MDBList, and sends alerts.
 - `app/` is the website, published to GitHub Pages when `main` changes.
 - `shared/` holds the rules engine, used by both so alerts and the app agree.
-- The `data` branch holds the results and `config.json` (settings saved from the app).
+- The `data` branch holds the results and `config.json` (settings saved from the app) and `letterboxd.json` (the imported export).
 
 The password keeps casual visitors out, but this is a public site and its data is readable. Changing anything requires the GitHub token, which is encrypted and stays on the device.
 

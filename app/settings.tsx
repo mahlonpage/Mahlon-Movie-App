@@ -1,13 +1,15 @@
 import { useState } from 'preact/hooks';
-import type { Action, Condition, Config, Field, FilmsFile, LetterboxdFile, Op, Rule, Trigger } from '../shared/types.ts';
-import { ATTRS, THEATERS } from '../shared/config.ts';
+import type { Action, Condition, Config, Field, FilmsFile, LetterboxdFile, ListsFile, Op, Rule, Trigger } from '../shared/types.ts';
+import { ATTRS, listUrl, THEATERS } from '../shared/config.ts';
+import { parseExport } from '../shared/letterboxd.ts';
 import { matches, type Ctx, type Evaluated } from '../shared/rules.ts';
+import { unzipCsv } from './unzip.ts';
 import type { Update } from './main.tsx';
 
 type Kind = 'flag' | 'pick' | 'text' | 'number';
 const FIELDS: Record<Field, [string, Kind]> = {
-  watchlist: ['On my watchlist', 'flag'], seen: ['I have seen it', 'flag'], list: ['On Letterboxd list', 'pick'],
-  myRating: ['My rating', 'number'], lbRating: ['Letterboxd rating', 'number'], attr: ['Attribute', 'pick'],
+  watchlist: ['On my watchlist', 'flag'], seen: ['I have seen it', 'flag'], list: ['On list', 'pick'],
+  myRating: ['My rating (of 5)', 'number'], rating: ['TMDB rating (of 10)', 'number'], attr: ['Attribute', 'pick'],
   director: ['Director', 'text'], title: ['Title', 'text'], year: ['Year', 'number'], runtime: ['Minutes long', 'number'],
   theater: ['Theater', 'pick'], wide: ['Wide release', 'flag'], new: ['Newly added', 'flag'], workHours: ['During work hours', 'flag'],
 };
@@ -33,11 +35,11 @@ function describe(r: Rule): string {
   return parts.join(r.match === 'any' ? ' or ' : ' and ') || 'No conditions yet';
 }
 
-interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; ctx: Ctx; onLock: () => void }
+interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; onImport: (lb: LetterboxdFile) => Promise<void>; ctx: Ctx; onLock: () => void }
 
-export function Settings({ config, update, films, file, lb, ctx, onLock }: Props) {
+export function Settings({ config, update, films, file, lb, lists, onImport, ctx, onLock }: Props) {
   const [editing, setEditing] = useState<Rule | null>(null);
-  const setLb = (x: Partial<Config['letterboxd']>) => update((c) => ({ ...c, letterboxd: { ...c.letterboxd, ...x } }));
+  const [importing, setImporting] = useState('');
   const count = (r: Rule) => films.filter(({ film, screenings }) =>
     screenings.length ? screenings.some((x) => matches(r, film, x.s, ctx)) : matches(r, film, null, ctx)).length;
   const ago = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'never');
@@ -73,26 +75,48 @@ export function Settings({ config, update, films, file, lb, ctx, onLock }: Props
           <button key={m} aria-pressed={config.workHours === m} onClick={() => update((c) => ({ ...c, workHours: m }))}>{m[0]!.toUpperCase() + m.slice(1)}</button>)}</div>
       </section>
 
-      <section><h2>Letterboxd</h2>
-        <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${lb.watchlist.length} on watchlist. Updated ${ago(file?.letterboxd.checkedAt)}.` : 'Not loaded yet. It loads at the next check after you add your username.'}</p>
-        {file?.letterboxd.error && <p class="error">{file.letterboxd.error}</p>}
-        <label>Username<input value={config.letterboxd.username} autocapitalize="none" autocorrect="off" onChange={(e) => setLb({ username: e.currentTarget.value.trim() })} /></label>
-        {config.letterboxd.lists.map((l) => <div key={l.label} class="item"><div><b>{l.label}</b>
-          <span class="muted">{lb?.lists[l.label] ? `${lb.lists[l.label]!.length} films` : 'Loads at the next check'}</span></div>
-          <button class="link" onClick={() => setLb({ lists: config.letterboxd.lists.filter((x) => x !== l) })}>Remove</button></div>)}
+      <section><h2>Lists</h2>
+        <p class="muted">Films on these get a badge, and you can use them in rules. Any public list on <a href="https://mdblist.com/toplists/" target="_blank" rel="noopener">mdblist.com</a> works, and is refreshed daily.</p>
+        {config.lists.map((l) => {
+          const got = lists?.[l.url];
+          const used = config.rules.filter((r) => r.conditions.some((c) => c.field === 'list' && c.value === l.label));
+          return <div key={l.url} class="item"><div><b>{l.label}</b>
+            <span class="muted">{got?.ids.length ? `${got.ids.length} films, checked ${ago(got.checkedAt)}` : got?.error ? '' : 'Loads at the next check'}</span>
+            {got?.error && <span class="error">{got.error}</span>}</div>
+            <a href={l.url} target="_blank" rel="noopener">View</a>
+            <button class="link" onClick={() => {
+              if (used.length && !confirm(`${used.map((r) => r.name).join(', ')} uses this list and will stop matching. Remove it?`)) return;
+              update((c) => ({ ...c, lists: c.lists.filter((x) => x.url !== l.url) }));
+            }}>Remove</button></div>;
+        })}
         <form class="stack" onSubmit={(e) => {
           e.preventDefault();
           const form = e.currentTarget as HTMLFormElement, d = new FormData(form);
-          const label = String(d.get('label')).trim(), url = String(d.get('url')).trim();
-          if (!/letterboxd\.com\/[\w-]+\/list\/[\w-]+/i.test(url)) return alert('Paste a full link like letterboxd.com/someone/list/name');
-          if (config.letterboxd.lists.some((l) => l.label === label)) return alert('You already have a list with that label.');
-          setLb({ lists: [...config.letterboxd.lists, { label, url }] });
+          const label = String(d.get('label')).trim(), url = listUrl(String(d.get('url')));
+          if (!url) return alert('Paste a link like mdblist.com/lists/someone/list-name');
+          if (!label || config.lists.some((l) => l.label === label || l.url === url)) return alert('You already have that list or label.');
+          update((c) => ({ ...c, lists: [...c.lists, { label, url }] }));
           form.reset();
         }}>
-          <label>List label<input name="label" required maxLength={24} placeholder="Top 500" /></label>
-          <label>List link<input name="url" required inputMode="url" autocapitalize="none" placeholder="letterboxd.com/…/list/…" /></label>
+          <label>List link<input name="url" required inputMode="url" autocapitalize="none" placeholder="mdblist.com/lists/…" /></label>
+          <label>Badge<input name="label" required maxLength={24} placeholder="Sight & Sound" /></label>
           <button class="add">Add list</button>
         </form>
+      </section>
+
+      <section><h2>Letterboxd</h2>
+        <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated, ${lb.watchlist.length} on watchlist. Imported ${ago(lb.importedAt)}.` : 'Import your films, ratings and watchlist.'}</p>
+        <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat whenever you want to refresh it.</p>
+        <label class="add file">{importing === 'busy' ? 'Importing…' : 'Import Letterboxd .zip'}
+          <input type="file" accept=".zip,application/zip" disabled={importing === 'busy'} onChange={async (e) => {
+            const input = e.currentTarget, zip = input.files?.[0];
+            if (!zip) return;
+            setImporting('busy');
+            try { await onImport(parseExport(await unzipCsv(zip))); setImporting(''); }
+            catch (x) { setImporting((x as Error).message); }
+            input.value = '';
+          }} /></label>
+        {importing && importing !== 'busy' && <p class="error" role="alert">{importing}</p>}
       </section>
 
       <section><h2>Theaters</h2>
@@ -111,7 +135,7 @@ export function Settings({ config, update, films, file, lb, ctx, onLock }: Props
 
       <section>
         <button class="add" onClick={onLock}>Lock this device</button>
-        <p class="muted small">This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings are from Letterboxd. “Wide release” is an estimate.</p>
+        <p class="muted small">This product uses the TMDB API but is not endorsed or certified by TMDB. Lists are from MDBList. “Wide release” is an estimate.</p>
       </section>
     </main>
   );
@@ -124,7 +148,7 @@ function RuleEditor({ rule, config, count, isNew, onSave, onCancel, onDelete }: 
   const [r, setR] = useState(rule);
   const setC = (i: number, x: Partial<Condition>) => setR({ ...r, conditions: r.conditions.map((c, j) => (j === i ? { ...c, ...x } : c)) });
   const options = (f: Field): [string, string][] =>
-    f === 'theater' ? THEATERS.map((t) => [t.id, t.name]) : (f === 'attr' ? ATTRS : config.letterboxd.lists.map((l) => l.label)).map((x) => [x, x]);
+    f === 'theater' ? THEATERS.map((t) => [t.id, t.name]) : (f === 'attr' ? ATTRS : config.lists.map((l) => l.label)).map((x) => [x, x]);
   const incomplete = !r.conditions.length || r.conditions.some((c) => FIELDS[c.field][1] !== 'flag' && (c.value === null || c.value === ''))
     || (r.action.type === 'alert' && !r.action.on.length) || (r.action.type === 'score' && !r.action.points);
   const n = count(r), a = r.action;

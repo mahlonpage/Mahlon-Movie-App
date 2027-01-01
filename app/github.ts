@@ -1,4 +1,4 @@
-import type { Config, FilmsFile, LetterboxdFile } from '../shared/types.ts';
+import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { withDefaults } from '../shared/config.ts';
 
 export const OWNER = 'mahlonpage';
@@ -25,6 +25,7 @@ async function raw<T>(name: string): Promise<T | null> {
   return r.json();
 }
 export const loadFilms = () => raw<FilmsFile>('films.json');
+export const loadLists = () => raw<ListsFile>('lists.json');
 export const loadLetterboxd = () => raw<LetterboxdFile>('letterboxd.json');
 
 const decode = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
@@ -34,17 +35,36 @@ const encode = (s: string) => {
   return btoa(out);
 };
 
-async function readConfig(token: string): Promise<{ config: Config; sha?: string }> {
-  const r = await fetch(`${API}/contents/config.json?ref=data`, { headers: headers(token), cache: 'no-store' });
-  if (r.status === 404) return { config: withDefaults(null) };
-  if (!r.ok) throw new Error(`Could not load your settings (${r.status})`);
+const contents = (name: string) => `${API}/contents/${name}`;
+
+async function readFile(token: string, name: string): Promise<{ text: string | null; sha?: string }> {
+  const r = await fetch(`${contents(name)}?ref=data`, { headers: headers(token), cache: 'no-store' });
+  if (r.status === 404) return { text: null };
+  if (!r.ok) throw new Error(`Could not load ${name} (${r.status})`);
   const j = await r.json();
-  return { config: withDefaults(JSON.parse(decode(j.content))), sha: j.sha };
+  return { text: decode(j.content ?? ''), sha: j.sha };
+}
+
+async function writeFile(token: string, name: string, value: unknown, message: string): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { sha } = await readFile(token, name);
+    const r = await fetch(contents(name), {
+      method: 'PUT', headers: headers(token),
+      body: JSON.stringify({ message, branch: 'data', sha, content: encode(JSON.stringify(value, null, 1) + '\n') }),
+    });
+    if (r.ok) return;
+    if (r.status === 403) throw new Error('Your token cannot write. It needs Contents: Read and write on this repo.');
+    if (r.status === 404) throw new Error('GitHub could not find the data branch. Run the "Update movies" action once, and check your token covers this repo.');
+    // 409 means the scraper committed at the same moment; read again and retry.
+    if (r.status !== 409) throw new Error(`GitHub did not save it (${r.status})`);
+  }
+  throw new Error('GitHub was busy. Try again.');
 }
 
 export async function loadConfig(token: string): Promise<Config> {
   try {
-    const { config } = await readConfig(token);
+    const { text } = await readFile(token, 'config.json');
+    const config = withDefaults(text ? JSON.parse(text) : null);
     localStorage.setItem('config', JSON.stringify(config));
     return config;
   } catch (e) {
@@ -55,17 +75,9 @@ export async function loadConfig(token: string): Promise<Config> {
 }
 
 export async function saveConfig(token: string, config: Config): Promise<void> {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const { sha } = await readConfig(token);
-    const r = await fetch(`${API}/contents/config.json`, {
-      method: 'PUT', headers: headers(token),
-      body: JSON.stringify({ message: 'Update settings from the app', branch: 'data', sha, content: encode(JSON.stringify(config, null, 1) + '\n') }),
-    });
-    if (r.ok) { localStorage.setItem('config', JSON.stringify(config)); return; }
-    // 409 means the scraper committed at the same moment; read again and retry.
-    if (r.status === 403) throw new Error('Your token cannot write. It needs Contents: Read and write on this repo.');
-    if (r.status === 404) throw new Error('GitHub could not find the data branch. Run the "Update movies" action once, and check your token covers this repo.');
-    if (r.status !== 409) throw new Error(`GitHub did not save it (${r.status})`);
-  }
-  throw new Error('GitHub was busy. Try again.');
+  await writeFile(token, 'config.json', config, 'Update settings from the app');
+  localStorage.setItem('config', JSON.stringify(config));
 }
+
+export const saveLetterboxd = (token: string, file: LetterboxdFile) =>
+  writeFile(token, 'letterboxd.json', file, 'Import Letterboxd export from the app');

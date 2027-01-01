@@ -1,17 +1,18 @@
-import type { Condition, Config, Film, LetterboxdFile, LocalTime, Rule, Screening } from './types.ts';
+import { filmKey } from './letterboxd.ts';
+import type { Condition, Config, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening } from './types.ts';
 import { dayNumber } from './time.ts';
 import { inWorkHours } from './workhours.ts';
 
 export interface Personal {
   seen: Record<string, number | null>;
   watchlist: Set<string>;
-  lists: Record<string, Set<string>>;
+  lists: Record<string, Set<number>>;
 }
-export function personal(lb: LetterboxdFile | null): Personal {
+export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, config: Config): Personal {
   return {
     seen: lb?.seen ?? {},
     watchlist: new Set(lb?.watchlist),
-    lists: Object.fromEntries(Object.entries(lb?.lists ?? {}).map(([k, v]) => [k, new Set(v)])),
+    lists: Object.fromEntries(config.lists.map((l) => [l.label, new Set(lists?.[l.url]?.ids)])),
   };
 }
 
@@ -19,11 +20,17 @@ export interface Ctx { config: Config; me: Personal; now: LocalTime }
 
 const fold = (s: unknown) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
-export const onWatchlist = (f: Film, me: Personal) => !!f.lbSlug && me.watchlist.has(f.lbSlug);
-export const isSeen = (f: Film, me: Personal) => !!f.lbSlug && f.lbSlug in me.seen;
-export const myRating = (f: Film, me: Personal) => (f.lbSlug ? me.seen[f.lbSlug] ?? null : null);
+/** The export has no ids, so match on title and year, allowing a year either way for festival dates. */
+function find(f: Film, has: (key: string) => boolean): string | null {
+  if (!f.year) return null;
+  return [0, 1, -1].map((d) => filmKey(f.title, f.year! + d)).find(has) ?? null;
+}
+const seenKey = (f: Film, me: Personal) => find(f, (k) => Object.hasOwn(me.seen, k));
+export const onWatchlist = (f: Film, me: Personal) => find(f, (k) => me.watchlist.has(k)) !== null;
+export const isSeen = (f: Film, me: Personal) => seenKey(f, me) !== null;
+export const myRating = (f: Film, me: Personal) => { const k = seenKey(f, me); return k ? me.seen[k]! : null; };
 export const listsOf = (f: Film, me: Personal) =>
-  Object.keys(me.lists).filter((l) => f.lbSlug && me.lists[l]!.has(f.lbSlug));
+  Object.keys(me.lists).filter((l) => f.tmdbId !== null && me.lists[l]!.has(f.tmdbId));
 export const isNew = (f: Film, c: Ctx) => dayNumber(c.now) - dayNumber(f.firstSeen) < c.config.newDays;
 export const attrsOf = (f: Film, s: Screening | null) =>
   s ? [...new Set([...f.attrs, ...s.attrs])] : [...new Set([...f.attrs, ...f.screenings.flatMap((x) => x.attrs)])];
@@ -49,7 +56,7 @@ function test(c: Condition, f: Film, s: Screening | null, ctx: Ctx): boolean {
     case 'title': return text(f.title);
     case 'director': return text(f.director);
     case 'myRating': return num(myRating(f, ctx.me));
-    case 'lbRating': return num(f.lbRating);
+    case 'rating': return num(f.rating ?? null);
     case 'year': return num(f.year);
     case 'runtime': return num(f.runtime);
   }

@@ -1,10 +1,10 @@
 import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Config, FilmsFile, LetterboxdFile } from '../shared/types.ts';
+import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
-import { checkToken, loadConfig, loadFilms, loadLetterboxd, OWNER, REPO, saveConfig } from './github.ts';
+import { checkToken, loadConfig, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
 import { Browse } from './browse.tsx';
 import { Settings } from './settings.tsx';
 import './style.css';
@@ -64,7 +64,7 @@ type Tab = 'new' | 'playing' | 'soon' | 'settings';
 const TABS: [Tab, string][] = [['playing', 'Playing'], ['new', 'New'], ['soon', 'Coming soon'], ['settings', 'Settings']];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
-  const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null }>();
+  const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null }>();
   const [config, setConfig] = useState<Config>();
   const [error, setError] = useState('');
   const [save, setSave] = useState<'' | 'saving' | 'saved' | string>('');
@@ -76,8 +76,9 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
 
   async function load() {
     try {
-      const [films, lb] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null)]);
-      setFiles({ films, lb }); setError('');
+      const [films, lb, lists] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null)]);
+      // GitHub's public copy can lag a few minutes behind an import made here, so keep the newer one.
+      setFiles((was) => ({ films, lists, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
   }
@@ -116,7 +117,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     });
   };
 
-  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null), now } : null, [config, files, now]);
+  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config), now } : null, [config, files, now]);
   const all = useMemo(() => (ctx && files?.films ? files.films.films.map((f) => evaluate(f, ctx)) : []), [ctx, files]);
 
   if (error && !(files && config)) return <main class="login"><p class="error">{error}</p><button class="primary" onClick={() => location.reload()}>Try again</button></main>;
@@ -124,7 +125,8 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   return (
     <>
       {tab === 'settings'
-        ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} ctx={ctx} onLock={onLock} />
+        ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} lists={files.lists}
+            onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} ctx={ctx} onLock={onLock} />
         : files.films
           ? <Browse key={tab} view={tab} films={all} ctx={ctx} update={update} file={files.films} />
           : <main class="login"><h1>No movies yet</h1><p class="muted">Run the “Update movies” action once on GitHub, then reload. It can take a few minutes the first time.</p></main>}

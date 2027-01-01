@@ -14,18 +14,27 @@ export const defaultConfig: Config = {
   ],
   workHours: 'dim',
   newDays: 14,
-  letterboxd: { username: '', everyHours: 24, lists: [] },
+  lists: [
+    { label: 'Top 500', url: 'https://mdblist.com/lists/spon23/letterboxd-top-500-films' },
+    { label: 'Best Picture', url: 'https://mdblist.com/lists/sheeper/oscar-best-picture-winners' },
+    { label: "Palme d'Or", url: 'https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor' },
+  ],
   theaters: { ifc: { enabled: true, everyMinutes: 15 } },
   hiddenFilms: [],
   matches: {},
 };
+
+/** The plain address of an MDBList list from any link to it, or null. */
+export function listUrl(text: string): string | null {
+  const m = text.trim().match(/^(?:https?:\/\/)?(?:www\.)?mdblist\.com\/lists\/([\w.-]+)\/([\w-]+)/i);
+  return m ? `https://mdblist.com/lists/${m[1]}/${m[2]}` : null;
+}
 
 /** Fills in anything missing, so older saved settings keep working. */
 export function withDefaults(c: Partial<Config> | null | undefined): Config {
   const d = defaultConfig;
   return {
     ...d, ...c,
-    letterboxd: { ...d.letterboxd, ...c?.letterboxd },
     theaters: { ...d.theaters, ...c?.theaters },
   };
 }

@@ -48,8 +48,8 @@ export interface Film {
   poster: string | null;
   /** True when `poster` is a landscape still from the theater, not a real poster. */
   still: boolean;
-  lbSlug: string | null;
-  lbRating: number | null;
+  /** TMDB average, out of 10 */
+  rating: number | null;
   wide: boolean;
   attrs: string[];
   opens: string | null;
@@ -61,23 +61,24 @@ export interface Film {
 export interface FilmsFile {
   updatedAt: string;
   theaters: { id: string; name: string; checkedAt: string | null; error: string | null }[];
-  letterboxd: { checkedAt: string | null; error: string | null };
   films: Film[];
 }
 
 export interface LetterboxdFile {
-  username: string;
-  /** slug -> my rating, or null when seen but unrated */
+  importedAt: string;
+  /** film key ("title|year") -> my rating, or null when seen but unrated */
   seen: Record<string, number | null>;
   watchlist: string[];
-  lists: Record<string, string[]>;
 }
+
+/** list link -> its films, as TMDB ids */
+export type ListsFile = Record<string, { ids: number[]; checkedAt: string; error: string | null }>;
 
 export type Field =
   | 'watchlist' | 'seen' | 'wide' | 'new' | 'workHours'
   | 'list' | 'attr' | 'theater'
   | 'title' | 'director'
-  | 'myRating' | 'lbRating' | 'year' | 'runtime';
+  | 'myRating' | 'rating' | 'year' | 'runtime';
 export type Op = 'is' | 'not' | 'gte' | 'lte';
 export interface Condition { field: Field; op: Op; value: string | number | null }
 
@@ -100,7 +101,7 @@ export interface Config {
   rules: Rule[];
   workHours: 'show' | 'dim' | 'hide';
   newDays: number;
-  letterboxd: { username: string; everyHours: number; lists: { label: string; url: string }[] };
+  lists: { label: string; url: string }[];
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
   hiddenFilms: string[];
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */
