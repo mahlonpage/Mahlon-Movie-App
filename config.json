@@ -282,6 +282,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "5631b000-0a57-44dc-8df1-8f7fcf6a666b",
+   "name": "35mm",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "35mm"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
