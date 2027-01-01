@@ -170,6 +170,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "72f3e562-b749-4c69-863c-198ff6d9334f",
+   "name": "4K",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "4K"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
