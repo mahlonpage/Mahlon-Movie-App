@@ -14,11 +14,6 @@ export const longDay = f({ weekday: 'long', month: 'long', day: 'numeric' });
 const timeFmt = f({ hour: 'numeric', minute: '2-digit' });
 const asDate = (s: string) => new Date(s.length > 10 ? s + 'Z' : s + 'T00:00Z');
 export const time = (s: string) => timeFmt.format(asDate(s));
-/** "12:20, 2:30, 4:40 PM": am or pm only where it changes. */
-const timeList = (starts: string[]) => starts.map((s, i) => {
-  const next = starts[i + 1];
-  return next && (s.slice(11) < '12') === (next.slice(11) < '12') ? time(s).replace(/\s[AP]M/, '') : time(s);
-}).join(', ');
 export const dayName = (d: string, now: string, fmt = dayFmt) =>
   d === now.slice(0, 10) ? 'Today' : d === addDays(now, 1) ? 'Tomorrow' : fmt.format(asDate(d));
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -133,18 +128,15 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
     })]).filter(([, list]) => list.length) as [string, typeof posters][];
   const pick = ([k, label]: [Quick, string]) => <button key={k} aria-pressed={quick.includes(k)}
     onClick={() => setQuick(quick.includes(k) ? quick.filter((x) => x !== k) : [...quick, k])}>{label}</button>;
-  const card = ({ e, shows, next, score }: (typeof posters)[number]) => {
+  const card = ({ e, shows }: (typeof posters)[number]) => {
     const { film } = e, mine = myRating(film, me);
     const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
     const dim = shows.every((x) => x.faint);
-    const oneDay = when !== '' && when !== 'weekend';
-    const only = e.screenings.filter((x) => canGo(x.s)).length === 1;
     const at = byTheater(shows, (x) => x.s);
     return <li key={film.key}><button class={`film ${dim ? 'dim' : ''}`} style={frame(many ? at.map(([t]) => t) : [])} onClick={() => setOpen({ key: film.key })}>
       <span class={`poster ${film.still ? 'still' : ''}`}>
         {film.poster ? <img src={film.poster} alt="" loading="lazy" onError={noImage} /> : null}
         {isSeen(film, me) && <span class="pill mine">{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
-        {score !== 0 && <b class="score" aria-label={`Score ${points(score)}`}>{points(score)}</b>}
         {e.screenings.some((x) => x.ticket) ? <span class="flag have">Tickets</span> : onWatchlist(film, me) && <span class="flag">Watchlist</span>}
         {stars5(film, me) !== null && <span class="pill avg"><Average film={film} me={me} /></span>}
       </span>
@@ -152,9 +144,6 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
       <span class="text">
         <strong>{film.title}</strong>
         <span class="by"><span>{film.director ?? film.year}</span>{film.runtime && <span>{film.runtime} min</span>}</span>
-        {oneDay ? at.map(([t, xs]) =>
-          <span key={t} class="when">{at.length > 1 && <><Place id={t} />{' '}</>}{timeList(xs.map((x) => x.s.start))}</span>)
-          : <span class="when">{dayName(next.slice(0, 10), now).replace(',', '')}, {time(next).replace(':00', '')}{shows.length > 1 ? ` +${shows.length - 1}` : only ? ' only' : ''}</span>}
         <Tags tags={[...tags, ...listsOf(film, me)]} />
       </span>
     </button></li>;
