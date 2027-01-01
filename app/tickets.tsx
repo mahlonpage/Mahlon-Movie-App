@@ -44,9 +44,10 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
     return <li key={t.id} class="ticket">
     <div class="line">
       <button class="film-row" disabled={!live} onClick={() => setOpen(t)}>
+        <b class="at-time">{time(t.start).slice(0, -3)}<small> {time(t.start).slice(-2)}</small></b>
         <Thumb film={t} />
         <span class="what"><strong>{t.title}</strong>
-          <span class="sub"><b>{time(t.start)}</b>{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}<Place id={t.theater} />{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
+          <span class="sub">{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}<Place id={t.theater} />{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
           <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} />
           {n > 1 && <span class="who">{whoHas(t)}</span>}</span>
       </button>
