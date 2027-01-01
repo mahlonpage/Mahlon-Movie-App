@@ -1,10 +1,10 @@
 import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
-import { checkToken, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
+import { checkToken, loadAverages, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
 import { Browse, type View } from './browse.tsx';
 import { Settings } from './settings.tsx';
 import './style.css';
@@ -64,7 +64,7 @@ type Tab = View | 'settings';
 const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['settings', 'Settings']];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
-  const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null }>();
+  const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
   const [config, setConfig] = useState<Config>();
   const [error, setError] = useState('');
   const [save, setSave] = useState<'' | 'saving' | 'saved' | string>('');
@@ -76,15 +76,22 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
 
   async function load() {
     try {
-      const [films, lb, lists, diary] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null), loadDiary().catch(() => null)]);
+      const [films, lb, lists, diary, averages] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null), loadDiary().catch(() => null),
+        loadAverages().then((f) => f && auth.unseal<Averages>(f)).catch(() => null)]);
       // GitHub's public copy can lag a few minutes behind an import made here, so keep the newer one.
-      setFiles((was) => ({ films, lists, diary, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
+      setFiles((was) => ({ films, lists, diary, averages, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
   }
   useEffect(() => {
     load();
-    loadConfig(token).then(setConfig, (e) => setError(e.message));
+    loadConfig(token).then(async ({ config, fresh }) => {
+      setConfig(config);
+      // Let the next update encrypt Letterboxd averages for this device too.
+      const mine = fresh ? await auth.myDevice().catch(() => null) : null;
+      if (mine && !config.devices.some((d) => d.id === mine.device.id))
+        update((c) => ({ ...c, devices: [...c.devices, mine.device].slice(-10) }));
+    }).catch((e) => setError(e.message));
     let last = Date.now();
     const wake = () => {
       if (document.visibilityState === 'hidden') { if (pending.current) flush(); return; }
@@ -117,7 +124,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     });
   };
 
-  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config, files?.diary), now } : null, [config, files, now]);
+  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config, files?.diary, files?.averages), now } : null, [config, files, now]);
   const all = useMemo(() => (ctx && files?.films ? files.films.films.map((f) => evaluate(f, ctx)) : []), [ctx, files]);
 
   if (error && !(files && config)) return <main class="login"><p class="error">{error}</p><button class="primary" onClick={() => location.reload()}>Try again</button></main>;
@@ -125,7 +132,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   return (
     <>
       {tab === 'settings'
-        ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary}
+        ? <Settings config={ctx.config} update={update} films={all} file={files.films} lb={files.lb} lists={files.lists} diary={files.diary} averages={files.averages}
             onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} ctx={ctx} onLock={onLock} />
         : files.films
           ? <Browse view={tab} films={all} ctx={ctx} update={update} file={files.films} />

@@ -79,6 +79,9 @@ export interface DiaryFile {
   films: Record<string, { rating: number | null; at: string }>;
 }
 
+/** Letterboxd averages out of 5, by TMDB id; null when it has none. */
+export type Averages = Record<string, { rating: number | null; at: string }>;
+
 /** list link -> its films, as TMDB ids */
 export type ListsFile = Record<string, { ids: number[]; checkedAt: string; error: string | null }>;
 
@@ -86,7 +89,7 @@ export type Field =
   | 'watchlist' | 'seen' | 'wide' | 'new' | 'workHours'
   | 'list' | 'attr' | 'theater'
   | 'title' | 'director'
-  | 'myRating' | 'rating' | 'year' | 'runtime';
+  | 'myRating' | 'lbRating' | 'rating' | 'year' | 'runtime';
 export type Op = 'is' | 'not' | 'gte' | 'lte';
 export interface Condition { field: Field; op: Op; value: string | number | null }
 
@@ -114,6 +117,8 @@ export interface Config {
   watchlistUrl: string;
   /** Letterboxd username whose feed is read, or '' for none */
   letterboxdUser: string;
+  /** Devices allowed to read the encrypted Letterboxd averages */
+  devices: { id: string; key: string }[];
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
   hiddenFilms: string[];
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */

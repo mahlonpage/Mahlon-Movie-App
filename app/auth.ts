@@ -1,3 +1,5 @@
+import { newDevice, openOnDevice, type Device, type Sealed } from '../shared/seal.ts';
+
 // The GitHub token is encrypted with the password and kept only on this device.
 // "Stay unlocked" stores the derived key as a non-extractable CryptoKey in IndexedDB.
 const VAULT = 'vault';
@@ -65,3 +67,17 @@ export async function resume(): Promise<string | null> {
 
 export const lock = () => db('readwrite', (s) => s.delete('key')).catch(() => {});
 export async function forget(): Promise<void> { await lock(); localStorage.removeItem(VAULT); }
+
+interface Mine { device: Device; priv: CryptoKey }
+/** This device's own key pair for reading Letterboxd averages, made on first use. */
+export async function myDevice(): Promise<Mine> {
+  const had = await db<Mine | undefined>('readonly', (s) => s.get('device'));
+  if (had) return had;
+  const made = await newDevice();
+  await db('readwrite', (s) => s.put(made, 'device'));
+  return made;
+}
+export async function unseal<T>(file: Sealed): Promise<T | null> {
+  const { device, priv } = await myDevice();
+  return openOnDevice<T>(file, device.id, priv);
+}

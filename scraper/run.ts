@@ -1,10 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { allLists, withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
 import { addDays, nyNow } from '../shared/time.ts';
 import { updateLists } from './mdblist.ts';
+import type { Sealed } from '../shared/seal.ts';
+import { updateAverages } from './averages.ts';
 import { updateDiary } from './feed.ts';
 import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
@@ -86,13 +88,25 @@ if (/^\w+$/.test(config.letterboxdUser)) {
   check('feed', 'Letterboxd feed', diary.error, 48, diary.checkedAt);
 }
 
+// Letterboxd averages, saved encrypted. Optional: without the secret the app shows TMDB's.
+const mdbKey = process.env.MDBLIST_API_KEY?.trim();
+let averages: Averages | null = null;
+if (mdbKey) {
+  const wanted = new Map(sources.map((f) => state.tmdb[sourceId(f)]).filter((m) => m?.id).map((m) => [m!.id!, { id: m!.id!, year: m!.year ?? null }]));
+  const r = await updateAverages([...wanted.values()], mdbKey, config.devices, load<Sealed>('ratings.json'));
+  averages = r.averages;
+  if (r.file) save('ratings.json', r.file);
+  if (r.asked) check('averages', 'Letterboxd averages', r.error, 120);
+  console.log(`Letterboxd averages: ${Object.values(r.averages).filter((a) => a.rating !== null).length} of ${wanted.size} films, ${r.asked} looked up, ${config.devices.length} device(s)`);
+}
+
 // 4. Merge. Films present on a theater's first run count as new from their opening date, not from today.
 const films = merge(sources, state.tmdb, (id, f) => {
   const seen = state.seen.films[id];
   if (seen) return seen;
   return !state.seeded.includes(f.theater) && f.opens && f.opens < now.slice(0, 10) ? `${f.opens}T00:00` : now;
 });
-const ctx = { config, me: personal(lb, lists, config, diary), now };
+const ctx = { config, me: personal(lb, lists, config, diary, averages), now };
 
 // 5. Alerts. Hold a new film back (up to 6 hours) while TMDB is failing, so that
 // "on my watchlist" is judged on real data instead of being missed for good.

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import type { Action, Condition, Config, DiaryFile, Field, FilmsFile, LetterboxdFile, ListsFile, Op, Rule, Trigger } from '../shared/types.ts';
+import type { Action, Averages, Condition, Config, DiaryFile, Field, FilmsFile, LetterboxdFile, ListsFile, Op, Rule, Trigger } from '../shared/types.ts';
 import { ATTRS, listUrl, THEATERS } from '../shared/config.ts';
 import { parseExport } from '../shared/letterboxd.ts';
 import { matches, type Ctx, type Evaluated } from '../shared/rules.ts';
@@ -9,7 +9,7 @@ import type { Update } from './main.tsx';
 type Kind = 'flag' | 'pick' | 'text' | 'number';
 const FIELDS: Record<Field, [string, Kind]> = {
   watchlist: ['On my watchlist', 'flag'], seen: ['I have seen it', 'flag'], list: ['On list', 'pick'],
-  myRating: ['My rating (of 5)', 'number'], rating: ['TMDB rating (of 10)', 'number'], attr: ['Attribute', 'pick'],
+  myRating: ['My rating (of 5)', 'number'], lbRating: ['Letterboxd average (of 5)', 'number'], rating: ['TMDB rating (of 10)', 'number'], attr: ['Attribute', 'pick'],
   director: ['Director', 'text'], title: ['Title', 'text'], year: ['Year', 'number'], runtime: ['Minutes long', 'number'],
   theater: ['Theater', 'pick'], wide: ['Wide release', 'flag'], new: ['Newly added', 'flag'], workHours: ['During work hours', 'flag'],
 };
@@ -35,9 +35,9 @@ function describe(r: Rule): string {
   return parts.join(r.match === 'any' ? ' or ' : ' and ') || 'No conditions yet';
 }
 
-interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; onImport: (lb: LetterboxdFile) => Promise<void>; ctx: Ctx; onLock: () => void }
+interface Props { config: Config; update: Update; films: Evaluated[]; file: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null; onImport: (lb: LetterboxdFile) => Promise<void>; ctx: Ctx; onLock: () => void }
 
-export function Settings({ config, update, films, file, lb, lists, diary, onImport, ctx, onLock }: Props) {
+export function Settings({ config, update, films, file, lb, lists, diary, averages, onImport, ctx, onLock }: Props) {
   const [editing, setEditing] = useState<Rule | null>(null);
   const [importing, setImporting] = useState('');
   const count = (r: Rule) => films.filter(({ film, screenings }) =>
@@ -106,6 +106,7 @@ export function Settings({ config, update, films, file, lb, lists, diary, onImpo
 
       <section><h2>Letterboxd</h2>
         <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated, ${lb.watchlist.length} on watchlist. Imported ${ago(lb.importedAt)}.` : 'Import your films, ratings and watchlist.'}</p>
+        <p class="muted">{averages ? `Averages: ${Object.values(averages).filter((a) => a.rating !== null).length} films have a Letterboxd rating.` : 'Letterboxd averages appear on this device after the next update. Until then you see TMDB ratings.'}</p>
         {config.letterboxdUser && <p class={diary?.error ? 'error' : 'muted'}>{diary?.error ? `Could not read your Letterboxd feed: ${diary.error}` : diary ? `Feed: ${Object.keys(diary.films).length} recent films, checked ${ago(diary.checkedAt)}.` : 'Your feed of newly logged films loads at the next check.'}</p>}
         <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat if you rate films without logging them, or change old ratings.</p>
         <label>Auto-updating watchlist (MDBList link)<input key={config.watchlistUrl} defaultValue={config.watchlistUrl} inputMode="url" autocapitalize="none" placeholder="mdblist.com/lists/you/external/…" onChange={(e) => {
@@ -145,7 +146,7 @@ export function Settings({ config, update, films, file, lb, lists, diary, onImpo
 
       <section>
         <button class="add" onClick={onLock}>Lock this device</button>
-        <p class="muted small">This product uses the TMDB API but is not endorsed or certified by TMDB. Lists are from MDBList. “Wide release” is an estimate.</p>
+        <p class="muted small">This product uses the TMDB API but is not endorsed or certified by TMDB. Lists and Letterboxd averages are from <a href="https://mdblist.com" target="_blank" rel="noopener">MDBList</a>. “Wide release” is an estimate.</p>
       </section>
     </main>
   );

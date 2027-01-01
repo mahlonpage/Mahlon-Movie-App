@@ -21,6 +21,7 @@ export const defaultConfig: Config = {
   ],
   watchlistUrl: 'https://mdblist.com/lists/mahlonpage/external/170840',
   letterboxdUser: 'mahlonpage',
+  devices: [],
   theaters: { ifc: { enabled: true, everyMinutes: 15 } },
   hiddenFilms: [],
   matches: {},

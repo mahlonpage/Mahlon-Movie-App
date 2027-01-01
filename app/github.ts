@@ -1,4 +1,5 @@
 import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Sealed } from '../shared/seal.ts';
 import { withDefaults } from '../shared/config.ts';
 
 export const OWNER = 'mahlonpage';
@@ -26,6 +27,7 @@ async function raw<T>(name: string): Promise<T | null> {
 }
 export const loadFilms = () => raw<FilmsFile>('films.json');
 export const loadLists = () => raw<ListsFile>('lists.json');
+export const loadAverages = () => raw<Sealed>('ratings.json');
 export const loadDiary = () => raw<DiaryFile>('diary.json');
 export const loadLetterboxd = () => raw<LetterboxdFile>('letterboxd.json');
 
@@ -62,15 +64,16 @@ async function writeFile(token: string, name: string, value: unknown, message: s
   throw new Error('GitHub was busy. Try again.');
 }
 
-export async function loadConfig(token: string): Promise<Config> {
+/** `fresh` is false when offline, where this is only the last copy and must not be saved back. */
+export async function loadConfig(token: string): Promise<{ config: Config; fresh: boolean }> {
   try {
     const { text } = await readFile(token, 'config.json');
     const config = withDefaults(text ? JSON.parse(text) : null);
     localStorage.setItem('config', JSON.stringify(config));
-    return config;
+    return { config, fresh: true };
   } catch (e) {
     const saved = localStorage.getItem('config');
-    if (saved) return withDefaults(JSON.parse(saved));
+    if (saved) return { config: withDefaults(JSON.parse(saved)), fresh: false };
     throw e;
   }
 }

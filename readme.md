@@ -6,6 +6,7 @@ App: https://mahlonpage.github.io/Mahlon-Movie-App/
 
 ## Setup
 1. In **Settings > Secrets and variables > Actions**, add `TMDB_API_KEY` and `NTFY_TOPIC`.
+   `MDBLIST_API_KEY` is optional and adds Letterboxd averages, which are stored encrypted.
 2. In **Actions > Update movies**, choose **Run workflow** (tick the test notification to check alerts).
 3. Open the app, choose a password, and paste a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to this repo with **Contents: Read and write**.
 4. In the app's Settings, import the `.zip` from Letterboxd's data export, and add any public MDBList lists.

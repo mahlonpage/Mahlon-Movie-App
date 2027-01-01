@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { FilmsFile, Screening } from '../shared/types.ts';
-import { attrsOf, isSeen, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type ScoredScreening } from '../shared/rules.ts';
+import type { Film, FilmsFile, Screening } from '../shared/types.ts';
+import { attrsOf, isSeen, lbAverage, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type Personal, type ScoredScreening } from '../shared/rules.ts';
 import { addDays } from '../shared/time.ts';
 import { canGo, inWhen, type When } from '../shared/when.ts';
 import type { Update } from './main.tsx';
@@ -17,8 +17,16 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCas
 export const stars = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
 const points = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
-const SORTS = { score: 'My score', date: 'Soonest', rating: 'TMDB rating', title: 'Title' };
+const SORTS = { score: 'My score', date: 'Soonest', rating: 'Rating', title: 'Title' };
 type Sort = keyof typeof SORTS;
+
+/** Out of 5: Letterboxd's average, or TMDB's when it has none. */
+const stars5 = (film: Film, me: Personal) => lbAverage(film, me) ?? (film.rating == null ? null : film.rating / 2);
+function Average({ film, me }: { film: Film; me: Personal }) {
+  const lb = lbAverage(film, me);
+  return lb !== null ? <span class="lb" aria-label={`Letterboxd average ${lb.toFixed(1)}`}>★ {lb.toFixed(1)}</span>
+    : film.rating != null ? <span class="tmdb">TMDB {film.rating.toFixed(1)}</span> : null;
+}
 type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'offwork';
 const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film'], ['offwork', 'Outside work']];
 const EVENTS = ['Q&A', 'Intro', 'Guest', 'Special event'];
@@ -59,7 +67,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
     return [{ e, hidden: !visible.length, shows: use, all: shows, next: use[0]!.s.start, score: Math.max(...use.map((x) => x.score)) }];
   });
   const posters = found.filter((x) => showHidden || !x.hidden).sort((a, b) =>
-    (sort === 'score' ? b.score - a.score : sort === 'rating' ? (b.e.film.rating ?? -1) - (a.e.film.rating ?? -1)
+    (sort === 'score' ? b.score - a.score : sort === 'rating' ? (stars5(b.e.film, me) ?? -1) - (stars5(a.e.film, me) ?? -1)
       : sort === 'title' ? a.e.film.title.localeCompare(b.e.film.title) : 0)
     || a.next.localeCompare(b.next) || a.e.film.title.localeCompare(b.e.film.title));
   const times = found.flatMap(({ e, all }) => all.map((x) => ({ e, x, hidden: !!(e.hiddenBy || x.hiddenBy) })));
@@ -107,7 +115,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
           <strong>{film.title}</strong>
           <span class="sub">{film.director ?? film.year}</span>
           <span class="sub">
-            {film.rating != null && <span class="lb">TMDB {film.rating.toFixed(1)}</span>}
+            <Average film={film} me={me} />
             {isSeen(film, me) && <span>{mine ? `You ${stars(mine)}` : 'Seen'}</span>}
           </span>
           <span class="sub when">{oneDay ? shows.map((x) => time(x.s.start)).join(', ') : `${dayName(next.slice(0, 10), now)} ${time(next)}${shows.length > 1 ? ` + ${shows.length - 1} more` : ''}`}</span>
@@ -159,7 +167,7 @@ function FilmSheet({ e, ctx, update, file, when, screening, onClose }: { e: Eval
           <div>
             <h2>{film.title}</h2>
             <p class="muted">{[film.director, film.year, film.runtime && `${film.runtime} min`, film.country].filter(Boolean).join(' · ')}</p>
-            <p>{film.rating != null && <span class="lb">TMDB {film.rating.toFixed(1)}/10 </span>}
+            <p><Average film={film} me={me} />{' '}
               {isSeen(film, me) ? `Seen${mine ? `, you gave it ${stars(mine)}` : ''}` : onWatchlist(film, me) ? 'On your watchlist' : ''}</p>
             <Tags tags={[...attrsOf(film, null), ...listsOf(film, me)]} />
           </div>
