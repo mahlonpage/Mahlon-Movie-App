@@ -15,9 +15,9 @@ App: https://mahlonpage.github.io/Mahlon-Movie-App/
 - `scraper/` runs in GitHub Actions (every 15 minutes, 8am to 8pm in New York), reads the theaters, TMDB, MDBList and my Letterboxd feed, and sends alerts.
 - `app/` is the website, published to GitHub Pages when `main` changes.
 - `shared/` holds the rules engine, used by both so alerts and the app agree.
-- The `data` branch holds the results and `config.json` (settings saved from the app) and `letterboxd.json` (the imported export).
+- The `data` branch holds the results and `config.json` (settings saved from the app) `letterboxd.json` (the imported export) and `tickets.json` (my tickets, encrypted so only my devices can read them).
 
-The password keeps casual visitors out, but this is a public site and its data is readable. Changing anything requires the GitHub token, which is encrypted and stays on the device.
+The password keeps casual visitors out, but this is a public site and its data is readable, except Letterboxd averages and tickets, which are encrypted. Changing anything requires the GitHub token, which is encrypted and stays on the device.
 
 ## Development
 `npm install`, then `npm run dev`, `npm test`, `npm run build`. `npm run scrape` writes to `.data/`.

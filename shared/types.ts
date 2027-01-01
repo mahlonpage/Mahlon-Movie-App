@@ -54,8 +54,23 @@ export interface Film {
   attrs: string[];
   opens: string | null;
   firstSeen: LocalTime;
+  /** When its current run was first listed. A film that returns after a month away starts a new run. */
+  runSince?: LocalTime;
   sources: { id: string; theater: string; url: string; title: string }[];
   screenings: Screening[];
+}
+
+/** A showing I have tickets for, with enough saved to list it after the theater takes it down. */
+export interface Ticket {
+  /** The screening's id */
+  id: string;
+  /** The film's key */
+  film: string;
+  title: string;
+  theater: string;
+  start: LocalTime;
+  runtime: number | null;
+  poster: string | null;
 }
 
 export interface FilmsFile {
@@ -124,9 +139,8 @@ export interface Config {
   /** Devices allowed to read the encrypted Letterboxd averages */
   devices: { id: string; key: string }[];
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
-  /** Films hidden by hand, for good: keys, with their titles so they can be listed after they stop playing */
-  hiddenFilms: string[];
-  hiddenTitles: Record<string, string>;
+  /** film key -> when I moved it to hidden. It counts only for the run that was on then. */
+  hidden: Record<string, { title: string; at: LocalTime }>;
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */
   matches: Record<string, number>;
 }

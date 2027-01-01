@@ -70,7 +70,10 @@ export async function forget(): Promise<void> { await lock(); localStorage.remov
 
 interface Mine { device: Device; priv: CryptoKey }
 /** This device's own key pair for reading Letterboxd averages, made on first use. */
-export async function myDevice(): Promise<Mine> {
+export const myDevice = (): Promise<Mine> => mine ??= findDevice().catch((e) => { mine = undefined; throw e; });
+// Asked for from several places at once, so they must share one answer or each would make its own.
+let mine: Promise<Mine> | undefined;
+async function findDevice(): Promise<Mine> {
   const had = await db<Mine | undefined>('readonly', (s) => s.get('device'));
   if (had) return had;
   const made = await newDevice();

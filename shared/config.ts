@@ -1,4 +1,5 @@
 import type { Config } from './types.ts';
+import { nyNow } from './time.ts';
 
 /** `short` is for tight spaces, where each theater also has its own color (`.t-<id>` in style.css). */
 export const THEATERS = [
@@ -29,8 +30,7 @@ export const defaultConfig: Config = {
   letterboxdUser: 'mahlonpage',
   devices: [],
   theaters: Object.fromEntries(THEATERS.map((t) => [t.id, { enabled: true, everyMinutes: 15 }])),
-  hiddenFilms: [],
-  hiddenTitles: {},
+  hidden: {},
   matches: {},
 };
 
@@ -45,10 +45,12 @@ export const allLists = (c: Config) =>
   [...c.lists, ...(c.watchlistUrl ? [{ label: 'Watchlist', url: c.watchlistUrl }] : [])];
 
 /** Fills in anything missing, so older saved settings keep working. */
-export function withDefaults(c: Partial<Config> | null | undefined): Config {
-  const d = defaultConfig;
+export function withDefaults(saved: (Partial<Config> & { hiddenFilms?: string[]; hiddenTitles?: Record<string, string> }) | null | undefined): Config {
+  const d = defaultConfig, { hiddenFilms = [], hiddenTitles = {}, ...c } = saved ?? {};
   return {
     ...d, ...c,
-    theaters: { ...d.theaters, ...c?.theaters },
+    // Films hidden before hiding went by run.
+    hidden: { ...Object.fromEntries(hiddenFilms.map((k) => [k, { title: hiddenTitles[k] ?? k, at: nyNow() }])), ...c.hidden },
+    theaters: { ...d.theaters, ...c.theaters },
   };
 }

@@ -1,12 +1,13 @@
 import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
+import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
-import { checkToken, loadAverages, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, OWNER, REPO, saveConfig, saveLetterboxd } from './github.ts';
+import { checkToken, keptTickets, loadAverages, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, loadTickets, OWNER, REPO, saveConfig, saveLetterboxd, saveTickets } from './github.ts';
 import { Browse, type View } from './browse.tsx';
 import { Rules } from './rules.tsx';
+import { Tickets } from './tickets.tsx';
 import { Settings } from './settings.tsx';
 import './style.css';
 
@@ -61,17 +62,22 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
 }
 
 export type Update = (change: (c: Config) => Config) => void;
-type Tab = View | 'rules' | 'settings';
-const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['rules', 'Rules'], ['settings', 'Settings']];
+export type ChangeTickets = (change: (t: Ticket[]) => Ticket[]) => void;
+type Tab = View | 'tickets' | 'rules' | 'settings';
+const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['tickets', 'Tickets'], ['rules', 'Rules'], ['settings', 'Settings']];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
   const [config, setConfig] = useState<Config>();
+  const [tickets, setTickets] = useState<Ticket[] | null>(keptTickets);
   const [error, setError] = useState('');
   const [save, setSave] = useState<'' | 'saving' | 'saved' | string>('');
   const [tab, setTab] = useState<Tab>('films');
   const [now, setNow] = useState(nyNow());
+  const latest = useRef(config);
+  latest.current = config;
   const pending = useRef<Config | undefined>(undefined);
+  const ticketChanges = useRef<Parameters<ChangeTickets>[0][]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const writing = useRef(false);
 
@@ -83,6 +89,9 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
       setFiles((was) => ({ films, lists, diary, averages, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
+    // A change not saved yet is newer than what GitHub has.
+    const t = await loadTickets(token).catch(() => undefined);
+    if (t !== undefined && !ticketChanges.current.length) setTickets(t);
   }
   useEffect(() => {
     load();
@@ -95,7 +104,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     }).catch((e) => setError(e.message));
     let last = Date.now();
     const wake = () => {
-      if (document.visibilityState === 'hidden') { if (pending.current) flush(); return; }
+      if (document.visibilityState === 'hidden') { flush(); return; }
       if (Date.now() - last > 300_000) { last = Date.now(); load(); }
     };
     document.addEventListener('visibilitychange', wake);
@@ -104,28 +113,43 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
 
   async function flush() {
     clearTimeout(timer.current);
-    if (writing.current || !pending.current) return;
+    if (writing.current || !(pending.current || ticketChanges.current.length)) return;
     writing.current = true;
-    const c = pending.current;
     setSave('saving');
     try {
-      await saveConfig(token, c);
-      if (pending.current === c) { pending.current = undefined; setSave('saved'); setTimeout(() => setSave((s) => (s === 'saved' ? '' : s)), 2000); }
+      // More can be changed while this saves.
+      while (pending.current || ticketChanges.current.length) {
+        const c = pending.current, changes = [...ticketChanges.current];
+        if (c) {
+          await saveConfig(token, c);
+          if (pending.current === c) pending.current = undefined;
+        }
+        if (changes.length) {
+          const t = await saveTickets(token, latest.current?.devices ?? [], (had) => changes.reduce((l, f) => f(l), had));
+          ticketChanges.current = ticketChanges.current.slice(changes.length);
+          if (!ticketChanges.current.length) setTickets(t);
+        }
+      }
+      setSave('saved'); setTimeout(() => setSave((s) => (s === 'saved' ? '' : s)), 2000);
     } catch (e) { setSave((e as Error).message); }
     writing.current = false;
-    if (pending.current && pending.current !== c) flush();
   }
+  const saveSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(flush, 1200); };
+  const changeTickets: ChangeTickets = (change) => {
+    ticketChanges.current.push(change);
+    setTickets((t) => change(t ?? []));
+    saveSoon();
+  };
   const update: Update = (change) => {
     setConfig((c) => {
       const next = change(c!);
       pending.current = next;
-      clearTimeout(timer.current);
-      timer.current = setTimeout(flush, 1200);
+      saveSoon();
       return next;
     });
   };
 
-  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config, files?.diary, files?.averages), now } : null, [config, files, now]);
+  const ctx: Ctx | null = useMemo(() => config ? { config, me: personal(files?.lb ?? null, files?.lists ?? null, config, files?.diary, files?.averages), now, tickets: tickets ?? [] } : null, [config, files, now, tickets]);
   const all = useMemo(() => (ctx && files?.films ? files.films.films.map((f) => evaluate(f, ctx)) : []), [ctx, files]);
 
   if (error && !(files && config)) return <main class="login"><p class="error">{error}</p><button class="primary" onClick={() => location.reload()}>Try again</button></main>;
@@ -137,7 +161,8 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
             onImport={async (lb) => { await saveLetterboxd(token, lb); setFiles((was) => ({ ...was!, lb })); }} onLock={onLock} />
         : tab === 'rules' ? <Rules config={ctx.config} update={update} films={all} ctx={ctx} />
         : files.films
-          ? <Browse view={tab} films={all} ctx={ctx} update={update} file={files.films} />
+          ? tab === 'tickets' ? <Tickets tickets={tickets} films={all} ctx={ctx} update={update} change={changeTickets} file={files.films} />
+            : <Browse view={tab} films={all} ctx={ctx} update={update} change={changeTickets} file={files.films} />
           : <main class="login"><h1>No movies yet</h1><p class="muted">Run the “Update movies” action once on GitHub, then reload. It can take a few minutes the first time.</p></main>}
       {save && <div class={`toast ${save !== 'saving' && save !== 'saved' ? 'bad' : ''}`} role="status">
         {save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : <>{save} <button class="link" onClick={flush}>Retry</button></>}

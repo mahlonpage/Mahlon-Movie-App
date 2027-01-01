@@ -1,5 +1,6 @@
 import { filmKey, fold as foldTitle } from './letterboxd.ts';
-import type { Averages, Condition, Config, DiaryFile, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening } from './types.ts';
+import type { Averages, Condition, Config, DiaryFile, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening, Ticket } from './types.ts';
+import { clashOf, ticketFor } from './tickets.ts';
 import { dayNumber } from './time.ts';
 import { inWorkHours } from './workhours.ts';
 
@@ -28,7 +29,7 @@ export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, con
   };
 }
 
-export interface Ctx { config: Config; me: Personal; now: LocalTime }
+export interface Ctx { config: Config; me: Personal; now: LocalTime; tickets?: Ticket[] }
 
 const fold = (s: unknown) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
@@ -90,15 +91,23 @@ export function matches(r: Rule, f: Film, s: Screening | null, ctx: Ctx): boolea
   return r.match === 'any' ? r.conditions.some(t) : r.conditions.every(t);
 }
 
-/** Hidden for good by hand. Checks titles too, since a film's key changes once TMDB knows it. */
-export const isHiddenByHand = (f: Film, c: Config) => c.hiddenFilms.includes(f.key)
-  || [f.title, ...f.sources.map((s) => s.title)].some((t) => c.hiddenFilms.includes(`title:${foldTitle(t)}`));
+/** Entries in `hidden` for this film. Checks titles too, since a film's key changes once TMDB knows it. */
+export const hiddenKeys = (f: Film, c: Config) =>
+  [...new Set([f.key, ...[f.title, ...f.sources.map((s) => s.title)].map((t) => `title:${foldTitle(t)}`)])].filter((k) => Object.hasOwn(c.hidden, k));
+/** Moved to hidden during this run. Showtimes added to the run stay hidden; a later run does not. */
+export const isHiddenByHand = (f: Film, c: Config) => hiddenKeys(f, c).some((k) => c.hidden[k]!.at >= (f.runSince ?? ''));
 
 const scoring = (ctx: Ctx) => ctx.config.rules.filter((r) => r.enabled && r.action.type === 'score' && !r.conditions.some((c) => c.field === 'score'));
 const scoreOf = (f: Film, s: Screening | null, ctx: Ctx) =>
   scoring(ctx).reduce((n, r) => n + (r.action.type === 'score' && matches(r, f, s, ctx) ? r.action.points : 0), 0);
 
-export interface ScoredScreening { s: Screening; score: number; work: boolean; hiddenBy: string | null }
+export interface ScoredScreening {
+  s: Screening; score: number; work: boolean; hiddenBy: string | null;
+  /** My ticket for it, or else the ticketed film it overlaps */
+  ticket: Ticket | null; clash: Ticket | null;
+  /** Shown dimmed: during work hours, or during something I have tickets for */
+  faint: boolean;
+}
 export interface Evaluated {
   film: Film;
   score: number;
@@ -117,9 +126,10 @@ export function evaluate(f: Film, ctx: Ctx): Evaluated {
 
   const upcoming = f.screenings.filter((s) => s.start >= ctx.now);
   const scored = upcoming.map((s) => {
-    const work = inWorkHours(s.start);
+    const work = inWorkHours(s.start), tickets = ctx.tickets ?? [];
+    const ticket = ticketFor(f, s, tickets), clash = ticket ? null : clashOf(f, s, tickets);
     return {
-      s, work, score: total(reasonsFor(s)),
+      s, work, ticket, clash, faint: !ticket && (!!clash || (work && ctx.config.workHours !== 'show')), score: total(reasonsFor(s)),
       hiddenBy: hider(s) ?? (work && ctx.config.workHours === 'hide' ? 'Work hours' : null),
     };
   });

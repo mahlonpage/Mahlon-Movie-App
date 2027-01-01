@@ -10,6 +10,7 @@ import { updateAverages } from './averages.ts';
 import { updateDiary } from './feed.ts';
 import { report, type Status } from './health.ts';
 import { merge, sourceId } from './merge.ts';
+import { trackRuns, type Runs } from './runs.ts';
 import { detect, seed, send, summarize, type Alert, type Seen } from './notify.ts';
 import { theaters, type PageCache } from './theaters/index.ts';
 import { checkTmdb, hasTmdb, match, MATCHER, type TmdbMatch } from './tmdb.ts';
@@ -24,6 +25,7 @@ interface State {
   outbox: Alert[];
   /** source id -> when it first appeared but could not yet be looked up */
   waiting: Record<string, string>;
+  runs?: Runs;
 }
 
 // The timer is in UTC and can run late, so it covers a little more than the day. Runs started by hand always go ahead.
@@ -114,6 +116,7 @@ const films = merge(sources, state.tmdb, (id, f) => {
   if (seen) return seen;
   return !state.seeded.includes(f.theater) && f.opens && f.opens < now.slice(0, 10) ? `${f.opens}T00:00` : now;
 });
+state.runs = trackRuns(films, state.runs, now);
 const ctx = { config, me: personal(lb, lists, config, diary, averages), now };
 
 // 5. Alerts. Hold a new film back (up to 6 hours) while TMDB is failing, so that

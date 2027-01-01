@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import type { Action, Condition, Config, Field, Film, Op, Rule, Trigger } from '../shared/types.ts';
+import type { Action, Condition, Config, Field, Film, LocalTime, Op, Rule, Trigger } from '../shared/types.ts';
 import { ATTRS, THEATERS } from '../shared/config.ts';
-import { attrsOf, isSeen, listsOf, matches, onWatchlist, type Ctx, type Evaluated } from '../shared/rules.ts';
+import { attrsOf, hiddenKeys, isSeen, listsOf, matches, onWatchlist, type Ctx, type Evaluated } from '../shared/rules.ts';
 import { canGo } from '../shared/when.ts';
 import type { Update } from './main.tsx';
 
@@ -153,10 +153,12 @@ const EVERY: Rule = { id: 'alert-every', name: 'Every new film', enabled: true, 
 const isScoreRule = (r: Rule, type: Type) => r.id === `${type}-score`;
 const films = (n: number) => `${n} film${n === 1 ? '' : 's'}`;
 
-export const hideFilm = (c: Config, f: Film): Config =>
-  ({ ...c, hiddenFilms: [...c.hiddenFilms.filter((k) => k !== f.key), f.key], hiddenTitles: { ...c.hiddenTitles, [f.key]: f.title } });
-export const unhideFilm = (c: Config, key: string): Config =>
-  ({ ...c, hiddenFilms: c.hiddenFilms.filter((k) => k !== key), hiddenTitles: Object.fromEntries(Object.entries(c.hiddenTitles).filter(([k]) => k !== key)) });
+export const hideFilm = (c: Config, f: Film, now: LocalTime): Config =>
+  ({ ...c, hidden: { ...c.hidden, [f.key]: { title: f.title, at: now } } });
+export const unhideFilm = (c: Config, f: Film): Config => {
+  const mine = hiddenKeys(f, c);
+  return { ...c, hidden: Object.fromEntries(Object.entries(c.hidden).filter(([k]) => !mine.includes(k))) };
+};
 
 export function Rules({ config, update, films: all, ctx }: { config: Config; update: Update; films: Evaluated[]; ctx: Ctx }) {
   const [editing, setEditing] = useState<{ rule: Rule; y: number } | null>(null);
@@ -225,10 +227,7 @@ export function Rules({ config, update, films: all, ctx }: { config: Config; upd
         <ByScore type="hide" config={config} count={count} update={update} />
         {of('hide').map(row)}
         {add('hide', { type: 'hide' }, 'Search, or type a director or title')}
-        {config.hiddenFilms.length > 0 && <details><summary>{films(config.hiddenFilms.length)} hidden forever</summary>
-          {[...config.hiddenFilms].reverse().map((k) => { const name = config.hiddenTitles[k] ?? all.find((e) => e.film.key === k)?.film.title ?? k; return <div key={k} class="item">
-            <div><b>{name}</b></div><button class="link" aria-label={`Unhide ${name}`} onClick={() => update((c) => unhideFilm(c, k))}>Unhide</button></div>; })}</details>}
-        <p class="muted">To hide one film for good, open it and tap Hide forever.</p>
+        <p class="muted">To hide one film, open it and tap Move to hidden. It stays hidden for its current run, and can show up again if it returns later.</p>
         <h3>Showtimes during work hours</h3>
         <p class="muted">Monday to Friday, 9am to 5pm, except stock market holidays.</p>
         <div class="seg">{(['show', 'dim', 'hide'] as const).map((m) =>

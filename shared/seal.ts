@@ -38,11 +38,31 @@ export async function open<T>(s: Sealed, key: CryptoKey): Promise<T> {
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(s.iv) }, key, unb64(s.data))));
 }
 
-/** Opens the file on a device, or returns null when it was not sealed for this one yet. */
-export async function openOnDevice<T>(s: Sealed, id: string, priv: CryptoKey): Promise<T | null> {
+/** The file's data key, unwrapped on a device, or null when it was not sealed for this one yet. */
+export async function keyOnDevice(s: Sealed, id: string, priv: CryptoKey): Promise<CryptoKey | null> {
   if (!s.keys[id]) return null;
   const raw = await crypto.subtle.decrypt(RSA, priv, unb64(s.keys[id]));
-  return open<T>(s, await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['encrypt', 'decrypt']);
+}
+export async function openOnDevice<T>(s: Sealed, id: string, priv: CryptoKey): Promise<T | null> {
+  const key = await keyOnDevice(s, id, priv);
+  return key && open<T>(s, key);
+}
+
+export const newKey = () => crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+
+/**
+ * Opens my tickets with this device's own copy of the key, or with the one that locks the averages.
+ * Updates hand that one to each new device, so a new device can read tickets saved before it existed.
+ */
+export async function openTickets<T>(s: Sealed, averages: Sealed | null, { device, priv }: { device: Device; priv: CryptoKey }): Promise<T | null> {
+  for (const from of [s, averages]) {
+    try {
+      const key = from && await keyOnDevice(from, device.id, priv);
+      if (key) return await open<T>(s, key);
+    } catch { /* locked with another key */ }
+  }
+  return null;
 }
 
 export async function newDevice(): Promise<{ device: Device; priv: CryptoKey }> {

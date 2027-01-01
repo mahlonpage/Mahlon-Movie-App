@@ -36,7 +36,7 @@ describe('rules', () => {
     expect(evaluate(film(), ctx({}, { 'film|1970': null })).hiddenBy).toBeNull();
   });
   it('keeps a film hidden by hand, even after TMDB identifies it', () => {
-    const c = ctx({ hiddenFilms: ['title:seven'] });
+    const c = ctx({ hidden: { 'title:seven': { title: 'Seven', at: '2027-01-01T10:00' } } });
     expect(evaluate(film({ key: 'tmdb:807', title: 'Se7en', sources: [{ id: 'paris/x', theater: 'paris', url: 'u', title: 'Seven' }] }), c).hiddenBy).toBe('Hidden by you');
     expect(evaluate(film(), c).hiddenBy).toBeNull();
   });

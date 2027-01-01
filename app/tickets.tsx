@@ -1,0 +1,46 @@
+import { useState } from 'preact/hooks';
+import type { FilmsFile, Ticket } from '../shared/types.ts';
+import type { Ctx, Evaluated } from '../shared/rules.ts';
+import { endOf } from '../shared/tickets.ts';
+import { dayName, FilmSheet, longDay, Place, Thumb, time } from './browse.tsx';
+import { hideFilm } from './rules.tsx';
+import type { ChangeTickets, Update } from './main.tsx';
+
+interface Props { tickets: Ticket[] | null; films: Evaluated[]; ctx: Ctx; update: Update; change: ChangeTickets; file: FilmsFile }
+
+export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
+  const { now } = ctx;
+  const [open, setOpen] = useState<Ticket | null>(null);
+  const sorted = [...(tickets ?? [])].sort((a, b) => a.start.localeCompare(b.start));
+  const next = sorted.filter((t) => endOf(t) >= now), past = sorted.filter((t) => endOf(t) < now).reverse();
+  const filmOf = (t: Ticket) => films.find((e) => e.film.key === t.film) ?? films.find((e) => e.screenings.some((x) => x.s.id === t.id));
+  const current = open && filmOf(open);
+
+  const row = (t: Ticket, day = false) => <li key={t.id} class="ticket">
+    <button class="slot" disabled={!filmOf(t)} onClick={() => setOpen(t)}>
+      <b>{time(t.start)}</b>
+      <Thumb film={t} />
+      <span class="what"><strong>{t.title}</strong>
+        <span class="sub"><Place id={t.theater} /><span>{day ? dayName(t.start.slice(0, 10), now) : t.runtime ? `ends about ${time(endOf(t))}` : ''}</span></span></span>
+    </button>
+    <button class="link x" aria-label={`Remove ${t.title}`} onClick={() => {
+      if (confirm(`Remove your ticket for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
+    }}>✕</button>
+  </li>;
+
+  return (
+    <main class="browse">
+      <h1 class="title">Tickets</h1>
+      {!tickets && <p class="notice">Your tickets are encrypted, and this device cannot read them yet. They appear after the next update, usually within 15 minutes during the day.</p>}
+      {tickets && !next.length && <p class="empty">No upcoming tickets. Open a film, pick a time, and tap “I have tickets”.</p>}
+      {[...new Set(next.map((t) => t.start.slice(0, 10)))].map((d) => <section key={d} class="agenda">
+        <h2>{dayName(d, now, longDay)}</h2>
+        <ul>{next.filter((t) => t.start.startsWith(d)).map((t) => row(t))}</ul>
+      </section>)}
+      {past.length > 0 && <details class="agenda"><summary>{past.length} past</summary><ul>{past.map((t) => row(t, true))}</ul></details>}
+      {current && <FilmSheet key={open.id} e={current} ctx={ctx} update={update} change={change} file={file} when=""
+        screening={current.screenings.find((x) => x.ticket?.id === open.id)?.s.id} onClose={() => setOpen(null)}
+        onHide={(film) => { update((c) => hideFilm(c, film, now)); setOpen(null); }} />}
+    </main>
+  );
+}

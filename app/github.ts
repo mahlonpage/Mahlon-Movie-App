@@ -1,5 +1,6 @@
-import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
-import type { Sealed } from '../shared/seal.ts';
+import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
+import { keyOnDevice, newKey, openTickets, seal, type Device, type Sealed } from '../shared/seal.ts';
+import { myDevice } from './auth.ts';
 import { withDefaults } from '../shared/config.ts';
 
 export const OWNER = 'mahlonpage';
@@ -48,9 +49,11 @@ async function readFile(token: string, name: string): Promise<{ text: string | n
   return { text: decode(j.content ?? ''), sha: j.sha };
 }
 
-async function writeFile(token: string, name: string, value: unknown, message: string): Promise<void> {
+/** `make` gets what is saved now, and is asked again if something else was saved meanwhile. */
+async function writeFile(token: string, name: string, make: (text: string | null) => unknown, message: string): Promise<void> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const { sha } = await readFile(token, name);
+    const { text, sha } = await readFile(token, name);
+    const value = await make(text);
     const r = await fetch(contents(name), {
       method: 'PUT', headers: headers(token),
       body: JSON.stringify({ message, branch: 'data', sha, content: encode(JSON.stringify(value, null, 1) + '\n') }),
@@ -79,9 +82,35 @@ export async function loadConfig(token: string): Promise<{ config: Config; fresh
 }
 
 export async function saveConfig(token: string, config: Config): Promise<void> {
-  await writeFile(token, 'config.json', config, 'Update settings from the app');
+  await writeFile(token, 'config.json', () => config, 'Update settings from the app');
   localStorage.setItem('config', JSON.stringify(config));
 }
 
 export const saveLetterboxd = (token: string, file: LetterboxdFile) =>
-  writeFile(token, 'letterboxd.json', file, 'Import Letterboxd export from the app');
+  writeFile(token, 'letterboxd.json', () => file, 'Import Letterboxd export from the app');
+
+// Tickets say where I will be and when, and this repo is public, so they are saved encrypted for my devices.
+const keep = (t: Ticket[]) => { localStorage.setItem('tickets', JSON.stringify(t)); return t; };
+/** The last copy on this device, for when there is no signal. */
+export const keptTickets = (): Ticket[] => JSON.parse(localStorage.getItem('tickets') ?? '[]');
+const unlockTickets = async (text: string | null) =>
+  text ? openTickets<Ticket[]>(JSON.parse(text), await loadAverages().catch(() => null), await myDevice()) : [];
+
+/** Returns null when this device cannot read them yet. */
+export async function loadTickets(token: string): Promise<Ticket[] | null> {
+  const t = await unlockTickets((await readFile(token, 'tickets.json')).text);
+  return t && keep(t);
+}
+
+export async function saveTickets(token: string, devices: Device[], change: (t: Ticket[]) => Ticket[]): Promise<Ticket[]> {
+  const mine = await myDevice(), averages = await loadAverages().catch(() => null);
+  const key = (averages && await keyOnDevice(averages, mine.device.id, mine.priv).catch(() => null)) ?? await newKey();
+  let saved: Ticket[] = [];
+  await writeFile(token, 'tickets.json', async (text) => {
+    const had = await unlockTickets(text);
+    if (!had) throw new Error('This device cannot read your tickets yet. Try again after the next update.');
+    saved = change(had);
+    return seal(saved, key, [...devices.filter((d) => d.id !== mine.device.id), mine.device]);
+  }, 'Update tickets from the app');
+  return keep(saved);
+}
