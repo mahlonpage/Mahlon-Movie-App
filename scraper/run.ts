@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
 import { allLists, withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
-import { addDays, nyNow } from '../shared/time.ts';
+import { addDays, isOpen, nyNow } from '../shared/time.ts';
 import { updateLists } from './mdblist.ts';
 import type { Sealed } from '../shared/seal.ts';
 import { updateAverages } from './averages.ts';
@@ -24,6 +24,12 @@ interface State {
   outbox: Alert[];
   /** source id -> when it first appeared but could not yet be looked up */
   waiting: Record<string, string>;
+}
+
+// The timer is in UTC and can run late, so it covers a little more than the day. Runs started by hand always go ahead.
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isOpen(new Date())) {
+  console.log('Outside 8am to 8pm in New York; nothing to do.');
+  process.exit(0);
 }
 
 const DIR = process.env.DATA_DIR ?? '.data';
@@ -58,9 +64,9 @@ await Promise.all(active.map(async (t) => {
   if (hoursSince(state.status[t.id]?.checkedAt) * 60 < config.theaters[t.id]!.everyMinutes - 5) return;
   try {
     state.pages[t.id] = await t.fetch(state.pages[t.id] ?? {}, now);
-    check(t.id, t.name, null, 10);
+    check(t.id, t.name, null, 3);
   } catch (e) {
-    check(t.id, t.name, (e as Error).message, 10);
+    check(t.id, t.name, (e as Error).message, 3);
   }
 }));
 const sources = active.flatMap((t) => Object.values(state.pages[t.id] ?? {}).map((p) => p.film));
@@ -74,19 +80,19 @@ if (hasTmdb) for (const f of sources) {
   } catch (e) { console.warn(`tmdb ${id}: ${(e as Error).message}`); }
 }
 
-check('tmdb', 'TMDB', await checkTmdb(), 10);
+check('tmdb', 'TMDB', await checkTmdb(), 3);
 
 // 3. Lists from MDBList, daily. My Letterboxd export is uploaded from the app, so it is only read here.
 const lists = await updateLists(allLists(config), load<ListsFile>('lists.json') ?? {});
 save('lists.json', lists);
-for (const l of allLists(config)) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 48, lists[l.url]!.checkedAt);
+for (const l of allLists(config)) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 24, lists[l.url]!.checkedAt);
 for (const id of Object.keys(state.status)) if (id.startsWith('list:') && !(id.slice(5) in lists)) delete state.status[id];
 const lb = load<LetterboxdFile>('letterboxd.json');
 let diary: DiaryFile | null = null;
 if (/^\w+$/.test(config.letterboxdUser)) {
   diary = await updateDiary(config.letterboxdUser, load<DiaryFile>('diary.json'));
   save('diary.json', diary);
-  check('feed', 'Letterboxd feed', diary.error, 48, diary.checkedAt);
+  check('feed', 'Letterboxd feed', diary.error, 24, diary.checkedAt);
 }
 
 // Letterboxd averages, saved encrypted. Optional: without the secret the app shows TMDB's.
@@ -97,7 +103,7 @@ if (mdbKey) {
   const r = await updateAverages([...wanted.values()], mdbKey, config.devices, load<Sealed>('ratings.json'));
   averages = r.averages;
   if (r.file) save('ratings.json', r.file);
-  if (r.asked) check('averages', 'Letterboxd averages', r.error, 120);
+  if (r.asked) check('averages', 'Letterboxd averages', r.error, 60);
   console.log(`Letterboxd averages: ${Object.values(r.averages).filter((a) => a.rating !== null).length} of ${wanted.size} films, ${r.asked} looked up, ${config.devices.length} device(s)`);
 }
 

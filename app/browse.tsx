@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Film, FilmsFile, Screening } from '../shared/types.ts';
 import { attrsOf, isSeen, lbAverage, listsOf, myRating, onWatchlist, type Ctx, type Evaluated, type Personal, type ScoredScreening } from '../shared/rules.ts';
 import { THEATERS } from '../shared/config.ts';
-import { addDays } from '../shared/time.ts';
+import { addDays, openHours } from '../shared/time.ts';
 import { canGo, inWhen, type When } from '../shared/when.ts';
 import type { Update } from './main.tsx';
 import { FilmPoints, noImage, points } from './rules.tsx';
@@ -99,7 +99,7 @@ export function Browse({ view, films, ctx, update, file }: Props) {
   const empty = view === 'films' ? !posters.length : !rows.length;
 
   const many = file.theaters.length > 1;
-  const stale = file.theaters.filter((t) => t.error || !t.checkedAt || Date.now() - Date.parse(t.checkedAt) > 10 * 3_600_000);
+  const stale = file.theaters.filter((t) => t.error || !t.checkedAt || openHours(Date.parse(t.checkedAt), Date.now()) > 3);
   const since = (t: (typeof stale)[number]) => (t.checkedAt ? new Date(t.checkedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '');
   const oldest = stale.filter((t) => t.checkedAt).sort((a, b) => a.checkedAt!.localeCompare(b.checkedAt!))[0];
   const staleText = oldest && `${stale.length === file.theaters.length && stale.length > 1 ? 'Showtimes were' : `${stale.filter((t) => t.checkedAt).map((t) => shortName(t.id)).join(', ')} showtimes were`} last checked ${since(oldest)} and may be out of date.`;

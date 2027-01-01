@@ -1,8 +1,9 @@
 name: Update movies
 on:
   schedule:
-    # Hourly, 8am to 11pm in New York. Times here are UTC, so the range covers both summer and winter.
-    - cron: '19 0-4,12-23 * * *'
+    # Every 15 minutes, 8am to 8pm in New York. Times here are UTC, so the range covers both summer and
+    # winter; the script skips the extra hour. The odd minutes avoid GitHub's busiest moments.
+    - cron: '4,19,34,49 0,12-23 * * *'
   workflow_dispatch:
     inputs:
       test_alert: { description: Send a test notification, type: boolean, default: false }
@@ -23,7 +24,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git fetch origin data; then
+          if git fetch --depth=1 origin data; then
             git worktree add -B data data origin/data
           else
             git worktree add --orphan -b data data

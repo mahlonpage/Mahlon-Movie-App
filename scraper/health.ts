@@ -1,11 +1,11 @@
+import { openHours } from '../shared/time.ts';
 import type { Alert } from './notify.ts';
 
 export interface Status { checkedAt: string | null; error: string | null; warned: boolean }
 
 /**
  * Records whether a source worked. Returns one alert once it has gone `graceHours` without working,
- * and one more when it recovers. Measuring from the last success means a weekly schedule warns on
- * its first failure, while a 15-minute one rides out short outages.
+ * and one more when it recovers. Only daytime hours count, 12 a day, because nothing runs overnight.
  */
 export function report(all: Record<string, Status>, id: string, name: string, error: string | null, opts: {
   graceHours: number; now?: number; okAt?: string; click?: string;
@@ -20,7 +20,7 @@ export function report(all: Record<string, Status>, id: string, name: string, er
     return recovered ? [{ title: `${name} is working again`, message: 'No action needed.', click: opts.click }] : [];
   }
   console.warn(`${name}: ${error}`);
-  const hours = s.checkedAt ? (now - Date.parse(s.checkedAt)) / 3_600_000 : Infinity;
+  const hours = s.checkedAt ? openHours(Date.parse(s.checkedAt), now) : Infinity;
   if (s.warned || hours < opts.graceHours) return [];
   s.warned = true;
   const last = s.checkedAt ? `Last worked ${new Date(s.checkedAt).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' })}.` : 'It has not worked yet.';

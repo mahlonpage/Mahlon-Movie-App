@@ -77,13 +77,14 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
       </section>
 
       <section><h2>Theaters</h2>
+        <p class="muted">Checked between 8am and 8pm, New York time.</p>
         {THEATERS.map((t) => {
           const s = config.theaters[t.id] ?? { enabled: true, everyMinutes: 15 }, st = file?.theaters.find((x) => x.id === t.id);
           const set = (x: Partial<typeof s>) => update((c) => ({ ...c, theaters: { ...c.theaters, [t.id]: { ...s, ...x } } }));
           return <div key={t.id} class="item"><input type="checkbox" aria-label={`Use ${t.name}`} checked={s.enabled} onChange={(e) => set({ enabled: e.currentTarget.checked })} />
             <div><b>{t.name}</b><span class="muted">Checked {ago(st?.checkedAt)}</span>{st?.error && <span class="error">{st.error}</span>}</div>
-            <select aria-label={`How often to check ${t.name}`} value={s.everyMinutes <= 60 ? 15 : s.everyMinutes} onChange={(e) => set({ everyMinutes: +e.currentTarget.value })}>
-              {[[15, 'Hourly'], [360, '6 hours'], [1440, 'Daily']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            <select aria-label={`How often to check ${t.name}`} value={s.everyMinutes} onChange={(e) => set({ everyMinutes: +e.currentTarget.value })}>
+              {[[15, '15 min'], [60, 'Hourly'], [360, '6 hours'], [1440, 'Daily']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select></div>;
         })}
         <label>Count a film as new for<select value={config.newDays} onChange={(e) => { const newDays = +e.currentTarget.value; update((c) => ({ ...c, newDays })); }}>
