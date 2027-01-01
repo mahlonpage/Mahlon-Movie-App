@@ -111,6 +111,8 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
   const rows = times.filter((r) => showHidden || !r.hidden)
     .sort((a, b) => a.x.s.start.localeCompare(b.x.s.start) || b.x.score - a.x.score);
   const hiddenCount = view === 'films' ? found.filter((x) => x.hidden).length : times.filter((r) => r.hidden).length;
+  const filtered = !!(q || when || quick.length || places.length);
+  const clear = () => { setQuery(''); setWhen(''); setQuick([]); setPlaces([]); };
   const empty = view === 'films' ? !posters.length : !rows.length;
 
   const many = file.theaters.length > 1;
@@ -180,7 +182,9 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
       </header>
       {staleText && <p class="notice">{staleText}</p>}
       {never.length > 0 && <p class="notice">{never.join(', ')} {never.length > 1 ? 'have' : 'has'} not been read yet.</p>}
-      {empty && <p class="empty">{q || quick.length || places.length ? 'Nothing matches. Try clearing a filter.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>}
+      {empty && <div class="empty"><p>{q || quick.length || places.length ? 'Nothing matches.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>
+        {q && (when || quick.length > 0 || places.length > 0) ? <button class="link" onClick={() => { const had = query; clear(); setQuery(had); }}>Search every day and theater</button>
+          : filtered && <button class="link" onClick={clear}>Clear filters</button>}</div>}
 
       {view === 'films' && groups.map(([id, list]) => <section key={id} class={id ? 'group' : ''}>
         {id && <h2 class={`t-${id}`}>{file.theaters.find((t) => t.id === id)?.name} <small>{list.length}</small></h2>}
@@ -189,17 +193,16 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
 
       {view === 'times' && [...new Set(rows.map((r) => r.x.s.start.slice(0, 10)))].map((d) => {
         const mine = rows.filter((r) => r.x.s.start.startsWith(d));
-        const faded = (r: (typeof rows)[number]) => r.hidden || r.x.faint;
         return <section key={d} class="agenda">
           <h2>{dayName(d, now, longDay)}</h2>
           {order === 'time' ? <ul>{mine.map((r) => { const { e: { film }, x } = r; return (
-            <li key={x.s.id}><button class={`slot ${faded(r) ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
+            <li key={x.s.id}><button class={`slot ${x.faint ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
               <b>{time(x.s.start)}</b>
               <Thumb film={film} />
               <span class="what">
                 <strong>{film.title}</strong>
                 <span class="sub">{many && <Place id={x.s.theater} />}<span>{facts(film)}</span></span>
-                <Tags tags={[...(x.ticket ? ['Tickets'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
+                <Tags tags={[...(r.hidden ? ['Hidden'] : []), ...(x.ticket ? ['Tickets'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
               </span>
               {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
             </button></li>); })}</ul>
@@ -212,17 +215,17 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
                 // Tags every showing shares sit under the title; the rest go on their own time.
                 const tags = shows.map((r) => attrsOf(film, r.x.s)), shared = tags[0]!.filter((a) => tags.every((l) => l.includes(a)));
                 return <li key={film.key} class="run">
-                  <button class={shows.every(faded) ? 'dim' : ''} onClick={() => setOpen({ key: film.key })}>
+                  <button class={shows.every((r) => r.x.faint) ? 'dim' : ''} onClick={() => setOpen({ key: film.key })}>
                     <Thumb film={film} />
                     <span class="what">
                       <strong>{film.title}</strong>
                       <span class="sub">{facts(film)}</span>
-                      <Tags tags={[...(onWatchlist(film, me) ? ['Watchlist'] : []), ...shared, ...listsOf(film, me)]} />
+                      <Tags tags={[...(shows.every((r) => r.hidden) ? ['Hidden'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...shared, ...listsOf(film, me)]} />
                     </span>
                     {best !== 0 && <b class="pts" aria-label={`Score ${points(best)}`}>{points(best)}</b>}
                   </button>
                   <div class="times">{shows.map((r, i) =>
-                    <button key={r.x.s.id} class={r.x.ticket ? 'have' : faded(r) ? 'dim' : ''} onClick={() => setOpen({ key: film.key, screening: r.x.s.id })}>
+                    <button key={r.x.s.id} class={r.x.ticket ? 'have' : r.x.faint ? 'dim' : ''} onClick={() => setOpen({ key: film.key, screening: r.x.s.id })}>
                       {r.x.ticket && '✓ '}{time(r.x.s.start)}{tags[i]!.filter((a) => !shared.includes(a)).map((a) => <i key={a}>{a}</i>)}
                     </button>)}</div>
                 </li>;
@@ -316,7 +319,7 @@ export function FilmSheet({ e, ctx, update, change, file, when, screening, onClo
 }
 
 /** `shared`: the ticket link covers several showings, so the time must be picked again there. */
-function Detail({ x: { s, score, hiddenBy, ticket, clash }, film, change, place, shared }: { x: ScoredScreening; film: Film; change: ChangeTickets; place: string; shared: boolean }) {
+function Detail({ x: { s, score, work, faint, hiddenBy, ticket, clash }, film, change, place, shared }: { x: ScoredScreening; film: Film; change: ChangeTickets; place: string; shared: boolean }) {
   const [asked, setAsked] = useState(false);
   const got = () => { setAsked(false); change((all) => [...all.filter((t: Ticket) => t.id !== s.id), makeTicket(film, s)]); };
   const label: Record<Screening['availability'], string> = { available: 'Buy tickets', soldout: 'Sold out', boxoffice: 'Box office only', none: 'No tickets online' };
@@ -325,6 +328,7 @@ function Detail({ x: { s, score, hiddenBy, ticket, clash }, film, change, place,
     <Tags tags={s.attrs} />
     {s.note && <p>{s.note}</p>}
     {hiddenBy && <p class="muted">Hidden by: {hiddenBy}</p>}
+    {faint && work && <p class="muted">This is during work hours.</p>}
     {clash && <p class="muted">Overlaps {clash.title} at {time(clash.start)}, which you have tickets for.</p>}
     {ticket ? <div class="got"><b>✓ You have tickets</b><button class="link" onClick={() => change((all) => all.filter((t) => t.id !== ticket.id))}>Remove</button></div> : <>
       {s.availability === 'available' && s.url && shared && <p class="muted">This link is for every showing, so pick {time(s.start)} again on the next page.</p>}

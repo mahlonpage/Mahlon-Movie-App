@@ -5,7 +5,7 @@ import { merge, versionOf } from '../scraper/merge.ts';
 import { match, scoreMatch, simplerTitles } from '../scraper/tmdb.ts';
 import { calm, datedTimes, parseFilm, parseWeek } from '../scraper/theaters/filmforum.ts';
 import { noteFor, parseCalendar } from '../scraper/theaters/metrograph.ts';
-import { addDay } from '../scraper/theaters/paris.ts';
+import { addDay, missingDates } from '../scraper/theaters/paris.ts';
 
 const NOW = '2027-01-01T12:00';
 const file = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
@@ -69,6 +69,13 @@ describe('Film Forum', () => {
 });
 
 describe('Paris Theater', () => {
+  it('notices a film date that is on the calendar but was not read', () => {
+    const films = new Map<string, SourceFilm>();
+    addDay(JSON.parse(file('paris.json')), films);
+    const [id, f] = [...films].find(([, x]) => x.screenings.length)!, day = f.screenings[0]!.start.slice(0, 10);
+    expect(missingDates({ [id]: [day, '2099-01-01', '2000-01-01'], gone: ['2099-01-02'] }, films, '2026-01-01')).toEqual(['2099-01-01', '2099-01-02']);
+    expect(missingDates({ [id]: [day] }, films, day)).toEqual([]);
+  });
   it('reads a day, its formats and its ticket links', () => {
     const films = new Map<string, SourceFilm>(), day = JSON.parse(file('paris.json'));
     addDay(day, films);

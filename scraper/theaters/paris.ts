@@ -41,6 +41,11 @@ export function addDay(json: any, films: Map<string, SourceFilm>): void {
   }
 }
 
+/** Film dates on the theater's calendar that have no showing here. Today is left out, since past showings drop off. */
+export const missingDates = (calendar: Record<string, string[]>, films: Map<string, SourceFilm>, today: string): string[] =>
+  Object.entries(calendar).flatMap(([id, dates]) =>
+    dates.filter((d) => d > today && !films.get(id)?.screenings.some((s) => s.start.startsWith(d))));
+
 export const paris: Theater = {
   id: 'paris',
   name: 'Paris Theater',
@@ -54,9 +59,21 @@ export const paris: Theater = {
     const old = Object.values(cache);
     if (old.length && old.every((c) => c.sign === sign && Date.now() - Date.parse(c.fetchedAt) < 3_300_000)) return cache;
     const films = new Map<string, SourceFilm>();
-    for (const d of dates) {
-      addDay(JSON.parse(await getText(`${BASE}/api/showtimes/by-date?date=${d}`)), films);
-      await sleep(250);
+    const read = async (days: string[]) => {
+      for (const d of days) {
+        addDay(JSON.parse(await getText(`${BASE}/api/showtimes/by-date?date=${d}`)), films);
+        await sleep(250);
+      }
+    };
+    await read(dates);
+    // The calendar says which films play on which days, so check nothing was left out, and ask again if it was.
+    let missing = missingDates(datesByFilm, films, today);
+    if (missing.length) {
+      await read([...new Set(missing)]);
+      missing = missingDates(datesByFilm, films, today);
+      const all = Object.values(datesByFilm).flat().filter((d) => d > today).length;
+      if (missing.length > all / 10) throw new Error(`Paris Theater's showtimes are missing ${missing.length} of the ${all} film dates on its calendar`);
+      if (missing.length) console.warn(`Paris: no showtimes yet for ${missing.join(', ')}`);
     }
     if (![...films.values()].some((f) => f.screenings.some((s) => s.start >= today)))
       throw new Error('Paris Theater listed no showtimes; its schedule may have changed');
