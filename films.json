@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-01T22:16:56.212Z",
+ "updatedAt": "2027-01-01T23:04:12.983Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T22:16:43.884Z",
+   "checkedAt": "2027-01-01T23:04:12.133Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-01T22:16:45.215Z",
+   "checkedAt": "2027-01-01T23:04:08.774Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-01T22:16:43.778Z",
+   "checkedAt": "2027-01-01T23:04:07.749Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-01T22:16:56.142Z",
+   "checkedAt": "2027-01-01T23:04:08.367Z",
    "error": null
   }
  ],
@@ -804,9 +804,9 @@
      "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-01T17:35",
      "theater": "metrograph",
      "start": "2027-01-01T17:35",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31736",
+     "url": "https://metrograph.com/film/9999002148-assault-on-precinct-13/",
      "format": "DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [],
      "note": null
     },
@@ -4750,21 +4750,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:593418",
-     "theater": "ifc",
-     "start": "2027-01-01T14:00",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593418~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:593427",
      "theater": "ifc",
      "start": "2027-01-01T16:30",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593427~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -9477,7 +9467,7 @@
      "theater": "ifc",
      "start": "2027-01-01T18:45",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595716~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "soldout",
      "format": "DCP",
      "attrs": [],
      "note": null

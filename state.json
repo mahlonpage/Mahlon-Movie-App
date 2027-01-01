@@ -347,7 +347,7 @@
    },
    "the-devils": {
     "sign": "fbfaf8286177",
-    "fetchedAt": "2027-01-01T21:30:11.436Z",
+    "fetchedAt": "2027-01-01T23:04:08.582Z",
     "film": {
      "theater": "ifc",
      "slug": "the-devils",
@@ -547,7 +547,7 @@
    },
    "the-history-of-concrete": {
     "sign": "663ed5416537",
-    "fetchedAt": "2027-01-01T21:30:12.270Z",
+    "fetchedAt": "2027-01-01T23:04:09.234Z",
     "film": {
      "theater": "ifc",
      "slug": "the-history-of-concrete",
@@ -569,7 +569,7 @@
        "theater": "ifc",
        "start": "2027-01-01T18:45",
        "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595716~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-       "availability": "available",
+       "availability": "soldout",
        "format": "DCP",
        "attrs": [],
        "note": null
@@ -1107,7 +1107,7 @@
    },
    "look-back": {
     "sign": "bef1589b59d9",
-    "fetchedAt": "2027-01-01T21:30:12.713Z",
+    "fetchedAt": "2027-01-01T23:04:09.757Z",
     "film": {
      "theater": "ifc",
      "slug": "look-back",
@@ -1125,21 +1125,11 @@
      "opens": "2026-12-30",
      "screenings": [
       {
-       "id": "ifc:593418",
-       "theater": "ifc",
-       "start": "2027-01-01T14:00",
-       "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593418~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-       "availability": "boxoffice",
-       "format": "DCP",
-       "attrs": [],
-       "note": null
-      },
-      {
        "id": "ifc:593427",
        "theater": "ifc",
        "start": "2027-01-01T16:30",
        "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593427~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-       "availability": "available",
+       "availability": "boxoffice",
        "format": "DCP",
        "attrs": [],
        "note": null
@@ -1559,7 +1549,7 @@
    },
    "naza": {
     "sign": "d13f1366c915",
-    "fetchedAt": "2027-01-01T21:30:13.800Z",
+    "fetchedAt": "2027-01-01T23:04:10.412Z",
     "film": {
      "theater": "ifc",
      "slug": "naza",
@@ -2193,7 +2183,7 @@
    },
    "maddies-secret": {
     "sign": "d6fa238dd4f1",
-    "fetchedAt": "2027-01-01T21:30:14.573Z",
+    "fetchedAt": "2027-01-01T23:04:11.044Z",
     "film": {
      "theater": "ifc",
      "slug": "maddies-secret",
@@ -2227,7 +2217,7 @@
    },
    "steal-this-story-please": {
     "sign": "3abbe7875c44",
-    "fetchedAt": "2027-01-01T21:30:15.850Z",
+    "fetchedAt": "2027-01-01T23:04:11.556Z",
     "film": {
      "theater": "ifc",
      "slug": "steal-this-story-please",
@@ -2350,7 +2340,7 @@
    },
    "tangles": {
     "sign": "7dcf55d962b6",
-    "fetchedAt": "2027-01-01T21:30:16.531Z",
+    "fetchedAt": "2027-01-01T23:04:12.132Z",
     "film": {
      "theater": "ifc",
      "slug": "tangles",
@@ -2690,8 +2680,8 @@
   },
   "metrograph": {
    "9999002148-assault-on-precinct-13": {
-    "sign": "f6da472fa6f6",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "sign": "a087d71b111f",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002148-assault-on-precinct-13",
@@ -2712,9 +2702,9 @@
        "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-01T17:35",
        "theater": "metrograph",
        "start": "2027-01-01T17:35",
-       "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31736",
+       "url": "https://metrograph.com/film/9999002148-assault-on-precinct-13/",
        "format": "DCP",
-       "availability": "available",
+       "availability": "soldout",
        "attrs": [],
        "note": null
       },
@@ -2753,7 +2743,7 @@
    },
    "9999001240-magnolia": {
     "sign": "4a2a7fe5c6c4",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001240-magnolia",
@@ -2807,7 +2797,7 @@
    },
    "9999000223-imitation-of-life": {
     "sign": "e0ad55ec35b2",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000223-imitation-of-life",
@@ -2841,7 +2831,7 @@
    },
    "9999000974-thief": {
     "sign": "ca8564ee4255",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000974-thief",
@@ -2885,7 +2875,7 @@
    },
    "9999000045-eyes-wide-shut": {
     "sign": "3a32b2c5ffd1",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000045-eyes-wide-shut",
@@ -2949,7 +2939,7 @@
    },
    "9999000637-the-land-before-time": {
     "sign": "5c57c4aef6e5",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000637-the-land-before-time",
@@ -2981,7 +2971,7 @@
    },
    "9999003350-the-godfather-part-ii": {
     "sign": "110e78313f06",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003350-the-godfather-part-ii",
@@ -3025,7 +3015,7 @@
    },
    "9999000669-no-home-movie": {
     "sign": "d0d40531159b",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000669-no-home-movie",
@@ -3057,7 +3047,7 @@
    },
    "9999001236-boogie-nights": {
     "sign": "9f4071e9815d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001236-boogie-nights",
@@ -3101,7 +3091,7 @@
    },
    "9999001012-stalker": {
     "sign": "3004b9a1910b",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001012-stalker",
@@ -3153,7 +3143,7 @@
    },
    "9999001814-climax": {
     "sign": "ba45bbf63a0c",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001814-climax",
@@ -3195,7 +3185,7 @@
    },
    "9999001750-phantom-thread-35mm": {
     "sign": "2a4448cb7c29",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001750-phantom-thread-35mm",
@@ -3259,7 +3249,7 @@
    },
    "9999000254-die-hard-with-a-vengeance": {
     "sign": "b82507838efe",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000254-die-hard-with-a-vengeance",
@@ -3301,7 +3291,7 @@
    },
    "9999000718-blade-runner-the-final-cut": {
     "sign": "190a9a4ac53e",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000718-blade-runner-the-final-cut",
@@ -3355,7 +3345,7 @@
    },
    "9999001804-millennium-mambo": {
     "sign": "7a578df0c088",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001804-millennium-mambo",
@@ -3397,7 +3387,7 @@
    },
    "9999004578-fantasia": {
     "sign": "a9a8b205011b",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004578-fantasia",
@@ -3431,7 +3421,7 @@
    },
    "9999000605-carol-dcp": {
     "sign": "2fadaa319765",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000605-carol-dcp",
@@ -3473,7 +3463,7 @@
    },
    "9999002457-a-tale-of-winter": {
     "sign": "6b755dd03ff0",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002457-a-tale-of-winter",
@@ -3515,7 +3505,7 @@
    },
    "9999005160-tabu-a-story-of-the-south-seas": {
     "sign": "1619dd4f307f",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005160-tabu-a-story-of-the-south-seas",
@@ -3559,7 +3549,7 @@
    },
    "9999002347-black-narcissus": {
     "sign": "1d0d5b807449",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002347-black-narcissus",
@@ -3601,7 +3591,7 @@
    },
    "9999005161-moolaade": {
     "sign": "b79a0658f598",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005161-moolaade",
@@ -3645,7 +3635,7 @@
    },
    "9999003566-fanny-and-alexander-theatrical-version": {
     "sign": "69d4437dc041",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003566-fanny-and-alexander-theatrical-version",
@@ -3687,7 +3677,7 @@
    },
    "9999005152-the-day-he-arrives": {
     "sign": "ec068c64fc46",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005152-the-day-he-arrives",
@@ -3721,7 +3711,7 @@
    },
    "9999005144-the-day-she-returns": {
     "sign": "8a776fcf870e",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005144-the-day-she-returns",
@@ -3753,7 +3743,7 @@
    },
    "9999005139-7-women": {
     "sign": "66e339ff5241",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005139-7-women",
@@ -3785,7 +3775,7 @@
    },
    "9999005128-rex-a-dinosaurs-story": {
     "sign": "57838a7fc31f",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005128-rex-a-dinosaurs-story",
@@ -3817,7 +3807,7 @@
    },
    "9999004611-metropolitan": {
     "sign": "a99fb216b403",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004611-metropolitan",
@@ -3859,7 +3849,7 @@
    },
    "9999003246-under-the-skin": {
     "sign": "5884294a1628",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003246-under-the-skin",
@@ -3901,7 +3891,7 @@
    },
    "9999005130-chronovisor": {
     "sign": "18d10755fa0d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005130-chronovisor",
@@ -3973,7 +3963,7 @@
    },
    "9999002990-pather-panchali": {
     "sign": "4c9df776ea3c",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002990-pather-panchali",
@@ -4015,7 +4005,7 @@
    },
    "9999000606-the-umbrellas-of-cherbourg": {
     "sign": "b7733a02abd4",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000606-the-umbrellas-of-cherbourg",
@@ -4047,7 +4037,7 @@
    },
    "9999003758-batman-returns": {
     "sign": "17d449a4f795",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003758-batman-returns",
@@ -4081,7 +4071,7 @@
    },
    "9999003128-the-housemaid": {
     "sign": "f478db7aec6b",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003128-the-housemaid",
@@ -4113,7 +4103,7 @@
    },
    "9999000381-ikiru": {
     "sign": "85125a3a56d7",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000381-ikiru",
@@ -4155,7 +4145,7 @@
    },
    "9999005123-remake": {
     "sign": "3f200a4d1dd9",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005123-remake",
@@ -4189,7 +4179,7 @@
    },
    "9999000995-nocturama": {
     "sign": "52d7681aa33c",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000995-nocturama",
@@ -4221,7 +4211,7 @@
    },
    "9999000036-taxi-driver": {
     "sign": "e91adb148165",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000036-taxi-driver",
@@ -4255,7 +4245,7 @@
    },
    "9999001482-once-upon-a-time-in-the-west": {
     "sign": "5a1050b9ac5e",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001482-once-upon-a-time-in-the-west",
@@ -4287,7 +4277,7 @@
    },
    "9999001260-the-grandmaster-extended-hong-kong-cut": {
     "sign": "093859215836",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001260-the-grandmaster-extended-hong-kong-cut",
@@ -4321,7 +4311,7 @@
    },
    "9999005150-gertrud": {
     "sign": "3c685fe364ed",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005150-gertrud",
@@ -4355,7 +4345,7 @@
    },
    "9999000862-sorcerer": {
     "sign": "c2571e2c334d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000862-sorcerer",
@@ -4389,7 +4379,7 @@
    },
    "9999005164-marie-antoinette": {
     "sign": "9a566fa0b564",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005164-marie-antoinette",
@@ -4441,7 +4431,7 @@
    },
    "9999001040-the-conformist": {
     "sign": "ad0dba5d235c",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001040-the-conformist",
@@ -4495,7 +4485,7 @@
    },
    "9999005163-parasite": {
     "sign": "694d0cc04c11",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005163-parasite",
@@ -4539,7 +4529,7 @@
    },
    "9999005165-minotaur": {
     "sign": "3150246c8b45",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005165-minotaur",
@@ -4593,7 +4583,7 @@
    },
    "9999005166-last-action-hero": {
     "sign": "ec6e7cb72a83",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005166-last-action-hero",
@@ -4635,7 +4625,7 @@
    },
    "9999005167-animal-kingdom": {
     "sign": "368e690d6a60",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005167-animal-kingdom",
@@ -4677,7 +4667,7 @@
    },
    "9999001721-predator-35mm": {
     "sign": "df2b4ca2c5aa",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001721-predator-35mm",
@@ -4721,7 +4711,7 @@
    },
    "9999002419-the-leopard": {
     "sign": "f93d56e5da6f",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002419-the-leopard",
@@ -4765,7 +4755,7 @@
    },
    "9999004627-the-gold-rush": {
     "sign": "7bf78048f04a",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004627-the-gold-rush",
@@ -4799,7 +4789,7 @@
    },
    "9999005168-the-return": {
     "sign": "1b86332736c9",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005168-the-return",
@@ -4845,7 +4835,7 @@
    },
    "9999000269-king-kong": {
     "sign": "703bddc915ed",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000269-king-kong",
@@ -4889,7 +4879,7 @@
    },
    "9999005169-leviathan": {
     "sign": "ba19e48b0a6d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005169-leviathan",
@@ -4933,7 +4923,7 @@
    },
    "9999000406-the-magnificent-ambersons": {
     "sign": "22a08acf4ba9",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000406-the-magnificent-ambersons",
@@ -4977,7 +4967,7 @@
    },
    "9999005170-the-spiders-stratagem": {
     "sign": "647bee8f8df2",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005170-the-spiders-stratagem",
@@ -5011,7 +5001,7 @@
    },
    "9999005171-the-devils": {
     "sign": "54d7d336413d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005171-the-devils",
@@ -5055,7 +5045,7 @@
    },
    "9999000143-my-neighbor-totoro": {
     "sign": "d0758ac1e59a",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000143-my-neighbor-totoro",
@@ -5097,7 +5087,7 @@
    },
    "9999004379-sleeping-beauty": {
     "sign": "350805b1b1d7",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004379-sleeping-beauty",
@@ -5151,7 +5141,7 @@
    },
    "9999005172-halle-lindholm-selects-you-the-living": {
     "sign": "82b7940ffad1",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005172-halle-lindholm-selects-you-the-living",
@@ -5185,7 +5175,7 @@
    },
    "9999000006-goodbye-dragon-inn": {
     "sign": "073e939aa05d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000006-goodbye-dragon-inn",
@@ -5217,7 +5207,7 @@
    },
    "9999005173-the-hunt-for-red-october": {
     "sign": "1a820d1485e5",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005173-the-hunt-for-red-october",
@@ -5259,7 +5249,7 @@
    },
    "9999005174-late-fame": {
     "sign": "10d4445f910d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005174-late-fame",
@@ -5293,7 +5283,7 @@
    },
    "9999005175-route-one-usa": {
     "sign": "3db4e3a1ea8d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005175-route-one-usa",
@@ -5327,7 +5317,7 @@
    },
    "9999003420-the-river": {
     "sign": "a413b793d962",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003420-the-river",
@@ -5369,7 +5359,7 @@
    },
    "9999000265-the-hole": {
     "sign": "08d4cdb16e07",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000265-the-hole",
@@ -5403,7 +5393,7 @@
    },
    "9999001363-mind-game": {
     "sign": "151cc2156b77",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001363-mind-game",
@@ -5435,7 +5425,7 @@
    },
    "9999004933-the-hole-35mm": {
     "sign": "f2068902b7bd",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004933-the-hole-35mm",
@@ -5469,7 +5459,7 @@
    },
    "9999003312-from-russia-with-love": {
     "sign": "567e344bb169",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003312-from-russia-with-love",
@@ -5503,7 +5493,7 @@
    },
    "9999005162-il-posto": {
     "sign": "5ceb8b259821",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005162-il-posto",
@@ -5537,7 +5527,7 @@
    },
    "9999005154-the-tree-of-life": {
     "sign": "c08576594d18",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005154-the-tree-of-life",
@@ -5571,7 +5561,7 @@
    },
    "9999003349-the-godfather": {
     "sign": "9042f7100308",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003349-the-godfather",
@@ -5625,7 +5615,7 @@
    },
    "9999002348-viridiana": {
     "sign": "b584ae258a14",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002348-viridiana",
@@ -5667,7 +5657,7 @@
    },
    "9999005159-testament-of-orpheus": {
     "sign": "139d83ec14cd",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005159-testament-of-orpheus",
@@ -5703,7 +5693,7 @@
    },
    "9999002623-vive-lamour": {
     "sign": "3255b07da922",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002623-vive-lamour",
@@ -5767,7 +5757,7 @@
    },
    "9999005177-cocktail": {
     "sign": "e8febde722be",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005177-cocktail",
@@ -5811,7 +5801,7 @@
    },
    "9999004742-raise-the-red-lantern": {
     "sign": "b269c4f4e625",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004742-raise-the-red-lantern",
@@ -5855,7 +5845,7 @@
    },
    "9999005178-1900-part-1": {
     "sign": "bcda484bb13b",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005178-1900-part-1",
@@ -5900,7 +5890,7 @@
    },
    "9999005179-1900-part-2": {
     "sign": "1389c52fc77d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005179-1900-part-2",
@@ -5945,7 +5935,7 @@
    },
    "9999005180-ace-presents-the-history-of-concrete": {
     "sign": "653b1d4bc5c2",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005180-ace-presents-the-history-of-concrete",
@@ -5979,7 +5969,7 @@
    },
    "9999003936-downtown-81-35mm": {
     "sign": "f10f32c825d2",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003936-downtown-81-35mm",
@@ -6015,7 +6005,7 @@
    },
    "9999002723-face-off": {
     "sign": "549d3de61796",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002723-face-off",
@@ -6059,7 +6049,7 @@
    },
    "9999005137-wolfs-hole": {
     "sign": "8d46ebf272b2",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005137-wolfs-hole",
@@ -6091,7 +6081,7 @@
    },
    "9999001280-wild-at-heart-4k-dcp": {
     "sign": "f71de2dda6f6",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001280-wild-at-heart-4k-dcp",
@@ -6145,7 +6135,7 @@
    },
    "9999001439-the-king-and-the-mockingbird": {
     "sign": "64c098187bf3",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001439-the-king-and-the-mockingbird",
@@ -6187,7 +6177,7 @@
    },
    "9999005181-elena": {
     "sign": "9e75816ec000",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005181-elena",
@@ -6219,7 +6209,7 @@
    },
    "9999002279-written-on-the-wind": {
     "sign": "185fcb0b1371",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002279-written-on-the-wind",
@@ -6253,7 +6243,7 @@
    },
    "9999005182-loveless": {
     "sign": "fd9cf61da64c",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005182-loveless",
@@ -6295,7 +6285,7 @@
    },
    "9999005183-paul-grimstad-presents-pink-floyd-the-wall": {
     "sign": "4015b09a3aec",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005183-paul-grimstad-presents-pink-floyd-the-wall",
@@ -6331,7 +6321,7 @@
    },
    "9999000109-the-damned": {
     "sign": "3e52c0992feb",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000109-the-damned",
@@ -6365,7 +6355,7 @@
    },
    "9999005184-the-banishment": {
     "sign": "9fc2f2d2ea54",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005184-the-banishment",
@@ -6409,7 +6399,7 @@
    },
    "9999001112-strange-days": {
     "sign": "b1362ded55e8",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001112-strange-days",
@@ -6443,7 +6433,7 @@
    },
    "9999003781-ran": {
     "sign": "c02a9d0db010",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003781-ran",
@@ -6477,7 +6467,7 @@
    },
    "9999005176-basic": {
     "sign": "2c7366c017fe",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005176-basic",
@@ -6511,7 +6501,7 @@
    },
    "9999005185-masayume": {
     "sign": "4afe81649424",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005185-masayume",
@@ -6567,7 +6557,7 @@
    },
    "9999005187-one-from-the-heart": {
     "sign": "3ac716d3ff1a",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005187-one-from-the-heart",
@@ -6601,7 +6591,7 @@
    },
    "9999003028-rebels-of-the-neon-god": {
     "sign": "6ad8435b2da4",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003028-rebels-of-the-neon-god",
@@ -6633,7 +6623,7 @@
    },
    "9999001178-ishtar": {
     "sign": "e5e97ccfa80f",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001178-ishtar",
@@ -6677,7 +6667,7 @@
    },
    "9999002356-la-religieuse-the-nun": {
     "sign": "d7643f6e203d",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999002356-la-religieuse-the-nun",
@@ -6711,7 +6701,7 @@
    },
    "9999005186-giant": {
     "sign": "bc56d2bf2d17",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005186-giant",
@@ -6745,7 +6735,7 @@
    },
    "9999001347-apocalypse-now-redux": {
     "sign": "bf07156eacea",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999001347-apocalypse-now-redux",
@@ -6779,7 +6769,7 @@
    },
    "9999004450-the-trial": {
     "sign": "da5ad656b3b0",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999004450-the-trial",
@@ -6813,7 +6803,7 @@
    },
    "9999000198-javier-acevedo-selects-carrie": {
     "sign": "053e37c5cd52",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000198-javier-acevedo-selects-carrie",
@@ -6847,7 +6837,7 @@
    },
    "9999000456-basic-instinct": {
     "sign": "ffc82e1b1444",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999000456-basic-instinct",
@@ -6881,7 +6871,7 @@
    },
    "9999005138-art-cinema-for-tots-tales-from-the-forest": {
     "sign": "d2edb610897a",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005138-art-cinema-for-tots-tales-from-the-forest",
@@ -6913,7 +6903,7 @@
    },
    "9999005188-curse-of-the-golden-flower": {
     "sign": "03db923e5e19",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005188-curse-of-the-golden-flower",
@@ -6947,7 +6937,7 @@
    },
    "9999005189-kafka": {
     "sign": "3b1cc2b658f4",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999005189-kafka",
@@ -6981,7 +6971,7 @@
    },
    "9999003382-class-relations": {
     "sign": "837e22819ca4",
-    "fetchedAt": "2027-01-01T22:16:43.777Z",
+    "fetchedAt": "2027-01-01T23:04:07.747Z",
     "film": {
      "theater": "metrograph",
      "slug": "9999003382-class-relations",
@@ -13005,7 +12995,6 @@
    "ifc:595832": [],
    "ifc:595836": [],
    "ifc:595840": [],
-   "ifc:593418": [],
    "ifc:593427": [],
    "ifc:593436": [],
    "ifc:593445": [],
@@ -14118,13 +14107,13 @@
  ],
  "status": {
   "ifc": {
-   "checkedAt": "2027-01-01T22:16:43.884Z",
+   "checkedAt": "2027-01-01T23:04:12.133Z",
    "error": null,
    "failingSince": null,
    "warned": false
   },
   "tmdb": {
-   "checkedAt": "2027-01-01T22:16:56.183Z",
+   "checkedAt": "2027-01-01T23:04:12.239Z",
    "error": null,
    "warned": false
   },
@@ -14144,9 +14133,9 @@
    "warned": false
   },
   "list:https://mdblist.com/lists/mahlonpage/external/170840": {
-   "checkedAt": null,
-   "error": "This list has no movies, or is private.",
-   "warned": true
+   "checkedAt": "2027-01-01T23:04:12.239Z",
+   "error": null,
+   "warned": false
   },
   "feed": {
    "checkedAt": "2027-01-01T19:50:26.642Z",
@@ -14159,17 +14148,17 @@
    "warned": false
   },
   "metrograph": {
-   "checkedAt": "2027-01-01T22:16:43.778Z",
+   "checkedAt": "2027-01-01T23:04:07.749Z",
    "error": null,
    "warned": false
   },
   "paris": {
-   "checkedAt": "2027-01-01T22:16:56.142Z",
+   "checkedAt": "2027-01-01T23:04:08.367Z",
    "error": null,
    "warned": false
   },
   "filmforum": {
-   "checkedAt": "2027-01-01T22:16:45.215Z",
+   "checkedAt": "2027-01-01T23:04:08.774Z",
    "error": null,
    "warned": false
   }
@@ -14182,1387 +14171,1387 @@
  "runs": {
   "tmdb:3870": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005178-1900-part-1": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005179-1900-part-2": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:68692": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005139-7-women": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:704": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/a-hard-days-night-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:10241": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002457-a-tale-of-winter": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:74544": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/accident-2026": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1476614": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/all-of-a-sudden": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:44629": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005167-animal-kingdom": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:28": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001347-apocalypse-now-redux": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000438": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "title:art cinema for tots tales from the forest": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005138-art-cinema-for-tots-tales-from-the-forest": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:17814": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002148-assault-on-precinct-13": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:10782": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005176-basic": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:402": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000456-basic-instinct": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:364": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003758-batman-returns": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:16938": {
    "since": "2026-12-11T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/black-christmas": {
    "since": "2026-12-11T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:16391": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002347-black-narcissus": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:78": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000718-blade-runner-the-final-cut": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:4995": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001236-boogie-nights": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:8446": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/bugsy-malone-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:258480": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000605-carol-dcp": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:7340": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000198-javier-acevedo-selects-carrie": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1599181": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005130-chronovisor": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:117479": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003382-class-relations": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:507076": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001814-climax": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:7520": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005177-cocktail": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:25237": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000261": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1437981": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/coward": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/coward-open-captioning": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:146": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001654": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1494": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005188-curse-of-the-golden-flower": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:46919": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/daisies": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001658": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:20122": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001645": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1572": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000254-die-hard-with-a-vengeance": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:26571": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003936-downtown-81-35mm": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:78182": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005181-elena": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:345": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000045-eyes-wide-shut": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:754": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002723-face-off": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:5961": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003566-fanny-and-alexander-theatrical-version": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:756": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004578-fantasia": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1437696": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/fatherland": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:550": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000022": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1417935": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/filipinana": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:823219": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/flow-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:657": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003312-from-russia-with-love": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:10234": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/funny-games": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:34181": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005150-gertrud": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1712": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005186-giant": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:40574": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/girl-shy-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:28276": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/ohayo-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:56616": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000006-goodbye-dragon-inn": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:14320": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001651": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:927": {
    "since": "2026-12-21T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/gremlins": {
    "since": "2026-12-21T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:6878": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/homeward-bound-the-incredible-journey-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:3782": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000381-ikiru": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:31742": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005162-il-posto": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:34148": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000223-imitation-of-life": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:46738": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000900": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:12704": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001178-ishtar": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:31442": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001643": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1299329": {
    "since": "2026-11-20T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/josephine": {
    "since": "2026-11-20T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:2297": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005189-kafka": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:244": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000269-king-kong": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:175204": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/kohlhiesels-daughters-silent-lubitsch": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1422041": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/la-bola-negra": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001543": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/la-bola-negra-open-captioning": {
    "since": "2026-12-25T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1154730": {
    "since": "2026-12-18T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/la-gradiva": {
    "since": "2026-12-18T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:13597": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/labyrinth-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:9593": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005166-last-action-hero": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1285895": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005174-late-fame": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:162064": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001372": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:265180": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005169-leviathan": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1591675": {
    "since": "2026-12-30T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/look-back": {
    "since": "2026-12-30T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:429174": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005182-loveless": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1517868": {
    "since": "2026-06-19T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/maddies-secret": {
    "since": "2026-06-19T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:334": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001240-magnolia": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1887": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005164-marie-antoinette": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1578170": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005185-masayume": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:15389": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004611-metropolitan": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:82": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000385": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:11553": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001804-millennium-mambo": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:21712": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001363-mind-game": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:848700": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005165-minotaur": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:427": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/mon-oncle-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:39504": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005161-moolaade": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1268": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/mr-beans-holiday-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:8392": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000143-my-neighbor-totoro": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001652": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "title:national theatre live hay fever": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/national-theatre-live-hay-fever": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1755291": {
    "since": "2026-09-30T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/naza": {
    "since": "2026-09-30T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:354388": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000669-no-home-movie": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:380623": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000995-nocturama": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:335": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001482-once-upon-a-time-in-the-west": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:41291": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005187-one-from-the-heart": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:4547": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001040": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:496243": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005163-parasite": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:5801": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002990-pather-panchali": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:340676": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001641": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:400617": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001750-phantom-thread-35mm": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:12104": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005183-paul-grimstad-presents-pink-floyd-the-wall": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1483525": {
    "since": "2026-11-06T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/possible-love": {
    "since": "2026-11-06T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001542": {
    "since": "2026-11-06T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:106": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001721-predator-35mm": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:10404": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/raise-the-red-lantern": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004742-raise-the-red-lantern": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:11645": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003781-ran": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000108": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:940009": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001597": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:57564": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003028-rebels-of-the-neon-god": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1666864": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/rehearsals-for-a-revolution": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1329909": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005123-remake": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:627110": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005128-rex-a-dinosaurs-story": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1176962": {
    "since": "2026-12-11T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/rose": {
    "since": "2026-12-11T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/rose-open-captioning": {
    "since": "2026-12-11T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:110751": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005175-route-one-usa": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:807": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001551": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:10882": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004379-sleeping-beauty": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:593": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000087": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:38985": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000862-sorcerer": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1398": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001012-stalker": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1492865": {
    "since": "2026-09-22T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/steal-this-story-please": {
    "since": "2026-09-22T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:281": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001112-strange-days": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:18444": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/the-swiss-family-robinson-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:977": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005160-tabu-a-story-of-the-south-seas": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1316999": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/tangles": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:103": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000036-taxi-driver": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:36878": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005159-testament-of-orpheus": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:147": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001650": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:25142": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005184-the-banishment": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:115": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001631": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:8416": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001040-the-conformist": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:41876": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000109-the-damned": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:85525": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005152-the-day-he-arrives": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1498915": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005144-the-day-she-returns": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:31767": {
    "since": "2026-10-16T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/the-devils": {
    "since": "2026-10-16T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005171-the-devils": {
    "since": "2026-10-16T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1457866": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001598": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:2649": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001553": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:961": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/the-general-ffjr-2027": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:238": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003349-the-godfather": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:240": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003350-the-godfather-part-ii": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:962": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004627-the-gold-rush": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:44865": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001260-the-grandmaster-extended-hong-kong-cut": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1596296": {
    "since": "2026-09-18T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/the-history-of-concrete": {
    "since": "2026-09-18T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005180-ace-presents-the-history-of-concrete": {
    "since": "2026-09-18T00:00",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:47060": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000265-the-hole": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004933-the-hole-35mm": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:75877": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001644": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:98997": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001642": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:42506": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003128-the-housemaid": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1669": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005173-the-hunt-for-red-october": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:22504": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001439-the-king-and-the-mockingbird": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:12144": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000637-the-land-before-time": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1040": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002419-the-leopard": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:965": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000406-the-magnificent-ambersons": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:963": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001634": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:42722": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002356-la-religieuse-the-nun": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1563588": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/the-red-hangar": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:11190": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005168-the-return": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:54291": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003420-the-river": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:42595": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005170-the-spiders-stratagem": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:8967": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005154-the-tree-of-life": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:3009": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999004450-the-trial": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:5967": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000606-the-umbrellas-of-cherbourg": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:37903": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00001640": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:630": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000440": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:11524": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999000974-thief": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1596276": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/to-hold-a-mountain": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:40723": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "ifc/trouble-every-day": {
    "since": "2027-01-01T13:46",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:42741": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "filmforum/un-flic": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:97370": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999003246-under-the-skin": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:4497": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002348-viridiana": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:11985": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002623-vive-lamour": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:483": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999001280-wild-at-heart-4k-dcp": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:123839": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005137-wolfs-hole": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:69605": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999002279-written-on-the-wind": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:5817": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "metrograph/9999005172-halle-lindholm-selects-you-the-living": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "tmdb:1949": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   },
   "paris/HO00000490": {
    "since": "2027-01-01T15:37",
-   "last": "2027-01-01T17:16"
+   "last": "2027-01-01T18:04"
   }
  }
 }
