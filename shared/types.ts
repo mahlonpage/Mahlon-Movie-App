@@ -134,9 +134,20 @@ export interface Rule {
   action: Action;
 }
 
+/** When I work in a normal week. */
+export interface Schedule {
+  on: boolean;
+  /** Free on days the stock market is closed */
+  holidays: boolean;
+  /** Sunday first; null is a day off. An end at or before the start is the next morning. */
+  days: ({ from: string; to: string } | null)[];
+}
+
 export interface Config {
   rules: Rule[];
+  /** What to do with showtimes during `schedule` */
   workHours: 'show' | 'dim' | 'hide';
+  schedule: Schedule;
   newDays: number;
   lists: { label: string; url: string }[];
   /** MDBList link that mirrors my Letterboxd watchlist, or '' to use the upload */

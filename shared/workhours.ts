@@ -1,4 +1,5 @@
 import { addDays, weekday } from './time.ts';
+import type { Schedule } from './types.ts';
 
 const iso = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
 
@@ -40,8 +41,17 @@ export function marketHolidays(y: number): Set<string> {
   return s;
 }
 
-/** Starts Mon-Fri from 9:00am up to, not including, 5:00pm, unless the market is closed that day. */
-export function inWorkHours(start: string): boolean {
-  const w = weekday(start), t = start.slice(11);
-  return w >= 1 && w <= 5 && t >= '09:00' && t < '17:00' && !marketHolidays(+start.slice(0, 4)).has(start.slice(0, 10));
+const minute = (date: string, time: string) => Date.parse(`${date}T${time}Z`) / 60_000;
+
+/** Whether any of a film falls during work. Without a runtime, only its start counts. */
+export function inWorkHours(start: string, runtime: number | null, { on, holidays, days }: Schedule): boolean {
+  if (!on) return false;
+  const begins = minute(start.slice(0, 10), start.slice(11)), ends = begins + (runtime || 1);
+  // A night shift belongs to the day it starts, and a late film can run into the next day's work.
+  return [-1, 0, 1].some((n) => {
+    const day = addDays(start, n), shift = days[weekday(day)];
+    if (!shift || (holidays && marketHolidays(+day.slice(0, 4)).has(day))) return false;
+    const from = minute(day, shift.from), to = minute(shift.to > shift.from ? day : addDays(day, 1), shift.to);
+    return begins < to && ends > from;
+  });
 }

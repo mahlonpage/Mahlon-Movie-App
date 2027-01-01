@@ -5,7 +5,7 @@ A personal phone web app for New York movie theaters, covering IFC Center, Film 
 App: https://mahlonpage.github.io/Mahlon-Movie-App/
 
 ## Get your own copy
-Follow [setup.md](setup.md). It is free, takes about 30 minutes, and needs no coding. Your copy has its own password, settings, tickets and alerts.
+Follow [setup.md](setup.md). It is free, takes about an hour, and assumes no technical knowledge. Your copy has its own password, settings, tickets and alerts.
 
 ## How it works
 - `scraper/` runs in GitHub Actions (every 15 minutes, 8am to 8pm in New York, and when the app asks for it), reads the theaters, TMDB, MDBList and my Letterboxd feed, and sends alerts.

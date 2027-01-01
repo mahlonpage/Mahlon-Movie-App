@@ -329,7 +329,7 @@ function Detail({ x: { s, score, work, faint, hiddenBy, ticket, clash }, film, c
     <Tags tags={s.attrs} />
     {s.note && <p>{s.note}</p>}
     {hiddenBy && <p class="muted">Hidden by: {hiddenBy}</p>}
-    {faint && work && <p class="muted">This is during work hours.</p>}
+    {faint && work && <p class="muted">This overlaps your work schedule.</p>}
     {clash && <p class="muted">Overlaps {clash.title} at {time(clash.start)}, which you have tickets for.</p>}
     {ticket ? <div class="got"><b>✓ You have {howMany(ticket).toLowerCase()}</b><button class="link" onClick={() => change((all) => all.filter((t) => t.id !== ticket.id))}>Remove</button></div> : <>
       {s.availability === 'available' && s.url && shared && <p class="muted">This link is for every showing, so pick {time(s.start)} again on the next page.</p>}

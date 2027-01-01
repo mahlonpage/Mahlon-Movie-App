@@ -228,10 +228,6 @@ export function Rules({ config, update, films: all, ctx }: { config: Config; upd
         {of('hide').map(row)}
         {add('hide', { type: 'hide' }, 'Search, or type a director or title')}
         <p class="muted">To hide one film, open it and tap Move to hidden. It stays hidden for its current run, and can show up again if it returns later.</p>
-        <h3>Showtimes during work hours</h3>
-        <p class="muted">Monday to Friday, 9am to 5pm, except stock market holidays.</p>
-        <div class="seg">{(['show', 'dim', 'hide'] as const).map((m) =>
-          <button key={m} aria-pressed={config.workHours === m} onClick={() => update((c) => ({ ...c, workHours: m }))}>{m[0]!.toUpperCase() + m.slice(1)}</button>)}</div>
       </section>
     </main>
   );

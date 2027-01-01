@@ -53,8 +53,19 @@ describe('rules', () => {
 
 describe('work hours', () => {
   it('has exact edges and skips weekends and holidays', () => {
-    expect(['2027-01-05T08:59', '2027-01-05T09:00', '2027-01-05T16:59', '2027-01-05T17:00', '2027-01-03T12:00', '2027-01-18T12:00'].map(inWorkHours))
+    expect(['2027-01-05T08:59', '2027-01-05T09:00', '2027-01-05T16:59', '2027-01-05T17:00', '2027-01-03T12:00', '2027-01-18T12:00'].map((t) => inWorkHours(t, null, defaultConfig.schedule)))
       .toEqual([false, true, true, false, false, false]);
+  });
+  it('follows my own week', () => {
+    const none = Array(7).fill(null), on = (x: object) => ({ ...defaultConfig.schedule, ...x });
+    const tuesday = on({ days: none.map((_, i) => (i === 2 ? { from: '18:00', to: '23:00' } : null)) });
+    // A film that runs into work counts; one that is over by then does not.
+    expect([['2027-01-05T17:00', 90], ['2027-01-05T16:30', 90], ['2027-01-06T19:00', 90]].map(([t, r]) => inWorkHours(t as string, r as number, tuesday))).toEqual([true, false, false]);
+    const nights = on({ days: none.map((_, i) => (i === 2 ? { from: '22:00', to: '06:00' } : null)) });
+    expect(['2027-01-05T23:59', '2027-01-06T05:00', '2027-01-06T06:00', '2027-01-05T05:00'].map((t) => inWorkHours(t, null, nights))).toEqual([true, true, false, false]);
+    expect(inWorkHours('2027-01-18T12:00', 90, on({ holidays: false }))).toBe(true);
+    expect(inWorkHours('2027-01-05T12:00', 90, on({ on: false }))).toBe(false);
+    expect(evaluate(film(), ctx({ workHours: 'hide', schedule: on({ on: false }) })).screenings.map((x) => x.hiddenBy)).toEqual([null, null]);
   });
   it('matches the NYSE calendar', () => {
     expect([...marketHolidays(2026)]).toEqual(['2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25']);

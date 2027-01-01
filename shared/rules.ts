@@ -68,7 +68,7 @@ function test(c: Condition, f: Film, s: Screening | null, ctx: Ctx): boolean {
     case 'seen': return yes(isSeen(f, ctx.me));
     case 'wide': return yes(f.wide);
     case 'new': return yes(isNew(f, ctx));
-    case 'workHours': return s !== null && yes(inWorkHours(s.start));
+    case 'workHours': return s !== null && yes(inWorkHours(s.start, f.runtime, ctx.config.schedule));
     case 'list': return !!c.value && yes(listsOf(f, ctx.me).includes(String(c.value)));
     case 'attr': return !!c.value && yes(attrsOf(f, s).some((a) => fold(a) === fold(c.value)));
     case 'theater': return !!c.value && yes(s ? s.theater === c.value : f.sources.some((x) => x.theater === c.value));
@@ -126,7 +126,7 @@ export function evaluate(f: Film, ctx: Ctx): Evaluated {
 
   const upcoming = f.screenings.filter((s) => s.start >= ctx.now);
   const scored = upcoming.map((s) => {
-    const work = inWorkHours(s.start), tickets = ctx.tickets ?? [];
+    const work = inWorkHours(s.start, f.runtime, ctx.config.schedule), tickets = ctx.tickets ?? [];
     const ticket = ticketFor(f, s, tickets), clash = ticket ? null : clashOf(f, s, tickets);
     return {
       s, work, ticket, clash, faint: !ticket && (!!clash || (work && ctx.config.workHours !== 'show')), score: total(reasonsFor(s)),

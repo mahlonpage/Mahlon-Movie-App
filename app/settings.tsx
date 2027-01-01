@@ -86,6 +86,8 @@ export function Settings({ config, update, file, lb, lists, diary, averages, che
         {importing && importing !== 'busy' && <p class="error" role="alert">{importing}</p>}
       </section>
 
+      <WorkSchedule config={config} update={update} />
+
       <section><h2>Theaters</h2>
         <p class="muted">Checked between 8am and 8pm, New York time, and when you open the app after a gap.</p>
         <button class="add" disabled={checking} onClick={onCheck}>{checking ? 'Checking… this takes a minute or two' : 'Check now'}</button>
@@ -109,4 +111,32 @@ export function Settings({ config, update, file, lb, lists, diary, averages, che
       </section>
     </main>
   );
+}
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const USUAL = { from: '09:00', to: '17:00' };
+
+function WorkSchedule({ config, update }: { config: Config; update: Update }) {
+  const s = config.schedule;
+  const set = (x: Partial<Config['schedule']>) => update((c) => ({ ...c, schedule: { ...c.schedule, ...x } }));
+  const setDay = (d: number, day: typeof USUAL | null) => update((c) => ({ ...c, schedule: { ...c.schedule, days: c.schedule.days.map((x, i) => (i === d ? day : x)) } }));
+  return <section><h2>Work schedule</h2>
+    <label class="check"><input type="checkbox" checked={s.on} onChange={(e) => set({ on: e.currentTarget.checked })} />I have a work schedule</label>
+    {!s.on ? <p class="muted">Showtimes are treated the same at every hour.</p> : <>
+      <div>{[1, 2, 3, 4, 5, 6, 0].map((d) => {
+        const day = s.days[d], name = DAYS[d]!;
+        // A day switched on starts with the hours of another work day.
+        return <div key={d} class="item workday"><label class="check"><input type="checkbox" checked={!!day} onChange={(e) => setDay(d, e.currentTarget.checked ? s.days.find((x) => x) ?? USUAL : null)} aria-label={name} />{name.slice(0, 3)}</label>
+          {day ? <><input type="time" aria-label={`${name} start`} value={day.from} onChange={(e) => { const from = e.currentTarget.value; if (from) setDay(d, { ...day, from }); }} />
+            <span class="muted">to</span><input type="time" aria-label={`${name} end`} value={day.to} onChange={(e) => { const to = e.currentTarget.value; if (to) setDay(d, { ...day, to }); }} /></>
+            : <span class="muted">Off</span>}</div>;
+      })}</div>
+      {s.days.some((d) => d && d.to <= d.from) && <p class="muted">An end time earlier than the start means the next morning.</p>}
+      <label class="check"><input type="checkbox" checked={s.holidays} onChange={(e) => set({ holidays: e.currentTarget.checked })} />Off on stock market holidays</label>
+      <h3>Showtimes that overlap work</h3>
+      <div class="seg">{(['show', 'dim', 'hide'] as const).map((m) =>
+        <button key={m} aria-pressed={config.workHours === m} onClick={() => update((c) => ({ ...c, workHours: m }))}>{m[0]!.toUpperCase() + m.slice(1)}</button>)}</div>
+      <p class="muted">The “I'm free” button always leaves them out.</p>
+    </>}
+  </section>;
 }

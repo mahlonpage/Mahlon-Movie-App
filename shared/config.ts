@@ -20,6 +20,7 @@ export const defaultConfig: Config = {
     { id: 'alert-watchlist', name: 'Watchlist film', enabled: true, match: 'all', conditions: [{ field: 'watchlist', op: 'is', value: null }], action: { type: 'alert', on: ['film', 'special'] } },
   ],
   workHours: 'dim',
+  schedule: { on: true, holidays: true, days: [0, 1, 2, 3, 4, 5, 6].map((d) => (d % 6 ? { from: '09:00', to: '17:00' } : null)) },
   newDays: 14,
   lists: [
     { label: 'Top 500', url: 'https://mdblist.com/lists/spon23/letterboxd-top-500-films' },
