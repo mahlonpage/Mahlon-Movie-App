@@ -17,7 +17,11 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   const filmOf = (t: Ticket) => films.find((e) => e.film.key === t.film) ?? films.find((e) => e.screenings.some((x) => x.s.id === t.id));
   const current = open && filmOf(open);
 
+  const adjust = (t: Ticket, by: number) =>
+    change((all) => all.map((x) => (x.id === t.id ? { ...x, count: Math.max(1, (x.count ?? 1) + by) } : x)));
+
   const row = (t: Ticket, day = false) => {
+    const n = t.count ?? 1;
     const live = filmOf(t), showing = live?.screenings.find((x) => ticketFor(live.film, x.s, [t]))?.s;
     // Once the theater takes a film down, its id still finds the average and lists.
     const film = live?.film ?? { tmdbId: +(t.film.match(/^tmdb:(\d+)$/)?.[1] ?? 0) || null, rating: null };
@@ -30,9 +34,14 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
         <span class="sub"><Place id={t.theater} />{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
         <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} /></span>
     </button>
-    <button class="link x" aria-label={`Remove ${t.title}`} onClick={() => {
-      if (confirm(`Remove your ticket for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
-    }}>✕</button>
+    <div class="count">
+      {day ? <span class="muted">{n} ticket{n > 1 ? 's' : ''}</span> : <div class="stepper" role="group" aria-label={`Tickets for ${t.title}`}>
+        <button aria-label="One fewer" disabled={n <= 1} onClick={() => adjust(t, -1)}>−</button><b aria-live="polite">{n}</b>
+        <button aria-label="One more" onClick={() => adjust(t, 1)}>+</button></div>}
+      <button class="link" aria-label={`Remove ${t.title}`} onClick={() => {
+        if (confirm(`Remove your ticket${n > 1 ? 's' : ''} for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
+      }}>Remove</button>
+    </div>
   </li>;
   };
 

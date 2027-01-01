@@ -197,21 +197,20 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
           <h2>{dayName(d, now, longDay)}</h2>
           {order === 'time' ? <ul>{mine.map((r) => { const { e: { film }, x } = r; return (
             <li key={x.s.id}><button class={`slot ${x.ticket ? 'going' : x.faint ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
-              <b>{time(x.s.start)}{x.ticket && <small>✓ Tickets</small>}</b>
+              <b>{time(x.s.start)}{x.ticket && <small>✓ {howMany(x.ticket)}</small>}</b>
               <Thumb film={film} />
               <span class="what">
                 <strong>{film.title}</strong>
                 <span class="sub">{many && <Place id={x.s.theater} />}<span>{facts(film)}</span></span>
                 <Tags tags={[...(r.hidden ? ['Hidden'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
               </span>
-              {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
             </button></li>); })}</ul>
           : file.theaters.filter((t) => mine.some((r) => r.x.s.theater === t.id)).map((t) => {
             const here = mine.filter((r) => r.x.s.theater === t.id);
             return <section key={t.id}>
               <h3 class={`t-${t.id}`}>{t.name}</h3>
               <ul>{[...new Set(here.map((r) => r.e.film))].map((film) => {
-                const shows = here.filter((r) => r.e.film === film), best = Math.max(...shows.map((r) => r.x.score));
+                const shows = here.filter((r) => r.e.film === film);
                 // Tags every showing shares sit under the title; the rest go on their own time.
                 const tags = shows.map((r) => attrsOf(film, r.x.s)), shared = tags[0]!.filter((a) => tags.every((l) => l.includes(a)));
                 return <li key={film.key} class="run">
@@ -222,7 +221,6 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
                       <span class="sub">{facts(film)}</span>
                       <Tags tags={[...(shows.every((r) => r.hidden) ? ['Hidden'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...shared, ...listsOf(film, me)]} />
                     </span>
-                    {best !== 0 && <b class="pts" aria-label={`Score ${points(best)}`}>{points(best)}</b>}
                   </button>
                   <div class="times">{shows.map((r, i) =>
                     <button key={r.x.s.id} class={r.x.ticket ? 'have' : r.x.faint ? 'dim' : ''} onClick={() => setOpen({ key: film.key, screening: r.x.s.id })}>
@@ -244,6 +242,8 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
   );
 }
 
+/** "Tickets", or "2 tickets" once I have said how many. */
+const howMany = (t: Ticket) => (t.count ? `${t.count} ticket${t.count > 1 ? 's' : ''}` : 'Tickets');
 const facts = (film: Film) => [film.director, film.runtime && `${film.runtime} min`].filter(Boolean).join(' · ');
 export const Thumb = ({ film }: { film: { poster: string | null } }) => <span class="thumb">{film.poster && <img src={film.poster.replace('/w500/', '/w154/')} alt="" loading="lazy" onError={noImage} />}</span>;
 
@@ -330,7 +330,7 @@ function Detail({ x: { s, score, work, faint, hiddenBy, ticket, clash }, film, c
     {hiddenBy && <p class="muted">Hidden by: {hiddenBy}</p>}
     {faint && work && <p class="muted">This is during work hours.</p>}
     {clash && <p class="muted">Overlaps {clash.title} at {time(clash.start)}, which you have tickets for.</p>}
-    {ticket ? <div class="got"><b>✓ You have tickets</b><button class="link" onClick={() => change((all) => all.filter((t) => t.id !== ticket.id))}>Remove</button></div> : <>
+    {ticket ? <div class="got"><b>✓ You have {howMany(ticket).toLowerCase()}</b><button class="link" onClick={() => change((all) => all.filter((t) => t.id !== ticket.id))}>Remove</button></div> : <>
       {s.availability === 'available' && s.url && shared && <p class="muted">This link is for every showing, so pick {time(s.start)} again on the next page.</p>}
       {s.availability === 'available' && s.url
         ? <a class={asked ? 'second' : 'primary'} href={s.url} target="_blank" rel="noopener" onClick={() => setAsked(true)}>{label.available}</a>

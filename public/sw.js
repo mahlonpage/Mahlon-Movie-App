@@ -19,8 +19,9 @@ self.addEventListener('fetch', (e) => {
     try {
       // GitHub lets browsers reuse the page for 10 minutes, which would hide a new version, so always ask.
       const r = await (e.request.mode === 'navigate' ? fetch(e.request.url, { cache: 'no-cache' })
-        // Without this, browsers count every saved poster as several megabytes and storage fills up.
-        : poster ? fetch(e.request.url, { mode: 'cors', credentials: 'omit' }) : fetch(e.request));
+        // Asked for this way, a saved poster counts at its real size, not as several megabytes. A copy the browser
+        // already had can be refused, so get a fresh one, and if that fails too, load it the ordinary way.
+        : poster ? fetch(e.request.url, { mode: 'cors', credentials: 'omit', cache: 'reload' }).catch(() => fetch(e.request)) : fetch(e.request));
       if (r.ok) e.waitUntil(cache.put(key, r.clone()).catch(() => {}));
       return r;
     } catch (err) {

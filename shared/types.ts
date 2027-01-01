@@ -72,6 +72,8 @@ export interface Ticket {
   runtime: number | null;
   poster: string | null;
   attrs?: string[];
+  /** How many I have; one when not set */
+  count?: number;
 }
 
 export interface FilmsFile {

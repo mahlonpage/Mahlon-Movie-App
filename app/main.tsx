@@ -211,4 +211,10 @@ function App() {
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 render(<App />, document.getElementById('app')!);
-if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js');
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  navigator.serviceWorker.register('./sw.js');
+  // A new worker may load posters the last one could not.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    for (const i of document.images) if (i.complete && !i.naturalWidth) { i.style.visibility = ''; i.src = i.src; }
+  });
+}
