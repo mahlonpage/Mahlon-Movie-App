@@ -141,7 +141,10 @@ fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: .9rem; color:
 
 .second { display: block; width: 100%; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-align: center; text-decoration: none; }
 .got { display: flex; align-items: center; justify-content: space-between; }
-.flag.have { background: var(--text); color: var(--bg); } .times .have { border-color: var(--text); font-weight: 700; }
+.flag.have { background: var(--text); color: var(--bg); } .times button.have { background: var(--accent); border-color: var(--accent); color: #17130a; font-weight: 700; } .times .have i { border-color: currentColor; color: inherit; }
+/* Showings I have tickets for stand out from the list. */
+.slot.going { margin: 4px -14px; width: calc(100% + 28px); padding: 12px 14px 12px 10px; border: 0; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 17%, var(--bg)); }
+.slot.going > b:first-child { color: var(--accent); } .slot small { display: block; font-size: .74rem; }
 .title { margin-bottom: 18px; }
 .ticket { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .ticket .slot { flex: 1; min-width: 0; grid-template-columns: 76px 44px 1fr; border: 0; }
 .grid[aria-label] { margin-top: 8px; }

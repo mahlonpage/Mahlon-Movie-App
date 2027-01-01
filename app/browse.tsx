@@ -56,8 +56,10 @@ export function Average({ film, me }: { film: Pick<Film, 'tmdbId' | 'rating'>; m
   return lb !== null ? <span class="lb" aria-label={`Letterboxd average ${lb.toFixed(1)}`}>★ {lb.toFixed(1)}</span>
     : film.rating != null ? <span class="tmdb">TMDB {film.rating.toFixed(1)}</span> : null;
 }
-type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'offwork';
-const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film'], ['offwork', 'Outside work']];
+type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'free' | 'noticket';
+/** First in the row, before the theaters. */
+const MINE: [Quick, string][] = [['free', "I'm free"], ['noticket', 'No ticket yet']];
+const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film']];
 const EVENTS = ['Q&A', 'Intro', 'Guest', 'Live music', 'Special event'];
 const PRINTS = ['35mm', '70mm', '16mm'];
 
@@ -86,7 +88,7 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
 
   const fits = (e: Evaluated, x: ScoredScreening) =>
     canGo(x.s) && inWhen(x.s.start, when, now) && (!places.length || places.includes(x.s.theater))
-    && (!quick.includes('offwork') || !x.work)
+    && (!quick.includes('free') || !!x.ticket || !(x.work || x.clash))
     && (!quick.includes('events') || x.s.attrs.some((a) => EVENTS.includes(a)))
     && (!quick.includes('film') || attrsOf(e.film, x.s).some((a) => PRINTS.includes(a)));
 
@@ -95,6 +97,7 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
     const { film } = e;
     if (q && !fold(`${film.title} ${film.director} ${film.cast} ${film.sources.map((s) => s.title).join(' ')}`).includes(q)) return [];
     if (quick.includes('watchlist') && !onWatchlist(film, me)) return [];
+    if (quick.includes('noticket') && e.screenings.some((x) => x.ticket)) return [];
     if (quick.includes('unseen') && isSeen(film, me)) return [];
     const shows = e.screenings.filter((x) => fits(e, x));
     if (!shows.length) return [];
@@ -128,6 +131,8 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
       const shows = p.shows.filter((x) => x.s.theater === t.id);
       return shows.length ? [{ ...p, shows, next: shows[0]!.s.start }] : [];
     })]).filter(([, list]) => list.length) as [string, typeof posters][];
+  const pick = ([k, label]: [Quick, string]) => <button key={k} aria-pressed={quick.includes(k)}
+    onClick={() => setQuick(quick.includes(k) ? quick.filter((x) => x !== k) : [...quick, k])}>{label}</button>;
   const card = ({ e, shows, next, score }: (typeof posters)[number]) => {
     const { film } = e, mine = myRating(film, me);
     const tags = [...new Set(shows.flatMap((x) => attrsOf(film, x.s)))];
@@ -172,12 +177,13 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
             <button key={d} aria-pressed={when === d} onClick={() => { setWhen(d!); scrollTo(0, 0); }}>{label}</button>)}
         </div>
         <div class="strip" aria-label="Filters">
+          {MINE.map(pick)}
+          <span class="rule" />
           {file.theaters.length > 1 && file.theaters.map((t) =>
             <button key={t.id} class={`t-${t.id}`} aria-pressed={places.includes(t.id)}
               onClick={() => setPlaces(places.includes(t.id) ? places.filter((x) => x !== t.id) : [...places, t.id])}>{shortName(t.id)}</button>)}
           {file.theaters.length > 1 && <span class="rule" />}
-          {QUICK.map(([k, label]) => <button key={k} aria-pressed={quick.includes(k)}
-            onClick={() => setQuick(quick.includes(k) ? quick.filter((x) => x !== k) : [...quick, k])}>{label}</button>)}
+          {QUICK.map(pick)}
         </div>
       </header>
       {staleText && <p class="notice">{staleText}</p>}
@@ -196,13 +202,13 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
         return <section key={d} class="agenda">
           <h2>{dayName(d, now, longDay)}</h2>
           {order === 'time' ? <ul>{mine.map((r) => { const { e: { film }, x } = r; return (
-            <li key={x.s.id}><button class={`slot ${x.faint ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
-              <b>{time(x.s.start)}</b>
+            <li key={x.s.id}><button class={`slot ${x.ticket ? 'going' : x.faint ? 'dim' : ''}`} onClick={() => setOpen({ key: film.key, screening: x.s.id })}>
+              <b>{time(x.s.start)}{x.ticket && <small>✓ Tickets</small>}</b>
               <Thumb film={film} />
               <span class="what">
                 <strong>{film.title}</strong>
                 <span class="sub">{many && <Place id={x.s.theater} />}<span>{facts(film)}</span></span>
-                <Tags tags={[...(r.hidden ? ['Hidden'] : []), ...(x.ticket ? ['Tickets'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
+                <Tags tags={[...(r.hidden ? ['Hidden'] : []), ...(onWatchlist(film, me) ? ['Watchlist'] : []), ...attrsOf(film, x.s), ...listsOf(film, me)]} />
               </span>
               {x.score !== 0 && <b class="pts" aria-label={`Score ${points(x.score)}`}>{points(x.score)}</b>}
             </button></li>); })}</ul>
