@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-01T21:30:19.013Z",
+ "updatedAt": "2027-01-01T22:16:56.212Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T21:30:16.532Z",
+   "checkedAt": "2027-01-01T22:16:43.884Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-01T21:30:12.006Z",
+   "checkedAt": "2027-01-01T22:16:45.215Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-01T21:30:10.671Z",
+   "checkedAt": "2027-01-01T22:16:43.778Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-01T21:30:11.401Z",
+   "checkedAt": "2027-01-01T22:16:56.142Z",
    "error": null
   }
  ],
@@ -804,9 +804,9 @@
      "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-01T17:35",
      "theater": "metrograph",
      "start": "2027-01-01T17:35",
-     "url": "https://metrograph.com/film/9999002148-assault-on-precinct-13/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31736",
      "format": "DCP",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [],
      "note": null
     },
@@ -2400,9 +2400,9 @@
      "id": "metrograph:9999000045-eyes-wide-shut:2027-01-01T22:10",
      "theater": "metrograph",
      "start": "2027-01-01T22:10",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31739",
+     "url": "https://metrograph.com/film/9999000045-eyes-wide-shut/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -2412,9 +2412,9 @@
      "id": "metrograph:9999000045-eyes-wide-shut:2027-01-03T18:35",
      "theater": "metrograph",
      "start": "2027-01-03T18:35",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31757",
+     "url": "https://metrograph.com/film/9999000045-eyes-wide-shut/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -6654,9 +6654,9 @@
      "id": "metrograph:9999001750-phantom-thread-35mm:2027-01-02T20:10",
      "theater": "metrograph",
      "start": "2027-01-02T20:10",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31744",
+     "url": "https://metrograph.com/film/9999001750-phantom-thread-35mm/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -10558,9 +10558,9 @@
      "id": "metrograph:9999000974-thief:2027-01-01T22:00",
      "theater": "metrograph",
      "start": "2027-01-01T22:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31740",
+     "url": "https://metrograph.com/film/9999000974-thief/",
      "format": "4K DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "4K"
      ],
