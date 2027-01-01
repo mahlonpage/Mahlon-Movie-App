@@ -299,6 +299,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "cb79043a-010a-4c14-87c2-baf929a35aed",
+   "name": "Live music",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Live music"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
