@@ -347,7 +347,7 @@
    },
    "the-devils": {
     "sign": "fbfaf8286177",
-    "fetchedAt": "2027-01-01T18:46:43.160Z",
+    "fetchedAt": "2027-01-01T19:50:21.254Z",
     "film": {
      "theater": "ifc",
      "slug": "the-devils",
@@ -547,7 +547,7 @@
    },
    "the-history-of-concrete": {
     "sign": "663ed5416537",
-    "fetchedAt": "2027-01-01T18:46:45.022Z",
+    "fetchedAt": "2027-01-01T19:50:21.810Z",
     "film": {
      "theater": "ifc",
      "slug": "the-history-of-concrete",
@@ -1107,7 +1107,7 @@
    },
    "look-back": {
     "sign": "bef1589b59d9",
-    "fetchedAt": "2027-01-01T18:46:47.592Z",
+    "fetchedAt": "2027-01-01T19:50:22.418Z",
     "film": {
      "theater": "ifc",
      "slug": "look-back",
@@ -1129,7 +1129,7 @@
        "theater": "ifc",
        "start": "2027-01-01T14:00",
        "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593418~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-       "availability": "available",
+       "availability": "boxoffice",
        "format": "DCP",
        "attrs": [],
        "note": null
@@ -1559,7 +1559,7 @@
    },
    "naza": {
     "sign": "d13f1366c915",
-    "fetchedAt": "2027-01-01T18:46:48.320Z",
+    "fetchedAt": "2027-01-01T19:50:23.231Z",
     "film": {
      "theater": "ifc",
      "slug": "naza",
@@ -2203,7 +2203,7 @@
    },
    "maddies-secret": {
     "sign": "d6fa238dd4f1",
-    "fetchedAt": "2027-01-01T18:46:51.873Z",
+    "fetchedAt": "2027-01-01T19:50:23.993Z",
     "film": {
      "theater": "ifc",
      "slug": "maddies-secret",
@@ -2237,7 +2237,7 @@
    },
    "steal-this-story-please": {
     "sign": "3abbe7875c44",
-    "fetchedAt": "2027-01-01T18:46:52.401Z",
+    "fetchedAt": "2027-01-01T19:50:25.142Z",
     "film": {
      "theater": "ifc",
      "slug": "steal-this-story-please",
@@ -2360,7 +2360,7 @@
    },
    "tangles": {
     "sign": "7dcf55d962b6",
-    "fetchedAt": "2027-01-01T18:46:55.419Z",
+    "fetchedAt": "2027-01-01T19:50:25.887Z",
     "film": {
      "theater": "ifc",
      "slug": "tangles",
@@ -3456,6 +3456,29 @@
    "ifc:595747": [
     "4K"
    ]
+  },
+  "onSale": {
+   "ifc/black-christmas": "2027-01-01T14:50",
+   "ifc/coward": "2027-01-01T14:50",
+   "ifc/coward-open-captioning": "2027-01-01T14:50",
+   "ifc/funny-games": "2027-01-01T14:50",
+   "ifc/gremlins": "2027-01-01T14:50",
+   "ifc/josephine": "2027-01-01T14:50",
+   "ifc/la-bola-negra": "2027-01-01T14:50",
+   "ifc/la-bola-negra-open-captioning": "2027-01-01T14:50",
+   "ifc/la-gradiva": "2027-01-01T14:50",
+   "ifc/look-back": "2027-01-01T14:50",
+   "ifc/maddies-secret": "2027-01-01T14:50",
+   "ifc/national-theatre-live-hay-fever": "2027-01-01T14:50",
+   "ifc/naza": "2027-01-01T14:50",
+   "ifc/possible-love": "2027-01-01T14:50",
+   "ifc/rose": "2027-01-01T14:50",
+   "ifc/rose-open-captioning": "2027-01-01T14:50",
+   "ifc/steal-this-story-please": "2027-01-01T14:50",
+   "ifc/tangles": "2027-01-01T14:50",
+   "ifc/the-devils": "2027-01-01T14:50",
+   "ifc/the-history-of-concrete": "2027-01-01T14:50",
+   "ifc/trouble-every-day": "2027-01-01T14:50"
   }
  },
  "seeded": [
@@ -3463,9 +3486,44 @@
  ],
  "status": {
   "ifc": {
-   "checkedAt": "2027-01-01T19:16:43.996Z",
+   "checkedAt": "2027-01-01T19:50:25.887Z",
    "error": null,
    "failingSince": null,
+   "warned": false
+  },
+  "tmdb": {
+   "checkedAt": "2027-01-01T19:50:26.044Z",
+   "error": null,
+   "warned": false
+  },
+  "list:https://mdblist.com/lists/spon23/letterboxd-top-500-films": {
+   "checkedAt": "2027-01-01T19:16:48.608Z",
+   "error": null,
+   "warned": false
+  },
+  "list:https://mdblist.com/lists/sheeper/oscar-best-picture-winners": {
+   "checkedAt": "2027-01-01T19:16:49.284Z",
+   "error": null,
+   "warned": false
+  },
+  "list:https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor": {
+   "checkedAt": "2027-01-01T19:16:49.823Z",
+   "error": null,
+   "warned": false
+  },
+  "list:https://mdblist.com/lists/mahlonpage/external/170840": {
+   "checkedAt": null,
+   "error": "This list has no movies, or is private.",
+   "warned": true
+  },
+  "feed": {
+   "checkedAt": "2027-01-01T19:50:26.642Z",
+   "error": null,
+   "warned": false
+  },
+  "averages": {
+   "checkedAt": "2027-01-01T19:50:27.789Z",
+   "error": null,
    "warned": false
   }
  },

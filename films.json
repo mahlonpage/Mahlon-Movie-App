@@ -1,10 +1,10 @@
 {
- "updatedAt": "2027-01-01T19:16:50.333Z",
+ "updatedAt": "2027-01-01T19:50:27.989Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T19:16:43.996Z",
+   "checkedAt": "2027-01-01T19:50:25.887Z",
    "error": null
   }
  ],
@@ -1282,7 +1282,7 @@
      "theater": "ifc",
      "start": "2027-01-01T14:00",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593418~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
