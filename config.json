@@ -82,6 +82,23 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "36605594-49a4-4dab-87a7-3cf8a13b357c",
+   "name": "On my watchlist",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "watchlist",
+     "op": "is",
+     "value": null
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 3
+   }
   }
  ],
  "workHours": "dim",
