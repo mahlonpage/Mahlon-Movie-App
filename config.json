@@ -323,6 +323,43 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "13dff6db-00a1-45e4-a73d-f11ef38be0ed",
+   "name": "Attribute is 35mm or attribute is 16mm or attribute is 4K or attribute is IMAX or attribute is 35mm",
+   "enabled": true,
+   "match": "any",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "35mm"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "16mm"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "4K"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "IMAX"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "35mm"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
