@@ -1,4 +1,4 @@
-import { render } from 'preact';
+import { render, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
@@ -37,7 +37,7 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
   }
   return (
     <main class="login">
-      <img src="./icon.svg" alt="" width="72" height="72" />
+      <img class="logo" src="./icon-180.png" alt="" width="84" height="84" />
       <h1>{setup ? 'Set up this device' : 'Movies'}</h1>
       <form onSubmit={submit}>
         {setup && <p class="muted">Choose a password, then paste a GitHub token. You only do this once per device.</p>}
@@ -64,7 +64,13 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
 export type Update = (change: (c: Config) => Config) => void;
 export type ChangeTickets = (change: (t: Ticket[]) => Ticket[]) => void;
 type Tab = View | 'tickets' | 'rules' | 'settings';
-const TABS: [Tab, string][] = [['films', 'Films'], ['times', 'Times'], ['tickets', 'Tickets'], ['rules', 'Rules'], ['settings', 'Settings']];
+const TABS: [Tab, string, ComponentChildren][] = [
+  ['films', 'Films', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>],
+  ['times', 'Times', <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>],
+  ['tickets', 'Tickets', <><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z" /><path d="M14.5 8.5v1.5M14.5 14v1.5" /></>],
+  ['rules', 'Rules', <><path d="M3.5 7H11M17 7h3.5M3.5 17H7M13 17h7.5" /><circle cx="14" cy="7" r="2.8" /><circle cx="10" cy="17" r="2.8" /></>],
+  ['settings', 'Settings', <><circle cx="12" cy="12" r="6.3" /><circle cx="12" cy="12" r="2.5" /><path stroke-width="3.4" stroke-linecap="butt" d="M12 5.6V2.8M12 21.2v-2.8M5.6 12H2.8M21.2 12h-2.8M7.5 7.5l-2-2M18.5 18.5l-2-2M7.5 16.5l-2 2M18.5 5.5l-2 2" /></>],
+];
 
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
@@ -167,8 +173,9 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
       {save && <div class={`toast ${save !== 'saving' && save !== 'saved' ? 'bad' : ''}`} role="status">
         {save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : <>{save} <button class="link" onClick={flush}>Retry</button></>}
       </div>}
-      <nav class="tabs">{TABS.map(([id, label]) =>
-        <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); scrollTo(0, 0); }}>{label}</button>)}</nav>
+      <nav class="tabs">{TABS.map(([id, label, icon]) =>
+        <button key={id} aria-label={label} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); scrollTo(0, 0); }}>
+          <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true">{icon}</svg></button>)}</nav>
     </>
   );
 }
