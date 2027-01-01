@@ -16,14 +16,13 @@ export interface Personal {
 }
 export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, config: Config, diary: DiaryFile | null = null, averages: Averages | null = null): Personal {
   const linked = lists?.[config.watchlistUrl]?.ids ?? [];
-  // The link refreshes weekly. A newer export may be ahead of it; an older one holds films since removed.
-  const useExport = !linked.length || (!!lb && Date.now() - Date.parse(lb.importedAt) < 7 * 86_400_000);
+  // The website's copy is the watchlist. The upload only stands in until that has loaded once.
   return {
     seen: lb?.seen ?? {},
     diary: diary?.films ?? {},
     importedAt: lb?.importedAt ?? '',
     averages: averages ?? {},
-    watchlist: new Set(useExport ? lb?.watchlist : []),
+    watchlist: new Set(linked.length ? [] : lb?.watchlist),
     watchlistIds: new Set(linked),
     lists: Object.fromEntries(config.lists.map((l) => [l.label, new Set(lists?.[l.url]?.ids)])),
   };

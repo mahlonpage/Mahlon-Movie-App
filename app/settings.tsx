@@ -16,6 +16,22 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
       <h1>Settings</h1>
       <section><h2>Lists</h2>
         <p class="muted">Films on these get a badge, and you can give them points in Rules. Any public list on <a href="https://mdblist.com/toplists/" target="_blank" rel="noopener">mdblist.com</a> works, and is refreshed daily.</p>
+        {(() => {
+          const got = lists?.[config.watchlistUrl], uploaded = lb?.watchlist.length ?? 0;
+          return <div class="item"><div><b>Watchlist</b>
+            {got?.ids.length ? <span class="muted">{got.ids.length} films from MDBList, checked {ago(got.checkedAt)}</span> : <>
+              <span class="error">{!config.watchlistUrl ? 'No link yet.' : !got ? 'Loads at the next check.' : /no movies/.test(got.error ?? '') ? 'MDBList has not filled this list yet.' : got.error}</span>
+              {uploaded > 0 && <span class="muted">Using the {uploaded} films you uploaded until it does.</span>}</>}
+            {!!got?.ids.length && got.error && <span class="error">{got.error}</span>}</div>
+            {config.watchlistUrl && <a href={config.watchlistUrl} target="_blank" rel="noopener">View</a>}
+            <button class="link" onClick={() => {
+              const text = prompt('MDBList link to your watchlist, like mdblist.com/lists/you/external/123', config.watchlistUrl)?.trim();
+              if (text === undefined) return;
+              const url = text && listUrl(text);
+              if (url === null) return alert('Paste a link like mdblist.com/lists/you/external/123');
+              update((c) => ({ ...c, watchlistUrl: url }));
+            }}>Change</button></div>;
+        })()}
         {config.lists.map((l) => {
           const got = lists?.[l.url];
           const used = config.rules.filter((r) => r.conditions.some((c) => c.field === 'list' && c.value === l.label));
@@ -44,19 +60,10 @@ export function Settings({ config, update, file, lb, lists, diary, averages, onI
       </section>
 
       <section><h2>Letterboxd</h2>
-        <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated, ${lb.watchlist.length} on watchlist. Imported ${ago(lb.importedAt)}.` : 'Import your films, ratings and watchlist.'}</p>
+        <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated. Imported ${ago(lb.importedAt)}.` : 'Import your films and ratings.'}</p>
         <p class="muted">{averages ? `Averages: ${Object.values(averages).filter((a) => a.rating !== null).length} films have a Letterboxd rating.` : 'Letterboxd averages appear on this device after the next update. Until then you see TMDB ratings.'}</p>
         {config.letterboxdUser && <p class={diary?.error ? 'error' : 'muted'}>{diary?.error ? `Could not read your Letterboxd feed: ${diary.error}` : diary ? `Feed: ${Object.keys(diary.films).length} recent films, checked ${ago(diary.checkedAt)}.` : 'Your feed of newly logged films loads at the next check.'}</p>}
         <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat if you rate films without logging them, or change old ratings.</p>
-        <label>Auto-updating watchlist (MDBList link)<input key={config.watchlistUrl} defaultValue={config.watchlistUrl} inputMode="url" autocapitalize="none" placeholder="mdblist.com/lists/you/external/…" onChange={(e) => {
-          const text = e.currentTarget.value.trim(), url = text && listUrl(text);
-          if (url === null) { e.currentTarget.value = config.watchlistUrl; return alert('Paste a link like mdblist.com/lists/you/external/123'); }
-          update((c) => ({ ...c, watchlistUrl: url }));
-        }} /></label>
-        {config.watchlistUrl && (() => {
-          const got = lists?.[config.watchlistUrl];
-          return <p class={got?.error ? 'error' : 'muted'}>{got?.ids.length ? `${got.ids.length} films linked, checked ${ago(got.checkedAt)}` : got?.error ?? 'Loads at the next check'}</p>;
-        })()}
         <label class="add file">{importing === 'busy' ? 'Importing…' : 'Import Letterboxd .zip'}
           <input type="file" accept=".zip,application/zip" disabled={importing === 'busy'} onChange={async (e) => {
             const input = e.currentTarget, zip = input.files?.[0];

@@ -173,12 +173,13 @@ describe('lists', () => {
     expect(listUrl('https://mdblist.com/lists/me/external/123?x')).toBe('https://mdblist.com/lists/me/external/123');
     expect(listUrl('https://evil.test/mdblist.com/lists/a/b')).toBeNull();
   });
-  it('prefers the linked watchlist, and uses a fresh export alongside it', () => {
+  it('uses only the linked watchlist once it has films, and the upload until then', () => {
     const config = { ...defaultConfig, watchlistUrl: 'w' };
-    const on = (importedAt: string, ids: number[]) =>
-      onWatchlist(film(), personal({ importedAt, seen: {}, watchlist: ['film|1970'] }, { w: { ids, checkedAt: '', error: null } }, config));
-    const old = '2020-01-01T00:00:00Z', fresh = new Date().toISOString();
-    expect([on(old, [1]), on(old, [2]), on(old, []), on(fresh, [2])]).toEqual([true, false, true, true]);
+    const on = (ids: number[], uploaded: string[]) =>
+      onWatchlist(film(), personal({ importedAt: new Date().toISOString(), seen: {}, watchlist: uploaded }, { w: { ids, checkedAt: '', error: null } }, config));
+    expect(on([1], [])).toBe(true);
+    expect(on([2], ['film|1970'])).toBe(false);
+    expect(on([], ['film|1970'])).toBe(true);
   });
   it('adds the starting lists to settings saved by the first version', () => {
     expect(withDefaults({ rules: [], letterboxd: { lists: [] } } as never).lists).toHaveLength(3);

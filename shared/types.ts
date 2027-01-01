@@ -115,7 +115,7 @@ export interface Config {
   workHours: 'show' | 'dim' | 'hide';
   newDays: number;
   lists: { label: string; url: string }[];
-  /** MDBList link that mirrors my Letterboxd watchlist, or '' to use only the export */
+  /** MDBList link that mirrors my Letterboxd watchlist, or '' to use the upload */
   watchlistUrl: string;
   /** Letterboxd username whose feed is read, or '' for none */
   letterboxdUser: string;

@@ -8,13 +8,13 @@ export function parseList(json: unknown): number[] {
   return json.filter((x) => x?.mediatype === 'movie' && Number.isInteger(x.id)).map((x) => x.id as number);
 }
 
-/** Refreshes each list once a day. A list that fails keeps its last good copy. */
+/** Refreshes each list once a day, or hourly while it fails. A list that fails keeps its last good copy. */
 export async function updateLists(lists: Config['lists'], old: ListsFile): Promise<ListsFile> {
   const out: ListsFile = {};
   for (const { url, label } of lists) {
     const had = old[url];
     const age = had ? Date.now() - Date.parse(had.checkedAt) : Infinity;
-    if (had && age < (had.error ? 3 : 23.8) * 3_600_000) { out[url] = had; continue; }
+    if (had && age < (had.error ? 0.8 : 23.8) * 3_600_000) { out[url] = had; continue; }
     const checkedAt = new Date().toISOString();
     try {
       const clean = listUrl(url);

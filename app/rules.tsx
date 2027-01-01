@@ -36,7 +36,7 @@ interface Topic { label: string; group: string; c: Condition }
 const topic = (group: string, label: string, field: Field, value: Condition['value'] = null, op: Op = 'is'): Topic => ({ group, label, c: { field, op, value } });
 
 const topics = (config: Config): Topic[] => [
-  topic('Mine', 'On my watchlist', 'watchlist'),
+  topic('Lists', 'On my watchlist', 'watchlist'),
   topic('Mine', 'Seen it', 'seen'),
   topic('Mine', 'Not seen', 'seen', null, 'not'),
   topic('Mine', 'I rated it 4+', 'myRating', 4, 'gte'),
@@ -85,7 +85,7 @@ function Stepper({ value, name, onChange }: { value: number; name: string; onCha
 export function FilmPoints({ film, ctx, update }: { film: Film; ctx: Ctx; update: Update }) {
   const { me, config } = ctx, lists = listsOf(film, me), attrs = attrsOf(film, null), known = topics(config);
   const mine = [
-    ...known.filter((t) => t.group === 'Mine' && (t.c.field === 'watchlist' ? onWatchlist(film, me) : t.c.field === 'seen' && isSeen(film, me) === (t.c.op === 'is'))),
+    ...known.filter((t) => (t.c.field === 'watchlist' && onWatchlist(film, me)) || (t.c.field === 'seen' && isSeen(film, me) === (t.c.op === 'is'))),
     ...directorsOf(film).map(byDirector),
     ...known.filter((t) => t.c.field === 'list' && lists.includes(String(t.c.value))),
     ...attrs.map((a) => topic('Format and events', a, 'attr', a)),
