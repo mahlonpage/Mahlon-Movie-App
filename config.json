@@ -187,6 +187,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "66765702-0d51-4837-ad6a-e23839806ea9",
+   "name": "IMAX",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "IMAX"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
