@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultConfig, withDefaults } from '../shared/config.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { dataKey, newDevice, openEither, seal } from '../shared/seal.ts';
-import { makeTicket } from '../shared/tickets.ts';
+import { addTickets, giveTicket, makeTicket, openOf } from '../shared/tickets.ts';
 import type { Config, Film, Screening } from '../shared/types.ts';
 import { trackRuns, type Runs } from '../scraper/runs.ts';
 
@@ -63,6 +63,16 @@ describe('tickets', () => {
     const work = film('work', 100, '2027-01-05T14:00'), t = { ...makeTicket(work, work.screenings[0]!), id: 'old' };
     expect(evaluate(work, ctx({}, '2027-01-05T09:00')).screenings[0]!.faint).toBe(true);
     expect(evaluate(work, ctx({}, '2027-01-05T09:00', [t])).screenings[0]).toMatchObject({ faint: false, clash: null, ticket: { id: 'old' } });
+  });
+  it('keep one for me, and never drop or double-book a promised one', () => {
+    const three = addTickets(addTickets(ticket, 1), 1);
+    const sam = giveTicket(three, null, 'Sam'), both = giveTicket(sam, null, 'Ana');
+    expect([openOf(ticket), openOf(three), openOf(sam), openOf(both)]).toEqual([0, 2, 1, 0]);
+    expect(giveTicket(both, null, 'Extra').people).toEqual(['Sam', 'Ana']);
+    expect(addTickets(both, -1).count).toBe(3);
+    expect(giveTicket(both, 'Sam', 'Lee').people).toEqual(['Lee', 'Ana']);
+    expect(openOf(giveTicket(both, 'Sam', null))).toBe(1);
+    expect(addTickets(ticket, -1).count).toBe(1);
   });
   it('are encrypted, and a newer device can read them once it has the averages key', async () => {
     const key = await dataKey('secret'), phone = await newDevice(), laptop = await newDevice();

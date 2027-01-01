@@ -74,6 +74,8 @@ export interface Ticket {
   attrs?: string[];
   /** How many I have; one when not set */
   count?: number;
+  /** Who the others are for. One is always mine, and any left over are open. */
+  people?: string[];
 }
 
 export interface FilmsFile {
