@@ -33,14 +33,13 @@ const remembered = <T extends string>(key: string, options: Record<T, string>, o
 };
 
 const shortName = (id: string) => THEATERS.find((t) => t.id === id)?.short ?? id;
-/** A card takes its theater's color; at several theaters, the colors run side by side. */
+/** A card's frame takes its theater's color; at several theaters, it is split evenly between them. */
 const frame = (ids: string[]) => {
-  if (!ids.length) return undefined;
-  const tint = (id: string) => `color-mix(in srgb, var(--${id}) 42%, var(--panel))`;
   const part = 100 / ids.length;
-  // Solid bands with a short blend between them, so each color stays recognizable.
-  const stops = ids.flatMap((id, i) => [`${tint(id)} ${i ? i * part + 8 : 0}%`, `${tint(id)} ${i < ids.length - 1 ? (i + 1) * part - 8 : 100}%`]);
-  return { background: `linear-gradient(90deg, ${stops.join(', ')})` };
+  return ids.length ? {
+    '--frame': `linear-gradient(90deg, ${ids.map((id, i) => `var(--${id}) ${i * part}% ${(i + 1) * part}%`).join(', ')})`,
+    '--tint': `linear-gradient(90deg, ${ids.map((id, i) => `color-mix(in srgb, var(--${id}) 20%, var(--panel)) ${i * part}% ${(i + 1) * part}%`).join(', ')})`,
+  } : undefined;
 };
 const Place = ({ id }: { id: string }) => <span class={`place t-${id}`}>{shortName(id)}</span>;
 /** Splits showtimes by theater, in the order the theaters first appear. */
@@ -167,13 +166,13 @@ export function Browse({ view, films, ctx, update, file }: Props) {
               {onWatchlist(film, me) && <span class="flag">Watchlist</span>}
               {stars5(film, me) !== null && <span class="pill avg"><Average film={film} me={me} /></span>}
             </span>
+            {many && !id && <span class="band">{at.map(([t]) => <span key={t}>{shortName(t)}</span>)}</span>}
             <span class="text">
               <strong>{film.title}</strong>
               <span class="by"><span>{film.director ?? film.year}</span>{film.runtime && <span>{film.runtime} min</span>}</span>
               {oneDay ? at.map(([t, xs]) =>
                 <span key={t} class="when">{at.length > 1 && <><Place id={t} />{' '}</>}{timeList(xs.map((x) => x.s.start))}</span>)
                 : <span class="when">{dayName(next.slice(0, 10), now)}, {time(next)}{shows.length > 1 ? ` +${shows.length - 1}` : only ? ', only one' : ''}</span>}
-              {many && <span class="sr">At {at.map(([t]) => shortName(t)).join(' and ')}</span>}
               <Tags tags={[...tags, ...listsOf(film, me)]} />
             </span>
           </button></li>;
