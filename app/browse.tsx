@@ -51,10 +51,10 @@ export function Average({ film, me }: { film: Pick<Film, 'tmdbId' | 'rating'>; m
   return lb !== null ? <span class="lb" aria-label={`Letterboxd average ${lb.toFixed(1)}`}>★ {lb.toFixed(1)}</span>
     : film.rating != null ? <span class="tmdb">TMDB {film.rating.toFixed(1)}</span> : null;
 }
-type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'free' | 'noticket';
-/** First in the row, before the theaters. */
-const MINE: [Quick, string][] = [['free', "I'm free"], ['noticket', 'No ticket yet']];
-const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film']];
+type Quick = 'watchlist' | 'unseen' | 'events' | 'film' | 'free' | 'ticketed';
+/** Always in view, beside the theaters. The rest open from the filter button. */
+const FREE: [Quick, string] = ['free', "I'm free"];
+const QUICK: [Quick, string][] = [['watchlist', 'Watchlist'], ['unseen', 'Not seen'], ['events', 'Q&As and events'], ['film', 'On film'], ['ticketed', 'Show films I have tickets for']];
 const EVENTS = ['Q&A', 'Intro', 'Guest', 'Live music', 'Special event'];
 const PRINTS = ['35mm', '70mm', '16mm'];
 
@@ -69,6 +69,7 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
   const [quick, setQuick] = useState<Quick[]>([]);
   const [sort, setSort] = useState<Sort>(() => remembered('sort', SORTS, 'score'));
   const [order, setOrder] = useState<Order>(() => remembered('order', ORDERS, 'time'));
+  const [more, setMore] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
   const [justHid, setJustHid] = useState<Film | null>(null);
   useEffect(() => {
@@ -92,9 +93,11 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
     const { film } = e;
     if (q && !fold(`${film.title} ${film.director} ${film.cast} ${film.sources.map((s) => s.title).join(' ')}`).includes(q)) return [];
     if (quick.includes('watchlist') && !onWatchlist(film, me)) return [];
-    if (quick.includes('noticket') && e.screenings.some((x) => x.ticket)) return [];
+    // A film I have tickets for is settled, so it is left out unless asked for. Times keeps the showing itself.
+    const settled = !q && !quick.includes('ticketed') && e.screenings.some((x) => x.ticket);
+    if (settled && view === 'films') return [];
     if (quick.includes('unseen') && isSeen(film, me)) return [];
-    const shows = e.screenings.filter((x) => fits(e, x));
+    const shows = e.screenings.filter((x) => fits(e, x) && (!settled || x.ticket));
     if (!shows.length) return [];
     const visible = e.hiddenBy ? [] : shows.filter((x) => !x.hiddenBy);
     const use = visible.length ? visible : shows;
@@ -109,7 +112,8 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
   const rows = times.filter((r) => showHidden || !r.hidden)
     .sort((a, b) => a.x.s.start.localeCompare(b.x.s.start) || b.x.score - a.x.score);
   const hiddenCount = view === 'films' ? found.filter((x) => x.hidden).length : times.filter((r) => r.hidden).length;
-  const filtered = !!(q || when || quick.length || places.length);
+  const narrowed = quick.some((k) => k !== 'ticketed') || places.length > 0, filtered = !!(q || when || narrowed);
+  const extra = QUICK.filter(([k]) => quick.includes(k)).length;
   const clear = () => { setQuery(''); setWhen(''); setQuick([]); setPlaces([]); };
   const empty = view === 'films' ? !posters.length : !rows.length;
 
@@ -154,31 +158,32 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
       <header>
         <div class="row">
           <input type="search" placeholder="Search" aria-label="Search title, director or cast" value={query} onInput={(e) => setQuery(e.currentTarget.value)} />
-          {view === 'films' && <select aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.currentTarget.value as Sort); localStorage.setItem('sort', e.currentTarget.value); }}>
-            {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>}
-          {view === 'times' && <select aria-label="Arrange by" value={order} onChange={(e) => { setOrder(e.currentTarget.value as Order); localStorage.setItem('order', e.currentTarget.value); }}>
-            {Object.entries(ORDERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>}
+          <select class={`day ${when ? 'on' : ''}`} aria-label="Day" value={when} onChange={(e) => { setWhen(e.currentTarget.value); scrollTo(0, 0); }}>
+            {[['', 'Any day'], [today, 'Today'], ['weekend', 'This weekend'], ...days.filter((d) => d !== today).map((d) => [d, dayName(d, now)])].map(([d, label]) =>
+              <option key={d} value={d}>{label}</option>)}
+          </select>
+          <button class={`more ${more || extra ? 'on' : ''}`} aria-label={`Sort and more filters${extra ? `, ${extra} on` : ''}`} aria-expanded={more} onClick={() => setMore(!more)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>{extra > 0 && <i>{extra}</i>}</button>
         </div>
-        <div class="strip" aria-label="Day">
-          {[['', 'Any day'], [today, 'Today'], ['weekend', 'This weekend'], ...days.filter((d) => d !== today).map((d) => [d, dayName(d, now)])].map(([d, label]) =>
-            <button key={d} aria-pressed={when === d} onClick={() => { setWhen(d!); scrollTo(0, 0); }}>{label}</button>)}
-        </div>
-        <div class="strip" aria-label="Filters">
-          {MINE.map(pick)}
-          <span class="rule" />
-          {file.theaters.length > 1 && file.theaters.map((t) =>
+        <div class="strip main" aria-label="Filters">
+          {pick(FREE)}
+          {many && file.theaters.map((t) =>
             <button key={t.id} class={`t-${t.id}`} aria-pressed={places.includes(t.id)}
               onClick={() => setPlaces(places.includes(t.id) ? places.filter((x) => x !== t.id) : [...places, t.id])}>{shortName(t.id)}</button>)}
-          {file.theaters.length > 1 && <span class="rule" />}
-          {QUICK.map(pick)}
         </div>
+        {more && <div class="extra">
+          {view === 'films'
+            ? <label>Sort<select aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.currentTarget.value as Sort); localStorage.setItem('sort', e.currentTarget.value); }}>
+              {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+            : <label>Arrange<select aria-label="Arrange by" value={order} onChange={(e) => { setOrder(e.currentTarget.value as Order); localStorage.setItem('order', e.currentTarget.value); }}>
+              {Object.entries(ORDERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+          {QUICK.map(pick)}
+        </div>}
       </header>
       {staleText && <p class="notice">{staleText}</p>}
       {never.length > 0 && <p class="notice">{never.join(', ')} {never.length > 1 ? 'have' : 'has'} not been read yet.</p>}
-      {empty && <div class="empty"><p>{q || quick.length || places.length ? 'Nothing matches.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>
-        {q && (when || quick.length > 0 || places.length > 0) ? <button class="link" onClick={() => { const had = query; clear(); setQuery(had); }}>Search every day and theater</button>
+      {empty && <div class="empty"><p>{q || narrowed ? 'Nothing matches.' : when === today ? 'No more showtimes today.' : 'No showtimes here.'}</p>
+        {q && (when || narrowed) ? <button class="link" onClick={() => { const had = query; clear(); setQuery(had); }}>Search every day and theater</button>
           : filtered && <button class="link" onClick={clear}>Clear filters</button>}</div>}
 
       {view === 'films' && groups.map(([id, list]) => <section key={id} class={id ? 'group' : ''}>
