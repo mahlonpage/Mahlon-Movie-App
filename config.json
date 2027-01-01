@@ -67,23 +67,6 @@
    }
   },
   {
-   "id": "319837b6-a255-45ad-a63f-d67430d2525b",
-   "name": "Intro",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "Intro"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
-  },
-  {
    "id": "7b5fcce4-654e-44c2-a184-932566b41975",
    "name": "Guest",
    "enabled": true,
