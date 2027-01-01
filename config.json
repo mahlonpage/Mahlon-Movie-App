@@ -350,8 +350,12 @@
    "everyMinutes": 15
   }
  },
- "hiddenFilms": [],
- "hiddenTitles": {},
+ "hidden": {
+  "tmdb:1476614": {
+   "title": "All of a Sudden",
+   "at": "2027-01-01T16:14"
+  }
+ },
  "matches": {},
  "letterboxd": {
   "username": "",
