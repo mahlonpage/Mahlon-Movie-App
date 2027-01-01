@@ -138,23 +138,6 @@
    }
   },
   {
-   "id": "60de5992-5803-4ced-8974-60ec80e5bff4",
-   "name": "35mm",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "35mm"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 0
-   }
-  },
-  {
    "id": "f152d289-8964-4168-9085-2dfab4feb466",
    "name": "Q&A",
    "enabled": true,
