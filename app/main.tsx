@@ -37,7 +37,7 @@ function Login({ onToken }: { onToken: (t: string) => void }) {
   }
   return (
     <main class="login">
-      <img class="logo" src="./icon-180.png" alt="" width="84" height="84" />
+      <img class="logo" src="./icon.svg" alt="" width="84" height="84" />
       <h1>{setup ? 'Set up this device' : 'Movies'}</h1>
       <form onSubmit={submit}>
         {setup && <p class="muted">Choose a password, then paste a GitHub token. You only do this once per device.</p>}

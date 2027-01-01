@@ -20,6 +20,6 @@ App: https://mahlonpage.github.io/Mahlon-Movie-App/
 The password keeps casual visitors out, but this is a public site and its data is readable, except Letterboxd averages and tickets, which are encrypted. Changing anything requires the GitHub token, which is encrypted and stays on the device.
 
 ## Development
-`npm install`, then `npm run dev`, `npm test`, `npm run build`. `npm run scrape` writes to `.data/`. `node tools/icon.mjs` redraws the app icon.
+`npm install`, then `npm run dev`, `npm test`, `npm run build`. `npm run scrape` writes to `.data/`.
 
 To add a theater, copy the shape of `scraper/theaters/metrograph.ts`, list it in `scraper/theaters/index.ts` and `shared/config.ts`, and give it a color in `app/style.css`. Its first run is silent, so nothing already on its calendar sets off alerts.
