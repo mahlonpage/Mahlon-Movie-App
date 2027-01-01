@@ -85,6 +85,40 @@
      "special"
     ]
    }
+  },
+  {
+   "id": "ac9fc355-8e0f-49fb-b7f5-7fc1b9c191f4",
+   "name": "Top 500",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "list",
+     "op": "is",
+     "value": "Top 500"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
+  },
+  {
+   "id": "9283f6f4-22c5-4324-87f7-a1b15ac31ccd",
+   "name": "Palme d'Or",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "list",
+     "op": "is",
+     "value": "Palme d'Or"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
