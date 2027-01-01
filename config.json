@@ -99,23 +99,6 @@
     "type": "score",
     "points": 3
    }
-  },
-  {
-   "id": "8652057d-38e8-4d5f-b641-268f12f3577a",
-   "name": "Q&A",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "Q&A"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 3
-   }
   }
  ],
  "workHours": "dim",
