@@ -1,1 +1,24 @@
-readme
+# Movies
+
+A personal phone web app for New York movie theaters, starting with IFC Center. It shows what's new and playing as posters, ranks films with my own rules and Letterboxd data, and sends alerts through ntfy.
+
+App: https://mahlonpage.github.io/Mahlon-Movie-App/
+
+## Setup
+1. In **Settings > Secrets and variables > Actions**, add `TMDB_API_KEY` and `NTFY_TOPIC`.
+2. In **Actions > Update movies**, choose **Run workflow** (tick the test notification to check alerts).
+3. Open the app, choose a password, and paste a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to this repo with **Contents: Read and write**.
+4. In the app's Settings, add a Letterboxd username and any lists.
+
+## How it works
+- `scraper/` runs in GitHub Actions about every 15 minutes, reads the theaters, TMDB and Letterboxd, and sends alerts.
+- `app/` is the website, published to GitHub Pages when `main` changes.
+- `shared/` holds the rules engine, used by both so alerts and the app agree.
+- The `data` branch holds the results and `config.json` (settings saved from the app).
+
+The password keeps casual visitors out, but this is a public site and its data is readable. Changing anything requires the GitHub token, which is encrypted and stays on the device.
+
+## Development
+`npm install`, then `npm run dev`, `npm test`, `npm run build`. `npm run scrape` writes to `.data/`.
+
+To add a theater, copy the shape of `scraper/theaters/ifc.ts`, then list it in `scraper/theaters/index.ts` and `shared/config.ts`.

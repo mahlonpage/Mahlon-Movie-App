@@ -1,0 +1,109 @@
+import type { SourceFilm } from '../shared/types.ts';
+import { dayNumber } from '../shared/time.ts';
+import { get } from './http.ts';
+
+export interface TmdbMatch {
+  id: number | null;
+  uncertain: boolean;
+  checkedAt: string;
+  title?: string;
+  director?: string | null;
+  year?: number | null;
+  runtime?: number | null;
+  poster?: string | null;
+  overview?: string;
+  wide?: boolean;
+}
+
+const KEY = process.env.TMDB_API_KEY?.trim() ?? '';
+export const hasTmdb = KEY !== '';
+
+async function api(path: string, params: Record<string, string> = {}): Promise<any> {
+  // Accepts either kind of TMDB credential: the short v3 key or the long v4 token.
+  const bearer = KEY.length > 40;
+  const q = new URLSearchParams(bearer ? params : { ...params, api_key: KEY });
+  const r = await get(`https://api.themoviedb.org/3${path}?${q}`, bearer ? { authorization: `Bearer ${KEY}` } : {});
+  return r.json();
+}
+
+export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/['’‘]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export function cleanTitle(t: string): string {
+  return t
+    .replace(/\s*[([][^)\]]*(caption|restoration|35\s?mm|70\s?mm|16\s?mm|4k|dubbed|subtitled|anniversary|director.s cut|q\s?&\s?a)[^)\]]*[)\]]/gi, '')
+    .replace(/\s+(in|on)\s+(35|70|16)\s?mm\b.*$/i, '')
+    .replace(/\s*[-–—:]\s*(new\s+)?(4k|2k)\b.*$/i, '')
+    .trim() || t;
+}
+
+const surnames = (s: string) => s.split(/,|&|\/|\band\b/i).map((n) => fold(n).split(' ').at(-1)!).filter(Boolean);
+
+/** Higher is surer; 4 is accepted, 6 is trusted without a flag. */
+export function scoreMatch(f: Pick<SourceFilm, 'title' | 'director' | 'year' | 'runtime'>, c: {
+  titles: string[]; year: number | null; runtime: number | null; directors: string[];
+}): number {
+  const want = fold(cleanTitle(f.title));
+  const titles = c.titles.map(fold);
+  let n = titles.includes(want) ? 3 : titles.some((t) => t && (t.startsWith(want + ' ') || want.startsWith(t + ' ') || want.endsWith(' ' + t))) ? 1 : 0;
+  if (f.year && c.year) {
+    const d = Math.abs(f.year - c.year);
+    n += d === 0 ? 2 : d === 1 ? 1 : -2;
+  }
+  if (f.director && c.directors.length) {
+    const theirs = c.directors.map(fold).join(' ').split(' ');
+    n += surnames(f.director).some((s) => theirs.includes(s)) ? 3 : -2;
+  }
+  if (f.runtime && c.runtime) {
+    const d = Math.abs(f.runtime - c.runtime);
+    n += d <= 5 ? 1 : d > 20 ? -1 : 0;
+  }
+  return n;
+}
+
+/** TMDB has no "wide" flag. Estimate: a recent full US theatrical release that is big or popular. */
+function isWide(d: any): boolean {
+  const us = d.release_dates?.results?.find((r: any) => r.iso_3166_1 === 'US')?.release_dates ?? [];
+  const today = Date.now() / 86_400_000;
+  const recent = us.some((r: any) => r.type === 3 && Math.abs(today - dayNumber(r.release_date)) < 150);
+  return recent && (d.budget >= 15_000_000 || d.popularity >= 15);
+}
+
+const details = (id: number) => api(`/movie/${id}`, { append_to_response: 'credits,release_dates,alternative_titles' });
+const directorsOf = (d: any): string[] =>
+  (d.credits?.crew ?? []).filter((c: any) => c.job === 'Director').map((c: any) => c.name);
+const yearOf = (d: any) => (d.release_date ? +d.release_date.slice(0, 4) : null);
+
+const toMatch = (d: any, uncertain: boolean): TmdbMatch => ({
+  id: d.id, uncertain, checkedAt: new Date().toISOString(),
+  title: d.title, director: directorsOf(d).join(', ') || null, year: yearOf(d), runtime: d.runtime || null,
+  poster: d.poster_path ? `https://image.tmdb.org/t/p/w500${d.poster_path}` : null,
+  overview: d.overview || '', wide: isWide(d),
+});
+
+export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch> {
+  const none: TmdbMatch = { id: null, uncertain: false, checkedAt: new Date().toISOString() };
+  if (override === 0) return none;
+  if (override) return toMatch(await details(override), false);
+
+  const query = cleanTitle(f.title);
+  const searches = [api('/search/movie', { query })];
+  if (f.year) searches.push(api('/search/movie', { query, primary_release_year: String(f.year) }));
+  const found = new Map<number, any>();
+  for (const r of await Promise.all(searches)) for (const c of r.results.slice(0, 8)) found.set(c.id, c);
+
+  // Rank on the cheap fields, then read full credits for the front-runners only.
+  const rough = (c: any) => scoreMatch({ ...f, director: null, runtime: null },
+    { titles: [c.title, c.original_title], year: yearOf(c), runtime: null, directors: [] });
+  const top = [...found.values()].sort((a, b) => rough(b) - rough(a)).slice(0, 6);
+  let best: { d: any; n: number } | null = null;
+  for (const c of top) {
+    const d = await details(c.id);
+    const n = scoreMatch(f, {
+      titles: [d.title, d.original_title, ...(d.alternative_titles?.titles ?? []).map((t: any) => t.title)],
+      year: yearOf(d), runtime: d.runtime || null, directors: directorsOf(d),
+    });
+    if (!best || n > best.n) best = { d, n };
+  }
+  return best && best.n >= 4 ? toMatch(best.d, best.n < 6) : none;
+}

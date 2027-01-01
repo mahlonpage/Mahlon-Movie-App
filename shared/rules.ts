@@ -1,0 +1,98 @@
+import type { Condition, Config, Film, LetterboxdFile, LocalTime, Rule, Screening } from './types.ts';
+import { dayNumber } from './time.ts';
+import { inWorkHours } from './workhours.ts';
+
+export interface Personal {
+  seen: Record<string, number | null>;
+  watchlist: Set<string>;
+  lists: Record<string, Set<string>>;
+}
+export function personal(lb: LetterboxdFile | null): Personal {
+  return {
+    seen: lb?.seen ?? {},
+    watchlist: new Set(lb?.watchlist),
+    lists: Object.fromEntries(Object.entries(lb?.lists ?? {}).map(([k, v]) => [k, new Set(v)])),
+  };
+}
+
+export interface Ctx { config: Config; me: Personal; now: LocalTime }
+
+const fold = (s: unknown) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+export const onWatchlist = (f: Film, me: Personal) => !!f.lbSlug && me.watchlist.has(f.lbSlug);
+export const isSeen = (f: Film, me: Personal) => !!f.lbSlug && f.lbSlug in me.seen;
+export const myRating = (f: Film, me: Personal) => (f.lbSlug ? me.seen[f.lbSlug] ?? null : null);
+export const listsOf = (f: Film, me: Personal) =>
+  Object.keys(me.lists).filter((l) => f.lbSlug && me.lists[l]!.has(f.lbSlug));
+export const isNew = (f: Film, c: Ctx) => dayNumber(c.now) - dayNumber(f.firstSeen) < c.config.newDays;
+export const attrsOf = (f: Film, s: Screening | null) =>
+  s ? [...new Set([...f.attrs, ...s.attrs])] : [...new Set([...f.attrs, ...f.screenings.flatMap((x) => x.attrs)])];
+
+function test(c: Condition, f: Film, s: Screening | null, ctx: Ctx): boolean {
+  const yes = (v: boolean) => (c.op === 'not' ? !v : v);
+  // A missing number never matches, so an unrated film is not "rated 2 or lower".
+  const num = (v: number | null) => {
+    if (v === null || c.value === null || c.value === '') return false;
+    const t = Number(c.value);
+    return c.op === 'gte' ? v >= t : c.op === 'lte' ? v <= t : yes(v === t);
+  };
+  const text = (v: string | null) => fold(c.value) !== '' && yes(fold(v).includes(fold(c.value)));
+  switch (c.field) {
+    case 'watchlist': return yes(onWatchlist(f, ctx.me));
+    case 'seen': return yes(isSeen(f, ctx.me));
+    case 'wide': return yes(f.wide);
+    case 'new': return yes(isNew(f, ctx));
+    case 'workHours': return s !== null && yes(inWorkHours(s.start));
+    case 'list': return !!c.value && yes(listsOf(f, ctx.me).includes(String(c.value)));
+    case 'attr': return !!c.value && yes(attrsOf(f, s).some((a) => fold(a) === fold(c.value)));
+    case 'theater': return !!c.value && yes(s ? s.theater === c.value : f.sources.some((x) => x.theater === c.value));
+    case 'title': return text(f.title);
+    case 'director': return text(f.director);
+    case 'myRating': return num(myRating(f, ctx.me));
+    case 'lbRating': return num(f.lbRating);
+    case 'year': return num(f.year);
+    case 'runtime': return num(f.runtime);
+  }
+}
+
+/** A rule with no conditions never matches: a half-written rule must not hide everything. */
+export function matches(r: Rule, f: Film, s: Screening | null, ctx: Ctx): boolean {
+  if (!r.conditions.length) return false;
+  const t = (c: Condition) => test(c, f, s, ctx);
+  return r.match === 'any' ? r.conditions.some(t) : r.conditions.every(t);
+}
+
+export interface ScoredScreening { s: Screening; score: number; work: boolean; hiddenBy: string | null }
+export interface Evaluated {
+  film: Film;
+  score: number;
+  reasons: { name: string; points: number }[];
+  hiddenBy: string | null;
+  screenings: ScoredScreening[];
+}
+
+/** Scores every upcoming screening; the film takes the score of its best visible one. */
+export function evaluate(f: Film, ctx: Ctx): Evaluated {
+  const rules = ctx.config.rules.filter((r) => r.enabled);
+  const reasonsFor = (s: Screening | null) => rules.flatMap((r) =>
+    r.action.type === 'score' && matches(r, f, s, ctx) ? [{ name: r.name, points: r.action.points }] : []);
+  const total = (rs: { points: number }[]) => rs.reduce((n, r) => n + r.points, 0);
+  const hider = (s: Screening | null) => rules.find((r) => r.action.type === 'hide' && matches(r, f, s, ctx))?.name ?? null;
+
+  const upcoming = f.screenings.filter((s) => s.start >= ctx.now);
+  const scored = upcoming.map((s) => {
+    const work = inWorkHours(s.start);
+    return {
+      s, work, score: total(reasonsFor(s)),
+      hiddenBy: hider(s) ?? (work && ctx.config.workHours === 'hide' ? 'Work hours' : null),
+    };
+  });
+  const visible = scored.filter((x) => !x.hiddenBy);
+  const best = visible.reduce<ScoredScreening | null>((b, x) => (!b || x.score > b.score ? x : b), null);
+  const reasons = reasonsFor(best?.s ?? scored[0]?.s ?? null);
+  const manual = ctx.config.hiddenFilms.includes(f.key) ? 'Hidden by you' : null;
+  return {
+    film: f, reasons, score: total(reasons), screenings: scored,
+    hiddenBy: manual ?? (scored.length ? (best ? null : scored[0]!.hiddenBy) : hider(null)),
+  };
+}

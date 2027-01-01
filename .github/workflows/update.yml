@@ -1,0 +1,48 @@
+name: Update movies
+on:
+  schedule:
+    # Off the quarter hour, when GitHub's queue is shorter. Per-theater timing is set in the app.
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert: { description: Send a test notification, type: boolean, default: false }
+permissions:
+  contents: write
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --omit=dev
+      - name: Open the data branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch origin data; then
+            git worktree add -B data data origin/data
+          else
+            git worktree add --orphan -b data data
+          fi
+      - name: Check theaters and Letterboxd
+        run: node scraper/run.ts
+        env:
+          DATA_DIR: data
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+          APP_URL: https://mahlonpage.github.io/Mahlon-Movie-App/
+      - name: Save
+        working-directory: data
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Update movies'
+          for i in 1 2 3; do
+            git push origin data && exit 0
+            git pull --rebase origin data
+          done
+          exit 1

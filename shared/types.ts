@@ -1,0 +1,108 @@
+/** All times are New York wall-clock strings, "YYYY-MM-DDTHH:mm", so they sort and compare as text. */
+export type LocalTime = string;
+
+export type Availability = 'available' | 'soldout' | 'boxoffice' | 'none';
+
+export interface Screening {
+  id: string;
+  theater: string;
+  start: LocalTime;
+  url: string | null;
+  availability: Availability;
+  format: string | null;
+  attrs: string[];
+  note: string | null;
+}
+
+/** One film page on one theater's site, before matching or merging. */
+export interface SourceFilm {
+  theater: string;
+  slug: string;
+  url: string;
+  title: string;
+  director: string | null;
+  year: number | null;
+  runtime: number | null;
+  country: string | null;
+  cast: string | null;
+  format: string | null;
+  attrs: string[];
+  description: string;
+  image: string | null;
+  /** Opening date, YYYY-MM-DD, when the site gives one. */
+  opens: string | null;
+  screenings: Screening[];
+}
+
+export interface Film {
+  key: string;
+  tmdbId: number | null;
+  uncertain: boolean;
+  title: string;
+  director: string | null;
+  year: number | null;
+  runtime: number | null;
+  country: string | null;
+  cast: string | null;
+  description: string;
+  poster: string | null;
+  /** True when `poster` is a landscape still from the theater, not a real poster. */
+  still: boolean;
+  lbSlug: string | null;
+  lbRating: number | null;
+  wide: boolean;
+  attrs: string[];
+  opens: string | null;
+  firstSeen: LocalTime;
+  sources: { id: string; theater: string; url: string; title: string }[];
+  screenings: Screening[];
+}
+
+export interface FilmsFile {
+  updatedAt: string;
+  theaters: { id: string; name: string; checkedAt: string | null; error: string | null }[];
+  letterboxd: { checkedAt: string | null; error: string | null };
+  films: Film[];
+}
+
+export interface LetterboxdFile {
+  username: string;
+  /** slug -> my rating, or null when seen but unrated */
+  seen: Record<string, number | null>;
+  watchlist: string[];
+  lists: Record<string, string[]>;
+}
+
+export type Field =
+  | 'watchlist' | 'seen' | 'wide' | 'new' | 'workHours'
+  | 'list' | 'attr' | 'theater'
+  | 'title' | 'director'
+  | 'myRating' | 'lbRating' | 'year' | 'runtime';
+export type Op = 'is' | 'not' | 'gte' | 'lte';
+export interface Condition { field: Field; op: Op; value: string | number | null }
+
+export type Trigger = 'film' | 'screening' | 'special';
+export type Action =
+  | { type: 'score'; points: number }
+  | { type: 'hide' }
+  | { type: 'alert'; on: Trigger[] };
+
+export interface Rule {
+  id: string;
+  name: string;
+  enabled: boolean;
+  match: 'all' | 'any';
+  conditions: Condition[];
+  action: Action;
+}
+
+export interface Config {
+  rules: Rule[];
+  workHours: 'show' | 'dim' | 'hide';
+  newDays: number;
+  letterboxd: { username: string; everyHours: number; lists: { label: string; url: string }[] };
+  theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
+  hiddenFilms: string[];
+  /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */
+  matches: Record<string, number>;
+}
