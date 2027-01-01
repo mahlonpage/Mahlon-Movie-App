@@ -48,7 +48,7 @@ export function simplerTitles(title: string): string[] {
 }
 
 /** Raise this when matching improves. */
-export const MATCHER = 2;
+export const MATCHER = 3;
 
 /** One letter added, missing or changed. */
 function nearly(a: string, b: string): boolean {
@@ -72,7 +72,7 @@ function sameDirector(text: string, theirs: string[]): boolean {
 /** Higher is surer; 4 is accepted, 6 is trusted without a flag. */
 export function scoreMatch(f: Pick<SourceFilm, 'title' | 'director' | 'year' | 'runtime'>, c: {
   titles: string[]; year: number | null; runtime: number | null; directors: string[];
-  /** TMDB's own first answer for this title and year, and a film many people have rated. */
+  /** The best known film TMDB finds for this title and year, rated by many people. */
   obvious?: boolean;
 }): number {
   const want = fold(cleanTitle(f.title));
@@ -80,6 +80,8 @@ export function scoreMatch(f: Pick<SourceFilm, 'title' | 'director' | 'year' | '
   let n = titles.includes(want) ? 3 : titles.some((t) => t && (t.startsWith(want + ' ') || want.startsWith(t + ' ') || want.endsWith(' ' + t))) ? 1 : 0;
   // TMDB's search knows other spellings, such as "Seven" for "Se7en".
   if (!n && c.obvious) n = 2;
+  // One character apart in the same year, such as "Se7en" itself.
+  if (n < 2 && want.length >= 5 && f.year && f.year === c.year && titles.some((t) => nearly(t, want))) n = 2;
   const director = f.director && c.directors.length ? sameDirector(f.director, c.directors) : null;
   if (director !== null) n += director ? 3 : -2;
   // Same title and director: a later year is a re-release, and a longer running time another cut.
@@ -133,7 +135,23 @@ export async function match(f: SourceFilm, override?: number): Promise<TmdbMatch
     const found = await search({ ...f, title });
     if (found) return found;
   }
-  return none;
+  return await wellKnown(f) ?? none;
+}
+
+/** When searching by title fails: that year's most rated films of about this length, if one has nearly this title. */
+async function wellKnown(f: SourceFilm): Promise<TmdbMatch | null> {
+  if (!f.year || !f.runtime) return null;
+  const r = await api('/discover/movie', {
+    primary_release_year: String(f.year), sort_by: 'vote_count.desc',
+    'with_runtime.gte': String(f.runtime - 5), 'with_runtime.lte': String(f.runtime + 5),
+  });
+  const want = fold(cleanTitle(f.title));
+  for (const c of r.results.filter((x: any) => [x.title, x.original_title].some((t) => fold(t) === want || (want.length >= 5 && nearly(fold(t), want))))) {
+    const d = await details(c.id);
+    const n = scoreMatch(f, { titles: [d.title, d.original_title], year: yearOf(d), runtime: d.runtime || null, directors: directorsOf(d) });
+    if (n >= 4) return toMatch(d, n < 6);
+  }
+  return null;
 }
 
 async function search(f: SourceFilm): Promise<TmdbMatch | null> {
@@ -142,8 +160,8 @@ async function search(f: SourceFilm): Promise<TmdbMatch | null> {
   if (f.year) searches.push(api('/search/movie', { query, primary_release_year: String(f.year) }));
   const found = new Map<number, any>();
   const results = await Promise.all(searches);
-  const first = f.year ? results[1].results[0] : null;
-  const obvious = first?.vote_count >= 500 ? first.id : null;
+  const known = f.year ? [...results[1].results].sort((a: any, b: any) => b.vote_count - a.vote_count)[0] : null;
+  const obvious = known?.vote_count >= 500 ? known.id : null;
   for (const r of results) for (const c of r.results.slice(0, 8)) found.set(c.id, c);
 
   // Rank on the cheap fields, then read full credits for the front-runners only.

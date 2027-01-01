@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SourceFilm } from '../shared/types.ts';
 import { merge, versionOf } from '../scraper/merge.ts';
-import { scoreMatch, simplerTitles } from '../scraper/tmdb.ts';
+import { match, scoreMatch, simplerTitles } from '../scraper/tmdb.ts';
 import { calm, datedTimes, parseFilm, parseWeek } from '../scraper/theaters/filmforum.ts';
 import { noteFor, parseCalendar } from '../scraper/theaters/metrograph.ts';
 import { addDay } from '../scraper/theaters/paris.ts';
@@ -91,9 +91,23 @@ describe('matching harder titles', () => {
     const f = listed('Funny Games', 'Michael Haneke', 2007, 111);
     expect(scoreMatch(f, tmdb(['Funny Games'], 'Michael Haneke', 2007, 111))).toBeGreaterThan(scoreMatch(f, tmdb(['Funny Games'], 'Michael Haneke', 1997, 109)));
   });
+  it('finds Se7en even when search does not, and is not fooled by a sequel', async () => {
+    const se7en = { id: 807, title: 'Se7en', original_title: 'Se7en', release_date: '1995-09-22', runtime: 127, vote_count: 20000, vote_average: 8.4, credits: { crew: [{ job: 'Director', name: 'David Fincher' }] } };
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (u: string | URL) => {
+      const path = new URL(String(u)).pathname; asked.push(path);
+      return Response.json(path.endsWith('/discover/movie') ? { results: [{ ...se7en, id: 1, title: 'Casino', original_title: 'Casino' }, se7en] } : path.endsWith('/movie/807') ? se7en : { results: [] });
+    });
+    const film = { ...parseCalendar(file('metrograph.html'), NOW)[0]!, title: 'Seven', director: null, year: 1995, runtime: 130 };
+    expect(await match(film)).toMatchObject({ id: 807, title: 'Se7en' });
+    expect(asked.some((p) => p.endsWith('/movie/1'))).toBe(false);
+    vi.unstubAllGlobals();
+    expect(scoreMatch(listed('Alien', null, 1979, 117), tmdb(['Aliens'], 'James Cameron', 1986, 137))).toBeLessThan(4);
+  });
   it('accepts another spelling when TMDB itself is sure, but not for a different director or length', () => {
     expect(scoreMatch(listed('Seven', null, 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeGreaterThanOrEqual(4);
-    expect(scoreMatch(listed('Seven', null, 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127))).toBeLessThan(4);
+    expect(scoreMatch(listed('The Nun', null, 1966, 140), tmdb(['La Religieuse'], 'Jacques Rivette', 1966, 140, true))).toBeGreaterThanOrEqual(4);
+    expect(scoreMatch(listed('The Nun', null, 1966, 140), tmdb(['La Religieuse'], 'Jacques Rivette', 1966, 140))).toBeLessThan(4);
     expect(scoreMatch(listed('Seven', 'Someone Else', 1995, 130), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeLessThan(4);
     expect(scoreMatch(listed('Seven', null, 1995, 75), tmdb(['Se7en'], 'David Fincher', 1995, 127, true))).toBeLessThan(4);
   });
