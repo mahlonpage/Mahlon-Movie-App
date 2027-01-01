@@ -70,12 +70,27 @@ describe('alerts', () => {
   });
   it('announces a new watchlist film once, and ignores others', () => {
     const seen = empty();
-    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx(), false)).toMatchObject([{ title: 'New: Film' }]);
+    expect(detect([film(), film({ key: 'x', title: 'Other', sources: [{ id: 'ifc/o', theater: 'ifc', url: 'u', title: 'O' }] })], seen, ctx(), false)).toMatchObject([{ title: 'On sale: Film' }]);
   });
   it('notices a Q&A added to an existing showtime', () => {
     const seen = empty();
     detect([film()], seen, ctx(), true);
     expect(detect([film({ screenings: [show('a', '2027-01-05T14:00', ['Q&A'])] })], seen, ctx(), false)).toHaveLength(1);
+  });
+  it('waits for tickets, then alerts once', () => {
+    const seen = empty(), none = { ...show('a', '2027-01-05T20:00'), url: null, availability: 'none' as const };
+    const check = (screenings: Screening[]) => detect([film({ screenings })], seen, ctx(), false).map((a) => a.title);
+    expect(check([])).toEqual([]);
+    expect(check([none])).toEqual([]);
+    expect(check([{ ...show('q', '2027-01-06T19:00', ['Q&A']), availability: 'soldout' }])).toEqual([]);
+    expect(check([show('a', '2027-01-05T20:00')])).toEqual(['On sale: Film']);
+    expect(check([show('a', '2027-01-05T20:00')])).toEqual([]);
+  });
+  it('does not re-announce films known before this change, but still catches later sales', () => {
+    const seen: Seen = { films: { 'ifc/film': 'x', 'ifc/b': 'x' }, screenings: { a: [], b: ['70mm'] } };
+    const later = film({ key: 'b', sources: [{ id: 'ifc/b', theater: 'ifc', url: 'u', title: 'B' }], screenings: [] });
+    expect(detect([film(), later], seen, ctx(), false)).toEqual([]);
+    expect(detect([{ ...later, screenings: [show('z', '2027-01-09T20:00')] }], seen, ctx(), false)).toHaveLength(1);
   });
   it('combines more than five', () => {
     expect(summarize(Array(6).fill({ title: 't', message: '' }))).toHaveLength(1);

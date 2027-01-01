@@ -120,7 +120,8 @@ for (const id of Object.keys(state.waiting)) if (!live.has(id)) delete state.wai
 const current = new Set(films.flatMap((f) => f.screenings.map((s) => s.id)));
 for (const id of Object.keys(state.seen.screenings)) if (!current.has(id)) delete state.seen.screenings[id];
 // A film gone for 120 days counts as new if it comes back.
-for (const [id, at] of Object.entries(state.seen.films)) if (!live.has(id) && at.slice(0, 10) < addDays(now, -120)) delete state.seen.films[id];
+for (const seen of [state.seen.films, state.seen.onSale ?? {}])
+  for (const [id, at] of Object.entries(seen)) if (!live.has(id) && at.slice(0, 10) < addDays(now, -120)) delete seen[id];
 
 const file: FilmsFile = {
   updatedAt: new Date().toISOString(),

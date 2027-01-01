@@ -17,11 +17,11 @@ const OPS: Record<Kind, [Op, string][]> = {
   flag: [['is', 'yes'], ['not', 'no']], pick: [['is', 'is'], ['not', 'is not']],
   text: [['is', 'contains'], ['not', 'does not contain']], number: [['gte', 'at least'], ['lte', 'at most'], ['is', 'exactly']],
 };
-const TRIGGERS: Record<Trigger, string> = { film: 'A film is announced', special: 'A Q&A, guest or special format is added', screening: 'New showtimes are added' };
+const TRIGGERS: Record<Trigger, string> = { film: 'Tickets first go on sale for a film', special: 'A Q&A, guest or special format goes on sale', screening: 'More showtimes go on sale' };
 const SECTIONS: [Action['type'], string, string, Action][] = [
   ['score', 'Scoring', 'Add or take away points.', { type: 'score', points: 1 }],
   ['hide', 'Hide', 'Keep films and showtimes out of the way.', { type: 'hide' }],
-  ['alert', 'Alerts', 'Send a notification to your phone.', { type: 'alert', on: ['film'] }],
+  ['alert', 'Alerts', 'Notify your phone, only when there are tickets to buy online.', { type: 'alert', on: ['film'] }],
 ];
 
 const opText = (c: Condition) => OPS[FIELDS[c.field][1]].find(([o]) => o === c.op)?.[1] ?? '';
