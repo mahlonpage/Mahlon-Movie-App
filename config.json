@@ -99,6 +99,33 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "365e771c-78e1-4f54-aeee-19072a602942",
+   "name": "Attribute is Q&A or attribute is Guest or attribute is Intro",
+   "enabled": true,
+   "match": "any",
+   "conditions": [
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Q&A"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Guest"
+    },
+    {
+     "field": "attr",
+     "op": "is",
+     "value": "Intro"
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
