@@ -89,11 +89,20 @@
  ],
  "workHours": "dim",
  "newDays": 14,
- "letterboxd": {
-  "username": "",
-  "everyHours": 24,
-  "lists": []
- },
+ "lists": [
+  {
+   "label": "Top 500",
+   "url": "https://mdblist.com/lists/spon23/letterboxd-top-500-films"
+  },
+  {
+   "label": "Best Picture",
+   "url": "https://mdblist.com/lists/sheeper/oscar-best-picture-winners"
+  },
+  {
+   "label": "Palme d'Or",
+   "url": "https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor"
+  }
+ ],
  "theaters": {
   "ifc": {
    "enabled": true,
@@ -101,5 +110,10 @@
   }
  },
  "hiddenFilms": [],
- "matches": {}
+ "matches": {},
+ "letterboxd": {
+  "username": "",
+  "everyHours": 24,
+  "lists": []
+ }
 }
