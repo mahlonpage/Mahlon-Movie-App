@@ -35,6 +35,11 @@ describe('rules', () => {
     expect(evaluate(film(), ctx({}, { 'film|1971': 2 })).hiddenBy).toBe('Seen and rated low');
     expect(evaluate(film(), ctx({}, { 'film|1970': null })).hiddenBy).toBeNull();
   });
+  it('keeps a film hidden by hand, even after TMDB identifies it', () => {
+    const c = ctx({ hiddenFilms: ['title:seven'] });
+    expect(evaluate(film({ key: 'tmdb:807', title: 'Se7en', sources: [{ id: 'paris/x', theater: 'paris', url: 'u', title: 'Seven' }] }), c).hiddenBy).toBe('Hidden by you');
+    expect(evaluate(film(), c).hiddenBy).toBeNull();
+  });
   it('hides only work-hour showtimes, and the film when nothing is left', () => {
     const c = ctx({ workHours: 'hide' });
     expect(evaluate(film(), c)).toMatchObject({ hiddenBy: null, screenings: [{ hiddenBy: 'Work hours' }, { hiddenBy: null }] });

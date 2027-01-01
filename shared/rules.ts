@@ -1,4 +1,4 @@
-import { filmKey } from './letterboxd.ts';
+import { filmKey, fold as foldTitle } from './letterboxd.ts';
 import type { Averages, Condition, Config, DiaryFile, Film, LetterboxdFile, ListsFile, LocalTime, Rule, Screening } from './types.ts';
 import { dayNumber } from './time.ts';
 import { inWorkHours } from './workhours.ts';
@@ -90,6 +90,10 @@ export function matches(r: Rule, f: Film, s: Screening | null, ctx: Ctx): boolea
   return r.match === 'any' ? r.conditions.some(t) : r.conditions.every(t);
 }
 
+/** Hidden for good by hand. Checks titles too, since a film's key changes once TMDB knows it. */
+export const isHiddenByHand = (f: Film, c: Config) => c.hiddenFilms.includes(f.key)
+  || [f.title, ...f.sources.map((s) => s.title)].some((t) => c.hiddenFilms.includes(`title:${foldTitle(t)}`));
+
 const scoring = (ctx: Ctx) => ctx.config.rules.filter((r) => r.enabled && r.action.type === 'score' && !r.conditions.some((c) => c.field === 'score'));
 const scoreOf = (f: Film, s: Screening | null, ctx: Ctx) =>
   scoring(ctx).reduce((n, r) => n + (r.action.type === 'score' && matches(r, f, s, ctx) ? r.action.points : 0), 0);
@@ -122,7 +126,7 @@ export function evaluate(f: Film, ctx: Ctx): Evaluated {
   const visible = scored.filter((x) => !x.hiddenBy);
   const best = visible.reduce<ScoredScreening | null>((b, x) => (!b || x.score > b.score ? x : b), null);
   const reasons = reasonsFor(best?.s ?? scored[0]?.s ?? null);
-  const manual = ctx.config.hiddenFilms.includes(f.key) ? 'Hidden by you' : null;
+  const manual = isHiddenByHand(f, ctx.config) ? 'Hidden by you' : null;
   return {
     film: f, reasons, score: total(reasons), screenings: scored,
     hiddenBy: manual ?? (scored.length ? (best ? null : scored[0]!.hiddenBy) : hider(null)),

@@ -1,5 +1,5 @@
 import type { Film, Trigger } from '../shared/types.ts';
-import { attrsOf, evaluate, matches, type Ctx } from '../shared/rules.ts';
+import { attrsOf, evaluate, isHiddenByHand, matches, type Ctx } from '../shared/rules.ts';
 import { THEATERS } from '../shared/config.ts';
 
 /** What has already been noticed, so each thing is announced at most once. */
@@ -59,7 +59,7 @@ export function detect(films: Film[], seen: Seen, ctx: Ctx): Alert[] {
     for (const s of f.sources) seen.films[s.id] ??= ctx.now;
     for (const s of f.sources) if (upcoming.some((x) => x.theater === s.theater)) onSale[s.id] ??= ctx.now;
     for (const s of upcoming) seen.screenings[s.id] = s.attrs;
-    if (ctx.config.hiddenFilms.includes(f.key)) continue;
+    if (isHiddenByHand(f, ctx.config)) continue;
 
     // What is hidden in the app should not buzz the phone either.
     const hidden = new Set(evaluate(f, ctx).screenings.filter((x) => x.hiddenBy).map((x) => x.s.id));

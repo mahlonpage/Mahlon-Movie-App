@@ -124,7 +124,9 @@ export interface Config {
   /** Devices allowed to read the encrypted Letterboxd averages */
   devices: { id: string; key: string }[];
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
+  /** Films hidden by hand, for good: keys, with their titles so they can be listed after they stop playing */
   hiddenFilms: string[];
+  hiddenTitles: Record<string, string>;
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */
   matches: Record<string, number>;
 }

@@ -30,6 +30,7 @@ export const defaultConfig: Config = {
   devices: [],
   theaters: Object.fromEntries(THEATERS.map((t) => [t.id, { enabled: true, everyMinutes: 15 }])),
   hiddenFilms: [],
+  hiddenTitles: {},
   matches: {},
 };
 
