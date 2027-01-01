@@ -160,6 +160,40 @@
     "type": "score",
     "points": 3
    }
+  },
+  {
+   "id": "9c6f7c3d-7246-4995-97bc-d49e35e78484",
+   "name": "Letterboxd 4+",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "lbRating",
+     "op": "gte",
+     "value": 4
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
+  },
+  {
+   "id": "35c40d78-38c1-4525-a404-69a1f7e8ac03",
+   "name": "Letterboxd 3.5+",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "lbRating",
+     "op": "gte",
+     "value": 3.5
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
