@@ -72,6 +72,14 @@ const TABS: [Tab, string, ComponentChildren][] = [
   ['settings', 'Settings', <><circle cx="12" cy="12" r="6.3" /><circle cx="12" cy="12" r="2.5" /><path stroke-width="3.4" stroke-linecap="butt" d="M12 5.6V2.8M12 21.2v-2.8M5.6 12H2.8M21.2 12h-2.8M7.5 7.5l-2-2M18.5 18.5l-2-2M7.5 16.5l-2 2M18.5 5.5l-2 2" /></>],
 ];
 
+/** Reloads when a newer version of the app is out, unless that would interrupt something. */
+async function refreshApp(busy: () => boolean) {
+  const mine = document.querySelector<HTMLScriptElement>('script[type=module][src*="assets/"]')?.getAttribute('src');
+  if (!mine) return;
+  const page = await fetch('./?check', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  if (page.includes('assets/index-') && !page.includes(mine) && !busy() && !document.querySelector('dialog[open], form')) location.reload();
+}
+
 function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
   const [config, setConfig] = useState<Config>();
@@ -111,6 +119,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     let last = Date.now();
     const wake = () => {
       if (document.visibilityState === 'hidden') { flush(); return; }
+      refreshApp(() => writing.current || !!pending.current || ticketChanges.current.length > 0);
       if (Date.now() - last > 300_000) { last = Date.now(); load(); }
     };
     document.addEventListener('visibilitychange', wake);
