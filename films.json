@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-01T20:43:45.530Z",
+ "updatedAt": "2027-01-01T21:30:19.013Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T20:37:39.220Z",
+   "checkedAt": "2027-01-01T21:30:16.532Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-01T20:37:57.855Z",
+   "checkedAt": "2027-01-01T21:30:12.006Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-01T20:37:38.933Z",
+   "checkedAt": "2027-01-01T21:30:10.671Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-01T20:37:52.223Z",
+   "checkedAt": "2027-01-01T21:30:11.401Z",
    "error": null
   }
  ],
@@ -114,7 +114,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:68692",
@@ -153,7 +154,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:704",
@@ -192,7 +194,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:10241",
@@ -241,7 +244,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1596336",
@@ -384,7 +388,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1476614",
@@ -613,7 +618,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:44629",
@@ -662,7 +668,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:28",
@@ -723,7 +730,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "title:art cinema for tots tales from the forest",
@@ -762,7 +770,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:17814",
@@ -795,9 +804,9 @@
      "id": "metrograph:9999002148-assault-on-precinct-13:2027-01-01T17:35",
      "theater": "metrograph",
      "start": "2027-01-01T17:35",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31736",
+     "url": "https://metrograph.com/film/9999002148-assault-on-precinct-13/",
      "format": "DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [],
      "note": null
     },
@@ -831,7 +840,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:10782",
@@ -874,7 +884,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:402",
@@ -917,7 +928,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:364",
@@ -960,7 +972,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:16938",
@@ -1009,7 +1022,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-11T00:00"
   },
   {
    "key": "tmdb:16391",
@@ -1058,7 +1072,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:78",
@@ -1129,7 +1144,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:4995",
@@ -1184,7 +1200,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:8446",
@@ -1223,7 +1240,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:258480",
@@ -1272,7 +1290,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:7340",
@@ -1315,7 +1334,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1599181",
@@ -1394,7 +1414,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:117479",
@@ -1437,7 +1458,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:507076",
@@ -1486,7 +1508,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:7520",
@@ -1541,7 +1564,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:25237",
@@ -1580,7 +1604,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1437981",
@@ -1943,7 +1968,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-25T00:00"
   },
   {
    "key": "tmdb:146",
@@ -1985,7 +2011,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1494",
@@ -2028,7 +2055,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:46919",
@@ -2073,7 +2101,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T13:46"
   },
   {
    "key": "tmdb:20122",
@@ -2112,7 +2141,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:9571",
@@ -2191,7 +2221,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:26571",
@@ -2235,7 +2266,8 @@
      ],
      "note": "Introduction by Claudia Summers on Saturday, January 16th"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:78182",
@@ -2274,7 +2306,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:34647",
@@ -2367,9 +2400,9 @@
      "id": "metrograph:9999000045-eyes-wide-shut:2027-01-01T22:10",
      "theater": "metrograph",
      "start": "2027-01-01T22:10",
-     "url": "https://metrograph.com/film/9999000045-eyes-wide-shut/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31739",
      "format": "35mm",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "35mm"
      ],
@@ -2379,9 +2412,9 @@
      "id": "metrograph:9999000045-eyes-wide-shut:2027-01-03T18:35",
      "theater": "metrograph",
      "start": "2027-01-03T18:35",
-     "url": "https://metrograph.com/film/9999000045-eyes-wide-shut/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31757",
      "format": "35mm",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "35mm"
      ],
@@ -2411,7 +2444,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:754",
@@ -2466,7 +2500,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:5961",
@@ -2521,7 +2556,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:756",
@@ -2564,7 +2600,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1437696",
@@ -2741,7 +2778,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:550",
@@ -2780,7 +2818,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1417935",
@@ -2821,7 +2860,8 @@
      ],
      "note": "Q&A with Filmmaker Rafael Manuel"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:823219",
@@ -2860,7 +2900,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:657",
@@ -2903,7 +2944,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:10234",
@@ -2952,7 +2994,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T13:46"
   },
   {
    "key": "tmdb:34181",
@@ -2995,7 +3038,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1712",
@@ -3038,7 +3082,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:40574",
@@ -3081,7 +3126,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:28276",
@@ -3120,7 +3166,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:56616",
@@ -3159,7 +3206,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:14320",
@@ -3198,7 +3246,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:927",
@@ -3247,7 +3296,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-21T00:00"
   },
   {
    "key": "tmdb:26011",
@@ -3316,7 +3366,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:3782",
@@ -3365,7 +3416,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:31742",
@@ -3408,7 +3460,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:34148",
@@ -3451,7 +3504,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1119547",
@@ -3520,7 +3574,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:947493",
@@ -3603,7 +3658,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:31442",
@@ -3644,7 +3700,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1299329",
@@ -3733,7 +3790,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-11-20T00:00"
   },
   {
    "key": "tmdb:2297",
@@ -3776,7 +3834,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:244",
@@ -3831,7 +3890,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:175204",
@@ -3874,7 +3934,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1422041",
@@ -4133,7 +4194,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-25T00:00"
   },
   {
    "key": "tmdb:1154730",
@@ -4402,7 +4464,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-18T00:00"
   },
   {
    "key": "tmdb:13597",
@@ -4441,7 +4504,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:9593",
@@ -4490,7 +4554,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1285895",
@@ -4531,7 +4596,8 @@
      ],
      "note": "Q&A with director Kent Jones on Sunday, January 10th"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:162064",
@@ -4573,7 +4639,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:265180",
@@ -4624,7 +4691,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1601885",
@@ -5111,7 +5179,8 @@
      ],
      "note": "Q&A with Hirokazu Kore-eda at 6:30!"
     }
-   ]
+   ],
+   "runSince": "2026-12-30T00:00"
   },
   {
    "key": "tmdb:429174",
@@ -5160,7 +5229,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1514813",
@@ -5229,7 +5299,8 @@
      ],
      "note": "Complimentary tickets at box office Jan 4 at 11:15!"
     }
-   ]
+   ],
+   "runSince": "2026-06-19T00:00"
   },
   {
    "key": "tmdb:334",
@@ -5296,7 +5367,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1887",
@@ -5355,7 +5427,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1503865",
@@ -5446,7 +5519,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:203",
@@ -5523,7 +5597,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:82",
@@ -5567,7 +5642,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:11553",
@@ -5616,7 +5692,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:21712",
@@ -5655,7 +5732,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:24349",
@@ -5746,7 +5824,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:427",
@@ -5789,7 +5868,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:39504",
@@ -5844,7 +5924,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1268",
@@ -5883,7 +5964,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:8392",
@@ -5948,7 +6030,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "title:national theatre live hay fever",
@@ -6007,7 +6090,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T13:46"
   },
   {
    "key": "tmdb:1755291",
@@ -6036,16 +6120,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "ifc:595708",
-     "theater": "ifc",
-     "start": "2027-01-01T14:15",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595708~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "ifc:595734",
      "theater": "ifc",
@@ -6108,7 +6182,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-09-30T00:00"
   },
   {
    "key": "tmdb:1517156",
@@ -6175,7 +6250,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:380623",
@@ -6214,7 +6290,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:335",
@@ -6253,7 +6330,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:41291",
@@ -6296,7 +6374,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1747572",
@@ -6363,7 +6442,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:496243",
@@ -6418,7 +6498,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:5801",
@@ -6467,7 +6548,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:10494",
@@ -6536,7 +6618,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:400617",
@@ -6571,9 +6654,9 @@
      "id": "metrograph:9999001750-phantom-thread-35mm:2027-01-02T20:10",
      "theater": "metrograph",
      "start": "2027-01-02T20:10",
-     "url": "https://metrograph.com/film/9999001750-phantom-thread-35mm/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31744",
      "format": "35mm",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "35mm"
      ],
@@ -6615,7 +6698,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:12104",
@@ -6659,7 +6743,8 @@
      ],
      "note": "Pre-screening conversation with author Paul Grimstad and cinematographer Sean Price Williams and a post-screening book signing with Paul Grimstad on Sunday, January 17th"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1483525",
@@ -6807,7 +6892,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-11-06T00:00"
   },
   {
    "key": "tmdb:106",
@@ -6862,7 +6948,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:27324",
@@ -7205,7 +7292,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:11645",
@@ -7264,7 +7352,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:940009",
@@ -7337,7 +7426,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:57564",
@@ -7376,7 +7466,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1666864",
@@ -7429,7 +7520,8 @@
      ],
      "note": "Q&A with Filmmaker Pegah Ahangarani"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1329909",
@@ -7470,7 +7562,8 @@
      ],
      "note": "Q&A with producer Mark Meatto on Tuesday, Januarty 5th"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:627110",
@@ -7509,7 +7602,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1176962",
@@ -7802,7 +7896,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-12-11T00:00"
   },
   {
    "key": "tmdb:110751",
@@ -7843,7 +7938,50 @@
      ],
      "note": "Introduction by director Kent Jones on Sunday, January 10th"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
+  },
+  {
+   "key": "tmdb:807",
+   "tmdbId": 807,
+   "uncertain": true,
+   "title": "Se7en",
+   "director": "David Fincher",
+   "year": 1995,
+   "runtime": 130,
+   "country": null,
+   "cast": null,
+   "description": "New 4K Restoration!\n\n\n\nTwo cops (Brad Pitt and Morgan Freeman) track a brilliant and elusive killer who orchestrates a string of horrific murders, each kill targeting a practitioner of one of the Seven Deadly Sins. Gwyneth Paltrow also stars in this acclaimed thriller set in a dour, drizzly city sick with pain and blight. Director David Fincher guides the action — physical, mental and spiritual — with a sure understanding of what terrifies us, right up to a stunning denouement that will rip the scar tissue off the most hardened soul.",
+   "poster": "https://image.tmdb.org/t/p/w500/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+   "still": false,
+   "rating": 8.4,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-08",
+   "firstSeen": "2027-01-01T15:37",
+   "sources": [
+    {
+     "id": "paris/HO00001551",
+     "theater": "paris",
+     "url": "https://www.paristheaternyc.com/",
+     "title": "Seven"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "paris:2001-3359",
+     "theater": "paris",
+     "start": "2027-01-08T18:45",
+     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3359/seats",
+     "availability": "available",
+     "format": "35mm",
+     "attrs": [
+      "35mm"
+     ],
+     "note": null
+    }
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:20620",
@@ -7872,47 +8010,6 @@
     }
    ],
    "screenings": []
-  },
-  {
-   "key": "title:seven",
-   "tmdbId": null,
-   "uncertain": false,
-   "title": "Seven",
-   "director": null,
-   "year": 1995,
-   "runtime": 130,
-   "country": null,
-   "cast": null,
-   "description": "New 4K Restoration!\n\n\n\nTwo cops (Brad Pitt and Morgan Freeman) track a brilliant and elusive killer who orchestrates a string of horrific murders, each kill targeting a practitioner of one of the Seven Deadly Sins. Gwyneth Paltrow also stars in this acclaimed thriller set in a dour, drizzly city sick with pain and blight. Director David Fincher guides the action — physical, mental and spiritual — with a sure understanding of what terrifies us, right up to a stunning denouement that will rip the scar tissue off the most hardened soul.",
-   "poster": null,
-   "still": true,
-   "rating": null,
-   "wide": false,
-   "attrs": [],
-   "opens": "2027-01-08",
-   "firstSeen": "2027-01-01T15:37",
-   "sources": [
-    {
-     "id": "paris/HO00001551",
-     "theater": "paris",
-     "url": "https://www.paristheaternyc.com/",
-     "title": "Seven"
-    }
-   ],
-   "screenings": [
-    {
-     "id": "paris:2001-3359",
-     "theater": "paris",
-     "start": "2027-01-08T18:45",
-     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3359/seats",
-     "availability": "available",
-     "format": "35mm",
-     "attrs": [
-      "35mm"
-     ],
-     "note": null
-    }
-   ]
   },
   {
    "key": "tmdb:10882",
@@ -7979,7 +8076,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:593",
@@ -8018,7 +8116,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:38985",
@@ -8061,7 +8160,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1398",
@@ -8120,7 +8220,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1492865",
@@ -8162,7 +8263,8 @@
      ],
      "note": "Complimentary tickets at box office + Amy Goodman Q&A Jan 4 at 6:30!"
     }
-   ]
+   ],
+   "runSince": "2026-09-22T00:00"
   },
   {
    "key": "tmdb:281",
@@ -8205,7 +8307,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:18444",
@@ -8244,7 +8347,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:977",
@@ -8264,7 +8368,7 @@
    "attrs": [
     "35mm"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-03",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -8275,18 +8379,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999005160-tabu-a-story-of-the-south-seas:2027-01-01T15:45",
-     "theater": "metrograph",
-     "start": "2027-01-01T15:45",
-     "url": "https://metrograph.com/film/9999005160-tabu-a-story-of-the-south-seas/",
-     "format": "35mm",
-     "availability": "soldout",
-     "attrs": [
-      "35mm"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999005160-tabu-a-story-of-the-south-seas:2027-01-03T13:45",
      "theater": "metrograph",
@@ -8311,7 +8403,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1316999",
@@ -8364,7 +8457,8 @@
      ],
      "note": "Intro by Seth Rogen and Lauren Miller Rogen at 9:25!"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T13:46"
   },
   {
    "key": "tmdb:103",
@@ -8407,7 +8501,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:36878",
@@ -8450,7 +8545,8 @@
      ],
      "note": "U.S. premiere of 4K restoration!"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:147",
@@ -8489,7 +8585,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:25142",
@@ -8544,7 +8641,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:115",
@@ -8585,7 +8683,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:8416",
@@ -8652,7 +8751,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:41876",
@@ -8695,7 +8795,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:85525",
@@ -8738,7 +8839,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1498915",
@@ -8777,7 +8879,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:31767",
@@ -8945,7 +9048,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2026-10-16T00:00"
   },
   {
    "key": "tmdb:1457866",
@@ -9034,7 +9138,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:2649",
@@ -9075,7 +9180,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:961",
@@ -9118,7 +9224,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:238",
@@ -9185,7 +9292,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:240",
@@ -9240,7 +9348,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:962",
@@ -9283,7 +9392,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:44865",
@@ -9303,7 +9413,7 @@
    "attrs": [
     "Extended Hong Kong Cut"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-06",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -9314,18 +9424,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999001260-the-grandmaster-extended-hong-kong-cut:2027-01-01T15:50",
-     "theater": "metrograph",
-     "start": "2027-01-01T15:50",
-     "url": "https://metrograph.com/film/9999001260-the-grandmaster-extended-hong-kong-cut/",
-     "format": "DCP",
-     "availability": "soldout",
-     "attrs": [
-      "Extended Hong Kong Cut"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999001260-the-grandmaster-extended-hong-kong-cut:2027-01-06T16:10",
      "theater": "metrograph",
@@ -9338,7 +9436,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1596296",
@@ -9457,7 +9556,8 @@
      ],
      "note": "Q&A with editor Cori Wapnowska, ACE moderated by comedian and writer Wyatt Cenac on Saturday, January 16th"
     }
-   ]
+   ],
+   "runSince": "2026-09-18T00:00"
   },
   {
    "key": "tmdb:47060",
@@ -9518,7 +9618,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:75877",
@@ -9557,7 +9658,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:98997",
@@ -9596,7 +9698,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:42506",
@@ -9635,7 +9738,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1669",
@@ -9684,7 +9788,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:22504",
@@ -9733,7 +9838,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:12144",
@@ -9772,7 +9878,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1040",
@@ -9827,7 +9934,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:965",
@@ -9882,7 +9990,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:963",
@@ -9924,7 +10033,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:42722",
@@ -9967,7 +10077,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1563588",
@@ -10020,7 +10131,8 @@
      ],
      "note": "Q&A with Filmmaker Juan Pablo Sallato"
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:11190",
@@ -10076,7 +10188,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:54291",
@@ -10125,7 +10238,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:694",
@@ -10196,7 +10310,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:8967",
@@ -10239,7 +10354,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:3009",
@@ -10282,7 +10398,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:5967",
@@ -10321,7 +10438,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:37903",
@@ -10362,7 +10480,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:630",
@@ -10403,7 +10522,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:11524",
@@ -10438,9 +10558,9 @@
      "id": "metrograph:9999000974-thief:2027-01-01T22:00",
      "theater": "metrograph",
      "start": "2027-01-01T22:00",
-     "url": "https://metrograph.com/film/9999000974-thief/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31740",
      "format": "4K DCP",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "4K"
      ],
@@ -10458,7 +10578,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1596276",
@@ -10627,7 +10748,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1476466",
@@ -10710,7 +10832,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T13:46"
   },
   {
    "key": "tmdb:42741",
@@ -11125,7 +11248,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:97370",
@@ -11174,7 +11298,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:837",
@@ -11253,7 +11378,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:11985",
@@ -11332,7 +11458,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:884692",
@@ -11427,7 +11554,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:123839",
@@ -11466,7 +11594,8 @@
      "attrs": [],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:69605",
@@ -11509,7 +11638,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:5817",
@@ -11552,7 +11682,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   },
   {
    "key": "tmdb:1949",
@@ -11593,7 +11724,8 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "runSince": "2027-01-01T15:37"
   }
  ]
 }
