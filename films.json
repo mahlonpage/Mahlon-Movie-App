@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T20:39:24.623Z",
+ "updatedAt": "2027-01-01T20:43:45.530Z",
  "theaters": [
   {
    "id": "ifc",
@@ -665,68 +665,21 @@
    ]
   },
   {
-   "key": "title:apocalypse now final cut",
-   "tmdbId": null,
+   "key": "tmdb:28",
+   "tmdbId": 28,
    "uncertain": false,
-   "title": "Apocalypse Now Final Cut",
+   "title": "Apocalypse Now",
    "director": "Francis Ford Coppola",
-   "year": 2019,
-   "runtime": 183,
+   "year": 1979,
+   "runtime": 202,
    "country": null,
    "cast": "Dennis Hopper, Frederic Forrest, Marlon Brando, Martin Sheen, Harrison Ford, Robert DuVall, Laurence Fishburne, Sam Bottoms",
    "description": "Francis Ford Coppola’s Apocalypse Now  in its 40th year presents a new, never-before-seen restored version of the film.  The new film  Apocalypse Now Final Cut, has been remastered  in 4K Ultra HD. \n\nApocalypse Now Final Cut employs a ground-breaking sound system engineered to create a truly visceral experience. In addition, the film has been enhanced with High Dynamic Range HDR, delivering spectacular colors and highlights, with brighter brights and darker-dark  the result is breathtaking realism.",
-   "poster": null,
-   "still": true,
-   "rating": null,
+   "poster": "https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+   "still": false,
+   "rating": 8.3,
    "wide": false,
-   "attrs": [
-    "Final Cut"
-   ],
-   "opens": "2027-02-07",
-   "firstSeen": "2027-01-01T15:37",
-   "sources": [
-    {
-     "id": "paris/HO00000438",
-     "theater": "paris",
-     "url": "https://www.paristheaternyc.com/",
-     "title": "Apocalypse Now Final Cut"
-    }
-   ],
-   "screenings": [
-    {
-     "id": "paris:2001-3345",
-     "theater": "paris",
-     "start": "2027-02-07T14:30",
-     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3345/seats",
-     "availability": "available",
-     "format": null,
-     "attrs": [
-      "Final Cut",
-      "Atmos"
-     ],
-     "note": null
-    }
-   ]
-  },
-  {
-   "key": "title:apocalypse now redux",
-   "tmdbId": null,
-   "uncertain": false,
-   "title": "Apocalypse Now: Redux",
-   "director": "Francis Ford Coppola",
-   "year": 2001,
-   "runtime": 202,
-   "country": null,
-   "cast": null,
-   "description": "",
-   "poster": "https://metrograph.com/wp-content/uploads/2026/12/APOCALYPSE-NOW-REDUX_1.jpeg",
-   "still": true,
-   "rating": null,
-   "wide": false,
-   "attrs": [
-    "35mm",
-    "Redux"
-   ],
+   "attrs": [],
    "opens": "2027-01-23",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
@@ -735,6 +688,12 @@
      "theater": "metrograph",
      "url": "https://metrograph.com/film/9999001347-apocalypse-now-redux/",
      "title": "Apocalypse Now: Redux"
+    },
+    {
+     "id": "paris/HO00000438",
+     "theater": "paris",
+     "url": "https://www.paristheaternyc.com/",
+     "title": "Apocalypse Now Final Cut"
     }
    ],
    "screenings": [
@@ -748,6 +707,19 @@
      "attrs": [
       "35mm",
       "Redux"
+     ],
+     "note": null
+    },
+    {
+     "id": "paris:2001-3345",
+     "theater": "paris",
+     "start": "2027-02-07T14:30",
+     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3345/seats",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Final Cut",
+      "Atmos"
      ],
      "note": null
     }
@@ -1574,7 +1546,7 @@
   {
    "key": "tmdb:25237",
    "tmdbId": 25237,
-   "uncertain": true,
+   "uncertain": false,
    "title": "Come and See",
    "director": "Elem Klimov",
    "year": 1985,
@@ -3908,7 +3880,7 @@
    "key": "tmdb:1422041",
    "tmdbId": 1422041,
    "uncertain": true,
-   "title": "LA BOLA NEGRA",
+   "title": "La Bola Negra",
    "director": "Javier Ambrossi, Javier Calvo",
    "year": 2026,
    "runtime": 159,
@@ -6041,7 +6013,7 @@
    "key": "tmdb:1755291",
    "tmdbId": 1755291,
    "uncertain": false,
-   "title": "NAZA",
+   "title": "Naza",
    "director": "Yuval Abraham, Rachel Szor",
    "year": 2026,
    "runtime": 80,
@@ -8012,7 +7984,7 @@
   {
    "key": "tmdb:593",
    "tmdbId": 593,
-   "uncertain": true,
+   "uncertain": false,
    "title": "Solaris",
    "director": "Andrei Tarkovsky",
    "year": 1972,
@@ -8726,19 +8698,19 @@
    ]
   },
   {
-   "key": "title:the day he arrives",
-   "tmdbId": null,
+   "key": "tmdb:85525",
+   "tmdbId": 85525,
    "uncertain": false,
    "title": "The Day He Arrives",
-   "director": "Hong Sangsoo",
-   "year": 2012,
+   "director": "Hong Sang-soo",
+   "year": 2011,
    "runtime": 90,
    "country": null,
    "cast": null,
-   "description": "",
-   "poster": "https://metrograph.com/wp-content/uploads/2026/11/3.jpeg",
-   "still": true,
-   "rating": null,
+   "description": "A film director who no longer makes films arrives in Seoul to meet a close friend. When the friend doesn't show up, he wanders the city aimlessly for three days, grabbing drinks and meeting women, with each day playing out like a version of the last.",
+   "poster": "https://image.tmdb.org/t/p/w500/nYgTNFSFKJMDQF4mq9vt3ieJ7eQ.jpg",
+   "still": false,
+   "rating": 6.9,
    "wide": false,
    "attrs": [
     "35mm"
@@ -8771,7 +8743,7 @@
   {
    "key": "tmdb:1498915",
    "tmdbId": 1498915,
-   "uncertain": true,
+   "uncertain": false,
    "title": "The Day She Returns",
    "director": "Hong Sang-soo",
    "year": 2026,
@@ -8979,7 +8951,7 @@
    "key": "tmdb:1457866",
    "tmdbId": 1457866,
    "uncertain": false,
-   "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "title": "The Further Mis-Adventures of Cliff Booth",
    "director": "David Fincher",
    "year": 2026,
    "runtime": 140,
@@ -10395,7 +10367,7 @@
   {
    "key": "tmdb:630",
    "tmdbId": 630,
-   "uncertain": true,
+   "uncertain": false,
    "title": "The Wizard of Oz",
    "director": "Victor Fleming",
    "year": 1939,

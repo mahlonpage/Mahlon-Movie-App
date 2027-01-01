@@ -10215,7 +10215,8 @@
   "ifc/la-bola-negra": {
    "id": 1422041,
    "uncertain": true,
-   "checkedAt": "2027-01-01T19:16:45.372Z",
+   "checkedAt": "2027-01-01T20:43:39.785Z",
+   "matcher": 2,
    "title": "LA BOLA NEGRA",
    "director": "Javier Ambrossi, Javier Calvo",
    "year": 2026,
@@ -10319,7 +10320,8 @@
   "ifc/la-bola-negra-open-captioning": {
    "id": 1422041,
    "uncertain": true,
-   "checkedAt": "2027-01-01T19:16:46.385Z",
+   "checkedAt": "2027-01-01T20:43:39.822Z",
+   "matcher": 2,
    "title": "LA BOLA NEGRA",
    "director": "Javier Ambrossi, Javier Calvo",
    "year": 2026,
@@ -10436,7 +10438,8 @@
   "ifc/national-theatre-live-hay-fever": {
    "id": null,
    "uncertain": false,
-   "checkedAt": "2027-01-01T18:47:13.444Z"
+   "checkedAt": "2027-01-01T20:43:39.822Z",
+   "matcher": 2
   },
   "ifc/in-a-whisper": {
    "id": 1119547,
@@ -10857,7 +10860,8 @@
   "filmforum/pretty-dirty-the-life-and-times-of-marilyn-minter": {
    "id": 1503865,
    "uncertain": true,
-   "checkedAt": "2027-01-01T20:38:08.480Z",
+   "checkedAt": "2027-01-01T20:43:40.994Z",
+   "matcher": 2,
    "title": "Marilyn Minter: Pretty/Dirty",
    "director": "Jennifer Ash Rudick, Amanda M. Benchley",
    "year": 2027,
@@ -10922,7 +10926,8 @@
   "filmforum/newport-the-great-folk-dream": {
    "id": 1517156,
    "uncertain": true,
-   "checkedAt": "2027-01-01T20:38:10.126Z",
+   "checkedAt": "2027-01-01T20:43:41.150Z",
+   "matcher": 2,
    "title": "Newport and the Great Folk Dream",
    "director": "Robert Gordon",
    "year": 2027,
@@ -11245,14 +11250,24 @@
    "rating": 7.7
   },
   "metrograph/9999005152-the-day-he-arrives": {
-   "id": null,
+   "id": 85525,
    "uncertain": false,
-   "checkedAt": "2027-01-01T20:38:21.661Z"
+   "checkedAt": "2027-01-01T20:43:41.305Z",
+   "matcher": 2,
+   "title": "The Day He Arrives",
+   "director": "Hong Sang-soo",
+   "year": 2011,
+   "runtime": 79,
+   "poster": "https://image.tmdb.org/t/p/w500/nYgTNFSFKJMDQF4mq9vt3ieJ7eQ.jpg",
+   "overview": "A film director who no longer makes films arrives in Seoul to meet a close friend. When the friend doesn't show up, he wanders the city aimlessly for three days, grabbing drinks and meeting women, with each day playing out like a version of the last.",
+   "wide": false,
+   "rating": 6.9
   },
   "metrograph/9999005144-the-day-she-returns": {
    "id": 1498915,
-   "uncertain": true,
-   "checkedAt": "2027-01-01T20:38:22.029Z",
+   "uncertain": false,
+   "checkedAt": "2027-01-01T20:43:41.483Z",
+   "matcher": 2,
    "title": "The Day She Returns",
    "director": "Hong Sang-soo",
    "year": 2026,
@@ -12175,7 +12190,8 @@
   "metrograph/9999003028-rebels-of-the-neon-god": {
    "id": 57564,
    "uncertain": true,
-   "checkedAt": "2027-01-01T20:38:59.594Z",
+   "checkedAt": "2027-01-01T20:43:41.639Z",
+   "matcher": 2,
    "title": "Rebels of the Neon God",
    "director": "Tsai Ming-liang",
    "year": 1994,
@@ -12225,9 +12241,18 @@
    "rating": 7.6
   },
   "metrograph/9999001347-apocalypse-now-redux": {
-   "id": null,
+   "id": 28,
    "uncertain": false,
-   "checkedAt": "2027-01-01T20:39:01.514Z"
+   "checkedAt": "2027-01-01T20:43:41.804Z",
+   "matcher": 2,
+   "title": "Apocalypse Now",
+   "director": "Francis Ford Coppola",
+   "year": 1979,
+   "runtime": 147,
+   "poster": "https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+   "overview": "At the height of the Vietnam war, Captain Benjamin Willard is sent on a dangerous mission that, officially, \"does not exist, nor will it ever exist.\" His goal is to locate - and eliminate - a mysterious Green Beret Colonel named Walter Kurtz, who has been leading his personal army on illegal guerrilla missions into enemy territory.",
+   "wide": false,
+   "rating": 8.3
   },
   "metrograph/9999004450-the-trial": {
    "id": 3009,
@@ -12271,7 +12296,8 @@
   "metrograph/9999005138-art-cinema-for-tots-tales-from-the-forest": {
    "id": null,
    "uncertain": false,
-   "checkedAt": "2027-01-01T20:39:04.695Z"
+   "checkedAt": "2027-01-01T20:43:41.804Z",
+   "matcher": 2
   },
   "metrograph/9999005188-curse-of-the-golden-flower": {
    "id": 1494,
@@ -12366,8 +12392,9 @@
   },
   "paris/HO00000440": {
    "id": 630,
-   "uncertain": true,
-   "checkedAt": "2027-01-01T20:39:08.795Z",
+   "uncertain": false,
+   "checkedAt": "2027-01-01T20:43:42.924Z",
+   "matcher": 2,
    "title": "The Wizard of Oz",
    "director": "Victor Fleming",
    "year": 1939,
@@ -12432,7 +12459,8 @@
   "paris/HO00001551": {
    "id": null,
    "uncertain": false,
-   "checkedAt": "2027-01-01T20:39:10.759Z"
+   "checkedAt": "2027-01-01T20:43:42.925Z",
+   "matcher": 2
   },
   "paris/HO00000022": {
    "id": 550,
@@ -12528,7 +12556,8 @@
   "paris/HO00001650": {
    "id": 147,
    "uncertain": true,
-   "checkedAt": "2027-01-01T20:39:15.313Z",
+   "checkedAt": "2027-01-01T20:43:43.632Z",
+   "matcher": 2,
    "title": "The 400 Blows",
    "director": "François Truffaut",
    "year": 1959,
@@ -12553,8 +12582,9 @@
   },
   "paris/HO00000087": {
    "id": 593,
-   "uncertain": true,
-   "checkedAt": "2027-01-01T20:39:16.752Z",
+   "uncertain": false,
+   "checkedAt": "2027-01-01T20:43:44.189Z",
+   "matcher": 2,
    "title": "Solaris",
    "director": "Andrei Tarkovsky",
    "year": 1972,
@@ -12618,8 +12648,9 @@
   },
   "paris/HO00000261": {
    "id": 25237,
-   "uncertain": true,
-   "checkedAt": "2027-01-01T20:39:19.652Z",
+   "uncertain": false,
+   "checkedAt": "2027-01-01T20:43:44.746Z",
+   "matcher": 2,
    "title": "Come and See",
    "director": "Elem Klimov",
    "year": 1985,
@@ -12669,9 +12700,18 @@
    "rating": 7.4
   },
   "paris/HO00000438": {
-   "id": null,
+   "id": 28,
    "uncertain": false,
-   "checkedAt": "2027-01-01T20:39:20.810Z"
+   "checkedAt": "2027-01-01T20:43:44.847Z",
+   "matcher": 2,
+   "title": "Apocalypse Now",
+   "director": "Francis Ford Coppola",
+   "year": 1979,
+   "runtime": 147,
+   "poster": "https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+   "overview": "At the height of the Vietnam war, Captain Benjamin Willard is sent on a dangerous mission that, officially, \"does not exist, nor will it ever exist.\" His goal is to locate - and eliminate - a mysterious Green Beret Colonel named Walter Kurtz, who has been leading his personal army on illegal guerrilla missions into enemy territory.",
+   "wide": false,
+   "rating": 8.3
   },
   "paris/HO00001652": {
    "id": 8392,
@@ -14094,7 +14134,7 @@
    "warned": false
   },
   "tmdb": {
-   "checkedAt": "2027-01-01T20:39:21.276Z",
+   "checkedAt": "2027-01-01T20:43:44.955Z",
    "error": null,
    "warned": false
   },
@@ -14124,7 +14164,7 @@
    "warned": false
   },
   "averages": {
-   "checkedAt": "2027-01-01T20:39:24.609Z",
+   "checkedAt": "2027-01-01T20:43:45.513Z",
    "error": null,
    "warned": false
   },
