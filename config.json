@@ -228,6 +228,23 @@
     "type": "score",
     "points": 1
    }
+  },
+  {
+   "id": "98bccb75-e9c2-4cf5-984c-6442013f7c91",
+   "name": "Seen it",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "seen",
+     "op": "is",
+     "value": null
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
