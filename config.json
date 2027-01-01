@@ -67,26 +67,6 @@
    }
   },
   {
-   "id": "alert-watchlist",
-   "name": "Watchlist film",
-   "enabled": false,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "watchlist",
-     "op": "is",
-     "value": null
-    }
-   ],
-   "action": {
-    "type": "alert",
-    "on": [
-     "film",
-     "special"
-    ]
-   }
-  },
-  {
    "id": "ac9fc355-8e0f-49fb-b7f5-7fc1b9c191f4",
    "name": "Top 500",
    "enabled": true,
