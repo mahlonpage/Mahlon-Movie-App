@@ -28,7 +28,6 @@ async function raw<T>(name: string): Promise<T | null> {
 }
 export const loadFilms = () => raw<FilmsFile>('films.json');
 export const loadLists = () => raw<ListsFile>('lists.json');
-export const loadAverages = () => raw<Sealed>('ratings.json');
 export const loadDiary = () => raw<DiaryFile>('diary.json');
 export const loadLetterboxd = () => raw<LetterboxdFile>('letterboxd.json');
 
@@ -89,12 +88,16 @@ export async function saveConfig(token: string, config: Config): Promise<void> {
 export const saveLetterboxd = (token: string, file: LetterboxdFile) =>
   writeFile(token, 'letterboxd.json', () => file, 'Import Letterboxd export from the app');
 
+/** Read straight from GitHub, since the public copy lags by minutes and would keep a new device waiting. */
+const loadAverages = (token: string): Promise<Sealed | null> =>
+  readFile(token, 'ratings.json').then((f) => (f.text ? JSON.parse(f.text) : null)).catch(() => raw<Sealed>('ratings.json'));
+
 // Tickets say where I will be and when, and this repo is public, so they are saved encrypted for my devices.
 const keep = (t: Ticket[]) => { localStorage.setItem('tickets', JSON.stringify(t)); return t; };
 /** The last copy on this device, for when there is no signal. */
 export const keptTickets = (): Ticket[] => JSON.parse(localStorage.getItem('tickets') ?? '[]');
-const unlockTickets = async (text: string | null) =>
-  text ? openEither<Ticket[]>(JSON.parse(text), await loadAverages().catch(() => null), await myDevice()) : [];
+const unlockTickets = async (token: string, text: string | null) =>
+  text ? openEither<Ticket[]>(JSON.parse(text), await loadAverages(token).catch(() => null), await myDevice()) : [];
 
 /**
  * My tickets and the averages. Tickets are null when this device cannot read them yet, and undefined when GitHub
@@ -103,17 +106,17 @@ const unlockTickets = async (text: string | null) =>
 export async function loadSealed(token: string): Promise<{ tickets: Ticket[] | null | undefined; averages: Averages | null; readers: string[] | null }> {
   const [file, rated, mine] = await Promise.all([
     readFile(token, 'tickets.json').then((f) => (f.text ? JSON.parse(f.text) as Sealed : null)).catch(() => undefined),
-    loadAverages().catch(() => null), myDevice()]);
+    loadAverages(token).catch(() => null), myDevice()]);
   const tickets = file ? await openEither<Ticket[]>(file, rated, mine) : file === null ? [] : undefined;
   return { tickets: tickets && keep(tickets), averages: rated && await openEither<Averages>(rated, file ?? null, mine), readers: file ? Object.keys(file.keys) : null };
 }
 
 export async function saveTickets(token: string, devices: Device[], change: (t: Ticket[]) => Ticket[]): Promise<Ticket[]> {
-  const mine = await myDevice(), averages = await loadAverages().catch(() => null);
+  const mine = await myDevice(), averages = await loadAverages(token).catch(() => null);
   const key = (averages && await keyOnDevice(averages, mine.device.id, mine.priv).catch(() => null)) ?? await newKey();
   let saved: Ticket[] = [];
   await writeFile(token, 'tickets.json', async (text) => {
-    const had = await unlockTickets(text);
+    const had = await unlockTickets(token, text);
     if (!had) throw new Error('This device cannot read your tickets yet. Try again after the next update.');
     saved = change(had);
     return seal(saved, key, [...devices.filter((d) => d.id !== mine.device.id), mine.device]);

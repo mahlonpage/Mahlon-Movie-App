@@ -110,6 +110,12 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
   }
+  // While this device waits for its key, look again now and then.
+  useEffect(() => {
+    if (tickets !== null) return;
+    const t = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30_000);
+    return () => clearInterval(t);
+  }, [tickets === null]);
   // When another of my devices cannot read the tickets yet, save them again with a key for it.
   useEffect(() => {
     if (!config || !readers || config.devices.every((d) => readers.includes(d.id))) return;
