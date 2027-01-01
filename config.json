@@ -85,6 +85,23 @@
      "special"
     ]
    }
+  },
+  {
+   "id": "e0ff309e-aac8-49e7-b666-f49b9e937751",
+   "name": "Seen it",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "seen",
+     "op": "is",
+     "value": null
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
