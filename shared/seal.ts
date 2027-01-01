@@ -52,11 +52,11 @@ export async function openOnDevice<T>(s: Sealed, id: string, priv: CryptoKey): P
 export const newKey = () => crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
 
 /**
- * Opens my tickets with this device's own copy of the key, or with the one that locks the averages.
- * Updates hand that one to each new device, so a new device can read tickets saved before it existed.
+ * Opens my tickets or the averages with this device's copy of the key from either file, since both use the same one.
+ * A new device gets its copy in whichever comes first: an update, or another of my devices opening the app.
  */
-export async function openTickets<T>(s: Sealed, averages: Sealed | null, { device, priv }: { device: Device; priv: CryptoKey }): Promise<T | null> {
-  for (const from of [s, averages]) {
+export async function openEither<T>(s: Sealed, other: Sealed | null, { device, priv }: { device: Device; priv: CryptoKey }): Promise<T | null> {
+  for (const from of [s, other]) {
     try {
       const key = from && await keyOnDevice(from, device.id, priv);
       if (key) return await open<T>(s, key);

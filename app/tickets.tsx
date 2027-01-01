@@ -39,7 +39,7 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   return (
     <main class="browse">
       <h1 class="title">Tickets</h1>
-      {!tickets && <p class="notice">Your tickets are encrypted, and this device cannot read them yet. They appear after the next update, usually within 15 minutes during the day.</p>}
+      {!tickets && <p class="notice">Your tickets are encrypted, and this device cannot read them yet. Open the app on a device that already shows them, then come back here. The next update also does it.</p>}
       {tickets && !next.length && <p class="empty">No upcoming tickets. Open a film, pick a time, and tap “I have tickets”.</p>}
       {[...new Set(next.map((t) => t.start.slice(0, 10)))].map((d) => <section key={d} class="agenda">
         <h2>{dayName(d, now, longDay)}</h2>

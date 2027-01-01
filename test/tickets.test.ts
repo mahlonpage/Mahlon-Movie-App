@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultConfig, withDefaults } from '../shared/config.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
-import { dataKey, newDevice, openTickets, seal } from '../shared/seal.ts';
+import { dataKey, newDevice, openEither, seal } from '../shared/seal.ts';
 import { makeTicket } from '../shared/tickets.ts';
 import type { Config, Film, Screening } from '../shared/types.ts';
 import { trackRuns, type Runs } from '../scraper/runs.ts';
@@ -68,8 +68,8 @@ describe('tickets', () => {
     const key = await dataKey('secret'), phone = await newDevice(), laptop = await newDevice();
     const file = await seal([ticket], key, [phone.device]);
     expect(JSON.stringify(file)).not.toContain('mine');
-    expect(await openTickets(file, null, phone)).toEqual([ticket]);
-    expect(await openTickets(file, null, laptop)).toBeNull();
-    expect(await openTickets(file, await seal({}, key, [laptop.device]), laptop)).toEqual([ticket]);
+    expect(await openEither(file, null, phone)).toEqual([ticket]);
+    expect(await openEither(file, null, laptop)).toBeNull();
+    expect(await openEither(file, await seal({}, key, [laptop.device]), laptop)).toEqual([ticket]);
   });
 });

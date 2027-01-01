@@ -4,7 +4,7 @@ import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile,
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { nyNow } from '../shared/time.ts';
 import * as auth from './auth.ts';
-import { checkToken, keptTickets, loadAverages, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, loadTickets, OWNER, REPO, saveConfig, saveLetterboxd, saveTickets } from './github.ts';
+import { checkToken, keptTickets, loadConfig, loadDiary, loadFilms, loadLetterboxd, loadLists, loadSealed, OWNER, REPO, saveConfig, saveLetterboxd, saveTickets } from './github.ts';
 import { Browse, type View } from './browse.tsx';
 import { Rules } from './rules.tsx';
 import { Tickets } from './tickets.tsx';
@@ -84,10 +84,13 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
   const [files, setFiles] = useState<{ films: FilmsFile | null; lb: LetterboxdFile | null; lists: ListsFile | null; diary: DiaryFile | null; averages: Averages | null }>();
   const [config, setConfig] = useState<Config>();
   const [tickets, setTickets] = useState<Ticket[] | null>(keptTickets);
+  const [readers, setReaders] = useState<string[] | null>(null);
   const [error, setError] = useState('');
   const [save, setSave] = useState<'' | 'saving' | 'saved' | string>('');
   const [tab, setTab] = useState<Tab>('films');
   const [now, setNow] = useState(nyNow());
+  const locked = useRef(false);
+  locked.current = tickets === null;
   const latest = useRef(config);
   latest.current = config;
   const pending = useRef<Config | undefined>(undefined);
@@ -97,16 +100,22 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
 
   async function load() {
     try {
-      const [films, lb, lists, diary, averages] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null), loadDiary().catch(() => null),
-        loadAverages().then((f) => f && auth.unseal<Averages>(f)).catch(() => null)]);
+      const [films, lb, lists, diary, { tickets: t, averages, readers }] = await Promise.all([loadFilms(), loadLetterboxd().catch(() => null), loadLists().catch(() => null), loadDiary().catch(() => null),
+        loadSealed(token).catch(() => ({ tickets: undefined, averages: null, readers: null }))]);
+      // A change not saved yet is newer than what GitHub has.
+      if (t !== undefined && !ticketChanges.current.length) setTickets(t);
+      if (t) setReaders(readers);
       // GitHub's public copy can lag a few minutes behind an import made here, so keep the newer one.
       setFiles((was) => ({ films, lists, diary, averages, lb: was?.lb && (!lb || was.lb.importedAt > lb.importedAt) ? was.lb : lb })); setError('');
     } catch (e) { setError((e as Error).message); }
     setNow(nyNow());
-    // A change not saved yet is newer than what GitHub has.
-    const t = await loadTickets(token).catch(() => undefined);
-    if (t !== undefined && !ticketChanges.current.length) setTickets(t);
   }
+  // When another of my devices cannot read the tickets yet, save them again with a key for it.
+  useEffect(() => {
+    if (!config || !readers || config.devices.every((d) => readers.includes(d.id))) return;
+    setReaders(null);
+    changeTickets((t) => t);
+  }, [config, readers]);
   useEffect(() => {
     load();
     loadConfig(token).then(async ({ config, fresh }) => {
@@ -120,7 +129,7 @@ function Main({ token, onLock }: { token: string; onLock: () => void }) {
     const wake = () => {
       if (document.visibilityState === 'hidden') { flush(); return; }
       refreshApp(() => writing.current || !!pending.current || ticketChanges.current.length > 0);
-      if (Date.now() - last > 300_000) { last = Date.now(); load(); }
+      if (Date.now() - last > 300_000 || locked.current) { last = Date.now(); load(); }
     };
     document.addEventListener('visibilitychange', wake);
     return () => document.removeEventListener('visibilitychange', wake);

@@ -1,5 +1,5 @@
-import type { Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
-import { keyOnDevice, newKey, openTickets, seal, type Device, type Sealed } from '../shared/seal.ts';
+import type { Averages, Config, DiaryFile, FilmsFile, LetterboxdFile, ListsFile, Ticket } from '../shared/types.ts';
+import { keyOnDevice, newKey, openEither, seal, type Device, type Sealed } from '../shared/seal.ts';
 import { myDevice } from './auth.ts';
 import { withDefaults } from '../shared/config.ts';
 
@@ -94,12 +94,18 @@ const keep = (t: Ticket[]) => { localStorage.setItem('tickets', JSON.stringify(t
 /** The last copy on this device, for when there is no signal. */
 export const keptTickets = (): Ticket[] => JSON.parse(localStorage.getItem('tickets') ?? '[]');
 const unlockTickets = async (text: string | null) =>
-  text ? openTickets<Ticket[]>(JSON.parse(text), await loadAverages().catch(() => null), await myDevice()) : [];
+  text ? openEither<Ticket[]>(JSON.parse(text), await loadAverages().catch(() => null), await myDevice()) : [];
 
-/** Returns null when this device cannot read them yet. */
-export async function loadTickets(token: string): Promise<Ticket[] | null> {
-  const t = await unlockTickets((await readFile(token, 'tickets.json')).text);
-  return t && keep(t);
+/**
+ * My tickets and the averages. Tickets are null when this device cannot read them yet, and undefined when GitHub
+ * could not be reached. `readers` are the devices that hold a key to the tickets.
+ */
+export async function loadSealed(token: string): Promise<{ tickets: Ticket[] | null | undefined; averages: Averages | null; readers: string[] | null }> {
+  const [file, rated, mine] = await Promise.all([
+    readFile(token, 'tickets.json').then((f) => (f.text ? JSON.parse(f.text) as Sealed : null)).catch(() => undefined),
+    loadAverages().catch(() => null), myDevice()]);
+  const tickets = file ? await openEither<Ticket[]>(file, rated, mine) : file === null ? [] : undefined;
+  return { tickets: tickets && keep(tickets), averages: rated && await openEither<Averages>(rated, file ?? null, mine), readers: file ? Object.keys(file.keys) : null };
 }
 
 export async function saveTickets(token: string, devices: Device[], change: (t: Ticket[]) => Ticket[]): Promise<Ticket[]> {

@@ -1,4 +1,4 @@
-import { newDevice, openOnDevice, type Device, type Sealed } from '../shared/seal.ts';
+import { newDevice, type Device } from '../shared/seal.ts';
 
 // The GitHub token is encrypted with the password and kept only on this device.
 // "Stay unlocked" stores the derived key as a non-extractable CryptoKey in IndexedDB.
@@ -79,8 +79,4 @@ async function findDevice(): Promise<Mine> {
   const made = await newDevice();
   await db('readwrite', (s) => s.put(made, 'device'));
   return made;
-}
-export async function unseal<T>(file: Sealed): Promise<T | null> {
-  const { device, priv } = await myDevice();
-  return openOnDevice<T>(file, device.id, priv);
 }
