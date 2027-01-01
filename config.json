@@ -1,23 +1,6 @@
 {
  "rules": [
   {
-   "id": "watchlist",
-   "name": "On my watchlist",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "watchlist",
-     "op": "is",
-     "value": null
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 0
-   }
-  },
-  {
    "id": "70mm",
    "name": "70mm",
    "enabled": true,
@@ -31,7 +14,7 @@
    ],
    "action": {
     "type": "score",
-    "points": 10
+    "points": 8
    }
   },
   {
