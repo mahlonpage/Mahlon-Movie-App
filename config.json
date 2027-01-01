@@ -65,67 +65,6 @@
     "type": "score",
     "points": 3
    }
-  },
-  {
-   "id": "13dff6db-00a1-45e4-a73d-f11ef38be0ed",
-   "name": "Attribute is 35mm or attribute is 16mm or attribute is 4K or attribute is IMAX or attribute is 35mm",
-   "enabled": true,
-   "match": "any",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "16mm"
-    },
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "4K"
-    },
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "IMAX"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
-  },
-  {
-   "id": "5631b000-0a57-44dc-8df1-8f7fcf6a666b",
-   "name": "35mm",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "35mm"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 3
-   }
-  },
-  {
-   "id": "cb79043a-010a-4c14-87c2-baf929a35aed",
-   "name": "Live music",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "Live music"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 3
-   }
   }
  ],
  "workHours": "dim",
