@@ -11,7 +11,7 @@ App: https://mahlonpage.github.io/Mahlon-Movie-App/
 4. In the app's Settings, add a Letterboxd username and any lists.
 
 ## How it works
-- `scraper/` runs in GitHub Actions about every 15 minutes, reads the theaters, TMDB and Letterboxd, and sends alerts.
+- `scraper/` runs in GitHub Actions (weekly while the app is being built, every 15 minutes later), reads the theaters, TMDB and Letterboxd, and sends alerts.
 - `app/` is the website, published to GitHub Pages when `main` changes.
 - `shared/` holds the rules engine, used by both so alerts and the app agree.
 - The `data` branch holds the results and `config.json` (settings saved from the app).
