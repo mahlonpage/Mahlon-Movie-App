@@ -155,57 +155,6 @@
    }
   },
   {
-   "id": "fee1666f-a8b9-48a8-a51b-76111ec1b875",
-   "name": "16mm",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "16mm"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
-  },
-  {
-   "id": "72f3e562-b749-4c69-863c-198ff6d9334f",
-   "name": "4K",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "4K"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
-  },
-  {
-   "id": "66765702-0d51-4837-ad6a-e23839806ea9",
-   "name": "IMAX",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "attr",
-     "op": "is",
-     "value": "IMAX"
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": 1
-   }
-  },
-  {
    "id": "f152d289-8964-4168-9085-2dfab4feb466",
    "name": "Q&A",
    "enabled": true,
