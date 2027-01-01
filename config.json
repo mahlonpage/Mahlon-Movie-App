@@ -198,23 +198,6 @@
    }
   },
   {
-   "id": "98bccb75-e9c2-4cf5-984c-6442013f7c91",
-   "name": "Seen it",
-   "enabled": true,
-   "match": "all",
-   "conditions": [
-    {
-     "field": "seen",
-     "op": "is",
-     "value": null
-    }
-   ],
-   "action": {
-    "type": "score",
-    "points": -6
-   }
-  },
-  {
    "id": "ec38caea-aba0-4d72-9995-6dcdd133fde9",
    "name": "Live music",
    "enabled": true,
@@ -294,6 +277,7 @@
   }
  },
  "hiddenFilms": [],
+ "hiddenTitles": {},
  "matches": {},
  "letterboxd": {
   "username": "",
