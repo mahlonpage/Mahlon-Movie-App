@@ -232,6 +232,23 @@
      "film"
     ]
    }
+  },
+  {
+   "id": "39b4518e-e3de-4a34-a736-768172b0aaf3",
+   "name": "I rated it 2.5 or less",
+   "enabled": true,
+   "match": "all",
+   "conditions": [
+    {
+     "field": "myRating",
+     "op": "lte",
+     "value": 2.5
+    }
+   ],
+   "action": {
+    "type": "score",
+    "points": 1
+   }
   }
  ],
  "workHours": "dim",
