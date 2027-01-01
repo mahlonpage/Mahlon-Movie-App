@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultConfig, withDefaults } from '../shared/config.ts';
 import { evaluate, personal, type Ctx } from '../shared/rules.ts';
 import { dataKey, newDevice, openEither, seal } from '../shared/seal.ts';
-import { addTickets, giveTicket, makeTicket, openOf } from '../shared/tickets.ts';
+import { addTicket, dropTicket, giveTicket, makeTicket, openOf, ordersOf, seatsOf, splits } from '../shared/tickets.ts';
 import type { Config, Film, Screening } from '../shared/types.ts';
 import { trackRuns, type Runs } from '../scraper/runs.ts';
 
@@ -64,15 +64,23 @@ describe('tickets', () => {
     expect(evaluate(work, ctx({}, '2027-01-05T09:00')).screenings[0]!.faint).toBe(true);
     expect(evaluate(work, ctx({}, '2027-01-05T09:00', [t])).screenings[0]).toMatchObject({ faint: false, clash: null, ticket: { id: 'old' } });
   });
-  it('keep one for me, and never drop or double-book a promised one', () => {
-    const three = addTickets(addTickets(ticket, 1), 1);
-    const sam = giveTicket(three, null, 'Sam'), both = giveTicket(sam, null, 'Ana');
-    expect([openOf(ticket), openOf(three), openOf(sam), openOf(both)]).toEqual([0, 2, 1, 0]);
-    expect(giveTicket(both, null, 'Extra').people).toEqual(['Sam', 'Ana']);
-    expect(addTickets(both, -1).count).toBe(3);
-    expect(giveTicket(both, 'Sam', 'Lee').people).toEqual(['Lee', 'Ana']);
-    expect(openOf(giveTicket(both, 'Sam', null))).toBe(1);
-    expect(addTickets(ticket, -1).count).toBe(1);
+  it('keep one for me, and never drop a promised one', () => {
+    const three = addTicket(addTicket(ticket)), sam = giveTicket(three, 0, 'Sam'), both = giveTicket(sam, 1, 'Ana');
+    expect([ticket, three, sam, both].map(openOf)).toEqual([0, 2, 1, 0]);
+    expect(dropTicket(both)).toBe(both);
+    expect(dropTicket(ticket)).toBe(ticket);
+    expect(seatsOf(giveTicket(both, 0, ''))).toEqual(['', 'Ana']);
+    expect(seatsOf(dropTicket(giveTicket(both, 0, '')))).toEqual(['Ana']);
+  });
+  it('can be split into bookings that keep their people', () => {
+    expect(splits(3)).toEqual([[3], [2, 1], [1, 2], [1, 1, 1]]);
+    expect(splits(2)).toEqual([[2], [1, 1]]);
+    for (const n of [4, 7]) for (const s of splits(n)) expect(s.reduce((a, b) => a + b)).toBe(n);
+    const split = giveTicket({ ...addTicket(addTicket(ticket)), orders: [2, 1] }, 1, 'Ana');
+    expect([ordersOf(addTicket(ticket)), ordersOf(addTicket(split))]).toEqual([[2], [2, 1, 1]]);
+    // You + open, and Ana on her own: dropping the open one leaves you and Ana in separate bookings.
+    expect([ordersOf(dropTicket(split)), seatsOf(dropTicket(split))]).toEqual([[1, 1], ['Ana']]);
+    expect(ordersOf({ ...split, count: 5 })).toEqual([5]);
   });
   it('are encrypted, and a newer device can read them once it has the averages key', async () => {
     const key = await dataKey('secret'), phone = await newDevice(), laptop = await newDevice();

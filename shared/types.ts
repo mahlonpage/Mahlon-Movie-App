@@ -74,8 +74,10 @@ export interface Ticket {
   attrs?: string[];
   /** How many I have; one when not set */
   count?: number;
-  /** Who the others are for. One is always mine, and any left over are open. */
+  /** Who each ticket after mine is for, in order; '' or missing means open. */
   people?: string[];
+  /** Sizes of separate bookings, such as 2 and 1, when I did not buy them all at once. Mine is in the first. */
+  orders?: number[];
 }
 
 export interface FilmsFile {

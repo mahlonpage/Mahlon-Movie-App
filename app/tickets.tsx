@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import type { FilmsFile, Ticket } from '../shared/types.ts';
 import type { Ctx, Evaluated } from '../shared/rules.ts';
 import { attrsOf, listsOf } from '../shared/rules.ts';
-import { addTickets, endOf, giveTicket, openOf, ticketFor } from '../shared/tickets.ts';
+import { addTicket, dropTicket, endOf, giveTicket, openOf, ordersOf, seatsOf, splits, ticketFor } from '../shared/tickets.ts';
 import { Average, dayName, FilmSheet, longDay, Place, Tags, Thumb, time } from './browse.tsx';
 import { hideFilm } from './rules.tsx';
 import type { ChangeTickets, Update } from './main.tsx';
@@ -14,20 +14,19 @@ const focus = (i: HTMLInputElement | null) => { if (i && document.activeElement 
 export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   const { now } = ctx;
   const [open, setOpen] = useState<Ticket | null>(null);
-  /** The ticket being given out: whose it is now, or null for an open one */
-  const [giving, setGiving] = useState<{ id: string; from: string | null } | null>(null);
+  /** The ticket being given out */
+  const [giving, setGiving] = useState<{ id: string; seat: number } | null>(null);
   const sorted = [...(tickets ?? [])].sort((a, b) => a.start.localeCompare(b.start));
   const next = sorted.filter((t) => endOf(t) >= now), past = sorted.filter((t) => endOf(t) < now).reverse();
   const filmOf = (t: Ticket) => films.find((e) => e.film.key === t.film) ?? films.find((e) => e.screenings.some((x) => x.s.id === t.id));
   const current = open && filmOf(open);
 
   const edit = (t: Ticket, how: (x: Ticket) => Ticket) => change((all) => all.map((x) => (x.id === t.id ? how(x) : x)));
-  const adjust = (t: Ticket, by: number) => edit(t, (x) => addTickets(x, by));
-  const give = (t: Ticket, to: string | null) => { const from = giving!.from; edit(t, (x) => giveTicket(x, from, to)); setGiving(null); };
-  const known = [...new Set([...sorted].reverse().flatMap((t) => t.people ?? []))];
+  const give = (t: Ticket, to: string) => { const { seat } = giving!; edit(t, (x) => giveTicket(x, seat, to)); setGiving(null); };
+  const known = [...new Set([...sorted].reverse().flatMap((t) => t.people ?? []))].filter(Boolean);
 
   const row = (t: Ticket, day = false) => {
-    const n = t.count ?? 1;
+    const n = t.count ?? 1, seats = seatsOf(t), orders = ordersOf(t), holder = giving?.id === t.id ? seats[giving.seat] : undefined;
     const live = filmOf(t), showing = live?.screenings.find((x) => ticketFor(live.film, x.s, [t]))?.s;
     // Once the theater takes a film down, its id still finds the average and lists.
     const film = live?.film ?? { tmdbId: +(t.film.match(/^tmdb:(\d+)$/)?.[1] ?? 0) || null, rating: null };
@@ -41,26 +40,31 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
         <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} /></span>
     </button>
     <div class="count">
-      {day ? <span class="muted">{n} ticket{n > 1 ? `s: ${['you', ...(t.people ?? []), ...(openOf(t) ? [`${openOf(t)} open`] : [])].join(', ')}` : ''}</span> : <div class="stepper" role="group" aria-label={`Tickets for ${t.title}`}>
-        <button aria-label="One fewer" disabled={n <= 1 || !openOf(t)} onClick={() => adjust(t, -1)}>−</button><b aria-live="polite">{n}</b>
-        <button aria-label="One more" onClick={() => adjust(t, 1)}>+</button></div>}
+      {day ? <span class="muted">{n} ticket{n > 1 ? `s${orders.length > 1 ? ` (${orders.join(' + ')})` : ''}: ${['you', ...seats.filter(Boolean), ...(openOf(t) ? [`${openOf(t)} open`] : [])].join(', ')}` : ''}</span> : <div class="stepper" role="group" aria-label={`Tickets for ${t.title}`}>
+        <button aria-label="One fewer" disabled={n <= 1 || !openOf(t)} onClick={() => { setGiving(null); edit(t, dropTicket); }}>−</button><b aria-live="polite">{n}</b>
+        <button aria-label="One more" onClick={() => edit(t, addTicket)}>+</button></div>}
+      {!day && n > 1 && <select aria-label="How you booked them" value={orders.join()} onChange={(e) => { const to = e.currentTarget.value.split(',').map(Number); edit(t, (x) => ({ ...x, orders: to })); }}>
+        {[...new Set([...splits(n).map(String), orders.join()])].map((o) => <option key={o} value={o}>{o.includes(',') ? o.replaceAll(',', ' + ') : 'One booking'}</option>)}</select>}
       <button class="link" aria-label={`Remove ${t.title}`} onClick={() => {
         if (confirm(`Remove your ticket${n > 1 ? 's' : ''} for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
       }}>Remove</button>
     </div>
-    {!day && n > 1 && <div class="seats">
-      <span>You</span>
-      {(t.people ?? []).map((name, i) => <button key={`${name}${i}`} aria-label={`${name}'s ticket`} aria-pressed={giving?.id === t.id && giving.from === name} onClick={() => setGiving({ id: t.id, from: name })}>{name}</button>)}
-      {Array.from({ length: openOf(t) }, (_, i) => <button key={i} class="free" onClick={() => setGiving({ id: t.id, from: null })}>Open</button>)}
-    </div>}
-    {!day && giving?.id === t.id && <form key={giving.from ?? ''} class="give" onSubmit={(e) => {
+    {!day && n > 1 && <div class={`seats ${orders.length > 1 ? 'split' : ''}`}>{orders.map((size, i) => {
+      const from = orders.slice(0, i).reduce((a, b) => a + b, 0);
+      return <div key={i} class="order" role="group" aria-label={orders.length > 1 ? `Booking ${i + 1}` : undefined}>{Array.from({ length: size }, (_, k) => {
+        const seat = from + k - 1, name = seats[seat];
+        return seat < 0 ? <span key="me">You</span>
+          : <button key={seat} class={name ? '' : 'free'} aria-label={name ? `${name}'s ticket` : 'Open ticket'} aria-pressed={giving?.id === t.id && giving.seat === seat} onClick={() => setGiving({ id: t.id, seat })}>{name || 'Open'}</button>;
+      })}</div>;
+    })}</div>}
+    {!day && giving && holder !== undefined && <form key={giving.seat} class="give" onSubmit={(e) => {
       e.preventDefault();
       const name = String(new FormData(e.currentTarget).get('name')).trim();
       if (name) give(t, name);
     }}>
-      <div class="row"><input name="name" aria-label="Who is it for?" placeholder="Who is it for?" autocomplete="off" autocapitalize="words" maxLength={40} defaultValue={giving.from ?? ''} ref={focus} /><button class="add">Save</button></div>
-      <div class="chips">{known.filter((k) => !t.people?.includes(k)).slice(0, 6).map((k) => <button key={k} type="button" onClick={() => give(t, k)}>{k}</button>)}
-        {giving.from && <button type="button" onClick={() => give(t, null)}>Make it open</button>}
+      <div class="row"><input name="name" aria-label="Who is it for?" placeholder="Who is it for?" autocomplete="off" autocapitalize="words" maxLength={40} defaultValue={holder} ref={focus} /><button class="add">Save</button></div>
+      <div class="chips">{known.filter((k) => !seats.includes(k)).slice(0, 6).map((k) => <button key={k} type="button" onClick={() => give(t, k)}>{k}</button>)}
+        {holder && <button type="button" onClick={() => give(t, '')}>Make it open</button>}
         <button type="button" class="link" onClick={() => setGiving(null)}>Cancel</button></div>
     </form>}
   </li>;
