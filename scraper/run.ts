@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Config, FilmsFile, LetterboxdFile, ListsFile } from '../shared/types.ts';
-import { withDefaults } from '../shared/config.ts';
+import { allLists, withDefaults } from '../shared/config.ts';
 import { personal } from '../shared/rules.ts';
 import { addDays, nyNow } from '../shared/time.ts';
 import { updateLists } from './mdblist.ts';
@@ -73,9 +73,9 @@ if (hasTmdb) for (const f of sources) {
 check('tmdb', 'TMDB', await checkTmdb(), 6);
 
 // 3. Lists from MDBList, daily. My Letterboxd export is uploaded from the app, so it is only read here.
-const lists = await updateLists(config.lists, load<ListsFile>('lists.json') ?? {});
+const lists = await updateLists(allLists(config), load<ListsFile>('lists.json') ?? {});
 save('lists.json', lists);
-for (const l of config.lists) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 48, lists[l.url]!.checkedAt);
+for (const l of allLists(config)) check(`list:${l.url}`, `${l.label} list`, lists[l.url]!.error, 48, lists[l.url]!.checkedAt);
 for (const id of Object.keys(state.status)) if (id.startsWith('list:') && !(id.slice(5) in lists)) delete state.status[id];
 const lb = load<LetterboxdFile>('letterboxd.json');
 

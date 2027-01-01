@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultConfig, listUrl, withDefaults } from '../shared/config.ts';
-import { evaluate, personal, type Ctx } from '../shared/rules.ts';
+import { evaluate, onWatchlist, personal, type Ctx } from '../shared/rules.ts';
 import type { Condition, Config, Film, Rule, Screening } from '../shared/types.ts';
 import { inWorkHours, marketHolidays } from '../shared/workhours.ts';
 import { detect, summarize, type Seen } from '../scraper/notify.ts';
@@ -130,7 +130,15 @@ describe('lists', () => {
   });
   it('accepts only MDBList links', () => {
     expect(listUrl('mdblist.com/lists/a/b-c?x=1')).toBe('https://mdblist.com/lists/a/b-c');
+    expect(listUrl('https://mdblist.com/lists/me/external/123?x')).toBe('https://mdblist.com/lists/me/external/123');
     expect(listUrl('https://evil.test/mdblist.com/lists/a/b')).toBeNull();
+  });
+  it('prefers the linked watchlist, and uses a fresh export alongside it', () => {
+    const config = { ...defaultConfig, watchlistUrl: 'w' };
+    const on = (importedAt: string, ids: number[]) =>
+      onWatchlist(film(), personal({ importedAt, seen: {}, watchlist: ['film|1970'] }, { w: { ids, checkedAt: '', error: null } }, config));
+    const old = '2020-01-01T00:00:00Z', fresh = new Date().toISOString();
+    expect([on(old, [1]), on(old, [2]), on(old, []), on(fresh, [2])]).toEqual([true, false, true, true]);
   });
   it('adds the starting lists to settings saved by the first version', () => {
     expect(withDefaults({ rules: [], letterboxd: { lists: [] } } as never).lists).toHaveLength(3);

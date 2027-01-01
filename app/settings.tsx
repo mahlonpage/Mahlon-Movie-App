@@ -107,6 +107,15 @@ export function Settings({ config, update, films, file, lb, lists, onImport, ctx
       <section><h2>Letterboxd</h2>
         <p class="muted">{lb ? `${Object.keys(lb.seen).length} seen, ${Object.values(lb.seen).filter((x) => x !== null).length} rated, ${lb.watchlist.length} on watchlist. Imported ${ago(lb.importedAt)}.` : 'Import your films, ratings and watchlist.'}</p>
         <p class="muted">On <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener">Letterboxd's data page</a>, choose Export your data, then pick that .zip here. Repeat whenever you want to refresh it.</p>
+        <label>Auto-updating watchlist (MDBList link)<input key={config.watchlistUrl} defaultValue={config.watchlistUrl} inputMode="url" autocapitalize="none" placeholder="mdblist.com/lists/you/external/…" onChange={(e) => {
+          const text = e.currentTarget.value.trim(), url = text && listUrl(text);
+          if (url === null) { e.currentTarget.value = config.watchlistUrl; return alert('Paste a link like mdblist.com/lists/you/external/123'); }
+          update((c) => ({ ...c, watchlistUrl: url }));
+        }} /></label>
+        {config.watchlistUrl && (() => {
+          const got = lists?.[config.watchlistUrl];
+          return <p class={got?.error ? 'error' : 'muted'}>{got?.ids.length ? `${got.ids.length} films linked, checked ${ago(got.checkedAt)}` : got?.error ?? 'Loads at the next check'}</p>;
+        })()}
         <label class="add file">{importing === 'busy' ? 'Importing…' : 'Import Letterboxd .zip'}
           <input type="file" accept=".zip,application/zip" disabled={importing === 'busy'} onChange={async (e) => {
             const input = e.currentTarget, zip = input.files?.[0];

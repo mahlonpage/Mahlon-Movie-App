@@ -6,12 +6,18 @@ import { inWorkHours } from './workhours.ts';
 export interface Personal {
   seen: Record<string, number | null>;
   watchlist: Set<string>;
+  /** TMDB ids from the linked watchlist */
+  watchlistIds: Set<number>;
   lists: Record<string, Set<number>>;
 }
 export function personal(lb: LetterboxdFile | null, lists: ListsFile | null, config: Config): Personal {
+  const linked = lists?.[config.watchlistUrl]?.ids ?? [];
+  // The link refreshes weekly. A newer export may be ahead of it; an older one holds films since removed.
+  const useExport = !linked.length || (!!lb && Date.now() - Date.parse(lb.importedAt) < 7 * 86_400_000);
   return {
     seen: lb?.seen ?? {},
-    watchlist: new Set(lb?.watchlist),
+    watchlist: new Set(useExport ? lb?.watchlist : []),
+    watchlistIds: new Set(linked),
     lists: Object.fromEntries(config.lists.map((l) => [l.label, new Set(lists?.[l.url]?.ids)])),
   };
 }
@@ -26,7 +32,8 @@ function find(f: Film, has: (key: string) => boolean): string | null {
   return [0, 1, -1].map((d) => filmKey(f.title, f.year! + d)).find(has) ?? null;
 }
 const seenKey = (f: Film, me: Personal) => find(f, (k) => Object.hasOwn(me.seen, k));
-export const onWatchlist = (f: Film, me: Personal) => find(f, (k) => me.watchlist.has(k)) !== null;
+export const onWatchlist = (f: Film, me: Personal) =>
+  (f.tmdbId !== null && me.watchlistIds.has(f.tmdbId)) || find(f, (k) => me.watchlist.has(k)) !== null;
 export const isSeen = (f: Film, me: Personal) => seenKey(f, me) !== null;
 export const myRating = (f: Film, me: Personal) => { const k = seenKey(f, me); return k ? me.seen[k]! : null; };
 export const listsOf = (f: Film, me: Personal) =>

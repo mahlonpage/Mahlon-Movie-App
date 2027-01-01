@@ -19,6 +19,7 @@ export const defaultConfig: Config = {
     { label: 'Best Picture', url: 'https://mdblist.com/lists/sheeper/oscar-best-picture-winners' },
     { label: "Palme d'Or", url: 'https://mdblist.com/lists/kackebob/cannes-film-festival-palme-dor' },
   ],
+  watchlistUrl: 'https://mdblist.com/lists/mahlonpage/external/170840',
   theaters: { ifc: { enabled: true, everyMinutes: 15 } },
   hiddenFilms: [],
   matches: {},
@@ -26,9 +27,13 @@ export const defaultConfig: Config = {
 
 /** The plain address of an MDBList list from any link to it, or null. */
 export function listUrl(text: string): string | null {
-  const m = text.trim().match(/^(?:https?:\/\/)?(?:www\.)?mdblist\.com\/lists\/([\w.-]+)\/([\w-]+)/i);
+  const m = text.trim().match(/^(?:https?:\/\/)?(?:www\.)?mdblist\.com\/lists\/([\w.-]+)\/(external\/\d+|[\w-]+)/i);
   return m ? `https://mdblist.com/lists/${m[1]}/${m[2]}` : null;
 }
+
+/** Every MDBList list the app needs, including the linked watchlist. */
+export const allLists = (c: Config) =>
+  [...c.lists, ...(c.watchlistUrl ? [{ label: 'Watchlist', url: c.watchlistUrl }] : [])];
 
 /** Fills in anything missing, so older saved settings keep working. */
 export function withDefaults(c: Partial<Config> | null | undefined): Config {

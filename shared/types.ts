@@ -102,6 +102,8 @@ export interface Config {
   workHours: 'show' | 'dim' | 'hide';
   newDays: number;
   lists: { label: string; url: string }[];
+  /** MDBList link that mirrors my Letterboxd watchlist, or '' to use only the export */
+  watchlistUrl: string;
   theaters: Record<string, { enabled: boolean; everyMinutes: number }>;
   hiddenFilms: string[];
   /** source id ("ifc/look-back") -> TMDB id, or 0 for "no match" */
