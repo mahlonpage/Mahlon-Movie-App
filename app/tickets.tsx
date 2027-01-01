@@ -1,8 +1,9 @@
 import { useState } from 'preact/hooks';
 import type { FilmsFile, Ticket } from '../shared/types.ts';
 import type { Ctx, Evaluated } from '../shared/rules.ts';
-import { endOf } from '../shared/tickets.ts';
-import { dayName, FilmSheet, longDay, Place, Thumb, time } from './browse.tsx';
+import { attrsOf, listsOf } from '../shared/rules.ts';
+import { endOf, ticketFor } from '../shared/tickets.ts';
+import { Average, dayName, FilmSheet, longDay, Place, Tags, Thumb, time } from './browse.tsx';
 import { hideFilm } from './rules.tsx';
 import type { ChangeTickets, Update } from './main.tsx';
 
@@ -16,17 +17,24 @@ export function Tickets({ tickets, films, ctx, update, change, file }: Props) {
   const filmOf = (t: Ticket) => films.find((e) => e.film.key === t.film) ?? films.find((e) => e.screenings.some((x) => x.s.id === t.id));
   const current = open && filmOf(open);
 
-  const row = (t: Ticket, day = false) => <li key={t.id} class="ticket">
-    <button class="slot" disabled={!filmOf(t)} onClick={() => setOpen(t)}>
+  const row = (t: Ticket, day = false) => {
+    const live = filmOf(t), showing = live?.screenings.find((x) => ticketFor(live.film, x.s, [t]))?.s;
+    // Once the theater takes a film down, its id still finds the average and lists.
+    const film = live?.film ?? { tmdbId: +(t.film.match(/^tmdb:(\d+)$/)?.[1] ?? 0) || null, rating: null };
+    const attrs = live && showing ? attrsOf(live.film, showing) : t.attrs ?? [];
+    return <li key={t.id} class="ticket">
+    <button class="slot" disabled={!live} onClick={() => setOpen(t)}>
       <b>{time(t.start)}</b>
       <Thumb film={t} />
       <span class="what"><strong>{t.title}</strong>
-        <span class="sub"><Place id={t.theater} /><span>{day ? dayName(t.start.slice(0, 10), now) : t.runtime ? `ends about ${time(endOf(t))}` : ''}</span></span></span>
+        <span class="sub"><Place id={t.theater} />{day && <span>{dayName(t.start.slice(0, 10), now)}</span>}{t.runtime && <span>{t.runtime} min</span>}<Average film={film} me={ctx.me} /></span>
+        <Tags tags={[...attrs, ...listsOf(film, ctx.me)]} /></span>
     </button>
     <button class="link x" aria-label={`Remove ${t.title}`} onClick={() => {
       if (confirm(`Remove your ticket for ${t.title}?`)) change((all) => all.filter((x) => x.id !== t.id));
     }}>✕</button>
   </li>;
+  };
 
   return (
     <main class="browse">

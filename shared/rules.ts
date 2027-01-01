@@ -47,8 +47,8 @@ export const myRating = (f: Film, me: Personal) => {
   // Whichever is newer wins, but an unrated rewatch does not erase a rating.
   return logged && logged.at > me.importedAt ? logged.rating ?? exported : exported ?? logged?.rating ?? null;
 };
-export const lbAverage = (f: Film, me: Personal) => me.averages[f.tmdbId ?? '']?.rating ?? null;
-export const listsOf = (f: Film, me: Personal) =>
+export const lbAverage = (f: Pick<Film, 'tmdbId'>, me: Personal) => me.averages[f.tmdbId ?? '']?.rating ?? null;
+export const listsOf = (f: Pick<Film, 'tmdbId'>, me: Personal) =>
   Object.keys(me.lists).filter((l) => f.tmdbId !== null && me.lists[l]!.has(f.tmdbId));
 export const isNew = (f: Film, c: Ctx) => dayNumber(c.now) - dayNumber(f.firstSeen) < c.config.newDays;
 export const attrsOf = (f: Film, s: Screening | null) =>

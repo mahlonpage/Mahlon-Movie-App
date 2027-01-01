@@ -71,6 +71,7 @@ export interface Ticket {
   start: LocalTime;
   runtime: number | null;
   poster: string | null;
+  attrs?: string[];
 }
 
 export interface FilmsFile {

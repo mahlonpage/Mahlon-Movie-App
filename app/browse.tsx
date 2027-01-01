@@ -51,7 +51,7 @@ const byTheater = <T,>(list: T[], of: (x: T) => Screening): [string, T[]][] => {
 
 /** Out of 5: Letterboxd's average, or TMDB's when it has none. */
 const stars5 = (film: Film, me: Personal) => lbAverage(film, me) ?? (film.rating == null ? null : film.rating / 2);
-function Average({ film, me }: { film: Film; me: Personal }) {
+export function Average({ film, me }: { film: Pick<Film, 'tmdbId' | 'rating'>; me: Personal }) {
   const lb = lbAverage(film, me);
   return lb !== null ? <span class="lb" aria-label={`Letterboxd average ${lb.toFixed(1)}`}>★ {lb.toFixed(1)}</span>
     : film.rating != null ? <span class="tmdb">TMDB {film.rating.toFixed(1)}</span> : null;
@@ -247,7 +247,7 @@ export function Browse({ view, films, ctx, update, change, file }: Props) {
 const facts = (film: Film) => [film.director, film.runtime && `${film.runtime} min`].filter(Boolean).join(' · ');
 export const Thumb = ({ film }: { film: { poster: string | null } }) => <span class="thumb">{film.poster && <img src={film.poster.replace('/w500/', '/w154/')} alt="" loading="lazy" onError={noImage} />}</span>;
 
-const Tags = ({ tags }: { tags: string[] }) => tags.length ? <span class="tags">{tags.map((t) => <i key={t}>{t}</i>)}</span> : null;
+export const Tags = ({ tags }: { tags: string[] }) => tags.length ? <span class="tags">{tags.map((t) => <i key={t}>{t}</i>)}</span> : null;
 
 export function FilmSheet({ e, ctx, update, change, file, when, screening, onClose, onHide }: { e: Evaluated; ctx: Ctx; update: Update; change: ChangeTickets; file: FilmsFile; when: When; screening?: string; onClose: () => void; onHide: (f: Film) => void }) {
   const { film } = e, { now, me, config } = ctx, mine = myRating(film, me);

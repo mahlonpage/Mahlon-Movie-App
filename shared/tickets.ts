@@ -20,4 +20,4 @@ export function clashOf(f: Film, s: Screening, tickets: Ticket[]): Ticket | null
 }
 
 export const makeTicket = (f: Film, s: Screening): Ticket =>
-  ({ id: s.id, film: f.key, title: f.title, theater: s.theater, start: s.start, runtime: f.runtime, poster: f.poster });
+  ({ id: s.id, film: f.key, title: f.title, theater: s.theater, start: s.start, runtime: f.runtime, poster: f.poster, attrs: [...new Set([...f.attrs, ...s.attrs])] });
