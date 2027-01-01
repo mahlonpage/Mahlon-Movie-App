@@ -1,0 +1,2966 @@
+{
+ "updatedAt": "2027-01-01T18:47:19.729Z",
+ "theaters": [
+  {
+   "id": "ifc",
+   "name": "IFC Center",
+   "checkedAt": "2027-01-01T18:47:03.782Z",
+   "error": null
+  }
+ ],
+ "letterboxd": {
+  "checkedAt": null,
+  "error": null
+ },
+ "films": [
+  {
+   "key": "tmdb:16938",
+   "tmdbId": 16938,
+   "uncertain": false,
+   "title": "Black Christmas",
+   "director": "Bob Clark",
+   "year": 1974,
+   "runtime": 98,
+   "country": "Canada",
+   "cast": "Olivia Hussey, Margot Kidder, Andrea Martin",
+   "description": "One part frosty Christmas atmosphere, one part stalk ‘n’ slash magnificence, and all parts awesome, BLACK CHRISTMAS is a timeless, terrifying, and demented holiday tradition. When sorority sisters Olivia Hussey (ROMEO & JULIET), Margot Kidder (SUPERMAN) and Andrea Martin (SCTV) are under attack from a vicious potty-mouthed killer, it’s up to police chief John Saxon to even the odds. But what about Keir Dullea (2001: A SPACE ODYSSEY), the brooding art-school pianist? Could he have something to do with the Christmas rampage? Years before he crafted the ultimate comedic yuletime experience A CHRISTMAS STORY, genre pioneer Bob Clark gave us one of the most influential Hitchcockian slashers of all time. BLACK CHRISTMAS gets everything right.\n\nOne of two Christmas films screening as part of Late Night Favorites: Winter 2026-2027\n\nPreviously screened as part of our series Late Night Favorites Fall 2023 – Winter 2023",
+   "poster": "https://image.tmdb.org/t/p/w500/ym0QcbrKNujzDyAU1IHGYUdRWub.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-11",
+   "firstSeen": "2026-12-11T00:00",
+   "sources": [
+    {
+     "id": "ifc/black-christmas",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/black-christmas/",
+     "title": "Black Christmas"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595719",
+     "theater": "ifc",
+     "start": "2027-01-01T23:59",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595719~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595745",
+     "theater": "ifc",
+     "start": "2027-01-02T23:59",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595745~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1437981",
+   "tmdbId": 1437981,
+   "uncertain": false,
+   "title": "Coward",
+   "director": "Lukas Dhont",
+   "year": 2026,
+   "runtime": 120,
+   "country": "Belgium, France, Netherlands",
+   "cast": "Emmanuel Macchia, Valentin Campagne",
+   "description": "Thu Dec 17: Sneak preview + Q&A w/ director Lukas Dhont after 6:15 show!\n\nThu Dec 17: Extended intro by director Lukas Dhont at 9:15 show!\n\nSurrounded by brutality but bound by tenderness, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches. Lukas Dhont’s COWARD asks a profound question for a generation sent to war: when the world demands violence, is walking away the truest act of bravery?",
+   "poster": "https://image.tmdb.org/t/p/w500/jhBDAdVy7qPglzcBsPDMJXQ9Cls.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-25",
+   "firstSeen": "2026-12-25T00:00",
+   "sources": [
+    {
+     "id": "ifc/coward",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/coward/",
+     "title": "Coward"
+    },
+    {
+     "id": "ifc/coward-open-captioning",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/coward-open-captioning/",
+     "title": "Coward (Open Captioning)"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595705",
+     "theater": "ifc",
+     "start": "2027-01-01T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595705~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595709",
+     "theater": "ifc",
+     "start": "2027-01-01T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595709~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595713",
+     "theater": "ifc",
+     "start": "2027-01-01T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595713~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595717",
+     "theater": "ifc",
+     "start": "2027-01-01T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595717~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595727",
+     "theater": "ifc",
+     "start": "2027-01-02T10:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595727~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595731",
+     "theater": "ifc",
+     "start": "2027-01-02T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595731~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595735",
+     "theater": "ifc",
+     "start": "2027-01-02T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595735~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595739",
+     "theater": "ifc",
+     "start": "2027-01-02T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595739~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595743",
+     "theater": "ifc",
+     "start": "2027-01-02T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595743~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595753",
+     "theater": "ifc",
+     "start": "2027-01-03T10:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595753~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595757",
+     "theater": "ifc",
+     "start": "2027-01-03T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595757~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595761",
+     "theater": "ifc",
+     "start": "2027-01-03T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595761~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595765",
+     "theater": "ifc",
+     "start": "2027-01-03T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595765~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595769",
+     "theater": "ifc",
+     "start": "2027-01-03T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595769~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595774",
+     "theater": "ifc",
+     "start": "2027-01-04T10:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595774~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595777",
+     "theater": "ifc",
+     "start": "2027-01-04T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595777~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595780",
+     "theater": "ifc",
+     "start": "2027-01-04T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595780~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595783",
+     "theater": "ifc",
+     "start": "2027-01-04T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595783~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595786",
+     "theater": "ifc",
+     "start": "2027-01-04T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595786~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595793",
+     "theater": "ifc",
+     "start": "2027-01-05T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595793~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595797",
+     "theater": "ifc",
+     "start": "2027-01-05T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595797~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595801",
+     "theater": "ifc",
+     "start": "2027-01-05T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595801~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595806",
+     "theater": "ifc",
+     "start": "2027-01-06T10:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595806~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595810",
+     "theater": "ifc",
+     "start": "2027-01-06T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595810~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595813",
+     "theater": "ifc",
+     "start": "2027-01-06T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595813~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595817",
+     "theater": "ifc",
+     "start": "2027-01-06T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595817~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595821",
+     "theater": "ifc",
+     "start": "2027-01-06T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595821~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595826",
+     "theater": "ifc",
+     "start": "2027-01-07T10:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595826~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595830",
+     "theater": "ifc",
+     "start": "2027-01-07T12:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595830~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595834",
+     "theater": "ifc",
+     "start": "2027-01-07T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595834~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595838",
+     "theater": "ifc",
+     "start": "2027-01-07T18:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595838~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595842",
+     "theater": "ifc",
+     "start": "2027-01-07T21:20",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595842~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:46919",
+   "tmdbId": 46919,
+   "uncertain": false,
+   "title": "Daisies",
+   "director": "Vera Chytilová",
+   "year": 1966,
+   "runtime": 76,
+   "country": "Czechoslovakia",
+   "cast": null,
+   "description": "Maybe the New Wave’s most anarchic entry, Vera Chytilová’s absurdist farce follows the misadventures of two brash young women. Believing the world to be “spoiled,” they embark on a series of pranks in which nothing—food, clothes, men, war—is taken seriously. DAISIES is an aesthetically and politically adventurous film that’s widely considered one of the great works of feminist cinema.\n\n“One of the great outpourings of cinematic invention—and its very subject is the revolutionary power of imagination.” – Richard Brody, The New Yorker\n\n“Surely one of the most exhilarating stylistic and psychedelic eruptions of the 60s, this madcap and aggressive feminist farce by Vera Chytilová explodes in any number of directions.” – Jonathan Rosenbaum, Chicago Reader\n\nScreening as part of Late Night Favorites: Winter 2026-2027",
+   "poster": "https://image.tmdb.org/t/p/w500/8sxMhdn3i1Pn8OlGCBBjr9rjP1y.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-08",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/daisies",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/daisies/",
+     "title": "Daisies"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:9571",
+   "tmdbId": 9571,
+   "uncertain": false,
+   "title": "Dazed and Confused",
+   "director": "Richard Linklater",
+   "year": 1993,
+   "runtime": 102,
+   "country": "USA",
+   "cast": "Jason London, Ben Affleck, Matthew McConaughey, Parker Posey, Milla Jovovich, Joey Lauren Adams, Rory Cochrane, Adam Goldberg, Michelle Burke, Anthony Rapp, Cole Hauser, Wiley Wiggins, Esteban Powell, Nicky Katt",
+   "description": "This critically acclaimed cult favorite, written and directed by Richard Linklater (Boyhood, the Before trilogy), explores the last day of school—and one wild night—in the lives of high school students in 1976. Complete with bongs and bell bottoms, macrame and mood rings, and featuring classic rock music by Aerosmith, Black Sabbath and KISS, this superb ensemble cast of up-and-comers (Ben Affleck, Matthew McConaughey, Parker Posey and Milla Jovovich) delivers an enduring film that Rolling Stone called “spectacularly funny!” 1976 was a time they’d never forget…if only they could remember…\n\nStaff pick by Callan Reimann, Usher\n\nScreening as part of our series Staff Picks 2026\n\nPreviously screened as part of our 2018 Weekend Classics series, Too Cool for School.",
+   "poster": "https://image.tmdb.org/t/p/w500/msG9awbLhVZwv1Eh9Ge7SofMexW.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-15",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/dazed-and-confused",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/dazed-and-confused/",
+     "title": "Dazed and Confused"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:34647",
+   "tmdbId": 34647,
+   "uncertain": false,
+   "title": "Enter the Void",
+   "director": "Gaspar Noé",
+   "year": 2010,
+   "runtime": 150,
+   "country": "France, Germany, Italy",
+   "cast": "Nathaniel Brown, Paz de la Huerta, Cyril Roy, Ed Spear",
+   "description": "Provocative, audacious and visionary, Gaspar Noé (Irreversible) pushes the boundaries of hallucinatory cinema with this exploration of sex, drugs, life and death. A brother and sister scratch out a living in Tokyo’s underworld–Oscar’s a small-time dealer, Linda (Paz de la Huerta, The Limits of Control) is an exotic dancer. One night, a police bust goes horribly wrong, and Oscar is shot. But as he lies dying, his spirit refuses to leave the world. Instead, it wanders through the city, its visions growing ever more distorted and nightmarish.\n\n“Four stars! A tour de force… strong contender for both the artiest drug movie and the druggiest art movie ever made… [the climax] leaves you dazed, elated and absolutely awestruck.” – David Fear, Time Out New York\n\n“Terrifying and surpassingly beautiful… a revolutionary break from ordinary movie storytelling… daring, thrilling… with this movie Noe jumps to the front rank of mindf**k acid-trip filmmakers, right next to David Lynch, and I wandered out afterwards… feeling dazzled, dizzy, exhausted, grateful… love, hate, disgust, arousal, amazement — all are appropriate reactions to one of the most mind-blowing and ambitious feature films ever made.” – Andrew O’Hehir, Salon\n\nScreening as part of Late Night Favorites: Winter 2026-2027\n\nPreviously screened as part of our 2025 series 20 Films for 20 Years and our 2022 series Too Much Is Never Enough: The Films of Gaspar Noé\n\nPlease note: this film includes flashing lights and strobe effects, along with graphic depictions of violence and sexual assault. Viewer discretion is advised.",
+   "poster": "https://image.tmdb.org/t/p/w500/skICGEadyeI3qiXbA1Pjx6sOoWU.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "35mm"
+   ],
+   "opens": "2027-02-19",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/enter-the-void",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/enter-the-void/",
+     "title": "Enter the Void"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1655419",
+   "tmdbId": 1655419,
+   "uncertain": false,
+   "title": "Everytime",
+   "director": "Sandra Wollner",
+   "year": 2026,
+   "runtime": 119,
+   "country": "Austria, Germany",
+   "cast": "Brigit Minichmayr, Lotte Shirin Keiling, Tristan Lopez, Carla Hüttermann Brigit Minichmayr, Lotte S",
+   "description": "Official German entry, Academy Awards\n\nUn Certain Regard Award, Cannes Film Festival\n\nAfter suffering a shocking tragedy, a mother, daughter, and teenage boy embark on a trip to Tenerife, hoping to recreate a family holiday that never happened, only to find that under a strange new sun, the past, present, and future begin to overlap.\n\n“A standout of shattering proportions.” – The Daily Beast\n\nRegular engagement begins February 12, 2027.\n\nPrevious Events:\n\nTue Dec 1: Sneak preview + Q&A w/ director Sandra Wollner after 6:30 show!",
+   "poster": "https://image.tmdb.org/t/p/w500/pK9GKlofqqWvBxO42aqJ8X34Pzg.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-02-12",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/everytime",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/everytime/",
+     "title": "Everytime"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:10234",
+   "tmdbId": 10234,
+   "uncertain": false,
+   "title": "Funny Games",
+   "director": "Michael Haneke",
+   "year": 1997,
+   "runtime": 109,
+   "country": "Austria",
+   "cast": "Arno Frisch, Ulrich Muhe, Susanne Lothar, Stefan Clapzynski, Frank Giering",
+   "description": "Michael Haneke’s most notorious provocation, FUNNY GAMES spares no detail in its depiction of the agony of a bourgeois family held captive at their vacation home by a pair of white-gloved young men. In a series of escalating “games,” the sadistic duo subject their victims to unspeakable physical and psychological torture over the course of a night. A home-invasion thriller in which the genre’s threat of bloodshed is made stomach-churningly real, the film ratchets up shocks even as its executioners interrupt the action to address the audience, drawing queasy attention to the way that cinema milks pleasure from pain and stokes our appetite for atrocity. With this controversial treatise on violence and entertainment, Haneke issued a summation of his cinematic philosophy, implicating his audience in a spectacle of unbearable cruelty.\n\nStaff pick by Noah Vega, Usher\n\nScreening as part of our series Staff Picks 2026\n\nPreviously screened as part of our midnight series Waverly Midnights: Games People Play",
+   "poster": "https://image.tmdb.org/t/p/w500/48uCNgdyYIoN4ayWjTpLaqSDcWI.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-01",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/funny-games",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/funny-games/",
+     "title": "Funny Games"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595725",
+     "theater": "ifc",
+     "start": "2027-01-01T23:59",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595725~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595748",
+     "theater": "ifc",
+     "start": "2027-01-02T23:59",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595748~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:927",
+   "tmdbId": 927,
+   "uncertain": false,
+   "title": "Gremlins",
+   "director": "Joe Dante",
+   "year": 1984,
+   "runtime": 106,
+   "country": null,
+   "cast": "Zach Galligan, Phoebe Cates, Hoyt Axton, Polly Holliday, Frances Lee McCain",
+   "description": "Presented by The Queer Review!\n\nMon Dec 21: In-person introduction by The Queer Review’s editor James Kleinmann with electronic pop artist Bright Light Bright Light at 9:30!\n\nA blood and tinsel bacchanal for all who flee the daylight, multiply when wet, and become absolute menaces after midnight.\n\n“Coded manifestations of a simultaneously imagined queer menace and a celebration of queer revelry.” – Lea Anderson, Fangoria\n\n“Butch lesbian creatures who don’t need distinct genders.” – Rich Juzwiak, Gawker\n\n“A Liberace approach to the glitter and lights of the season.” – Alex Hall, Gayly Dreadful",
+   "poster": "https://image.tmdb.org/t/p/w500/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-21",
+   "firstSeen": "2026-12-21T00:00",
+   "sources": [
+    {
+     "id": "ifc/gremlins",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/gremlins/",
+     "title": "Gremlins"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595724",
+     "theater": "ifc",
+     "start": "2027-01-01T23:55",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595724~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595750",
+     "theater": "ifc",
+     "start": "2027-01-02T23:55",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595750~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:26011",
+   "tmdbId": 26011,
+   "uncertain": false,
+   "title": "Hard Ticket to Hawaii",
+   "director": "Andy Sidaris",
+   "year": 1987,
+   "runtime": 96,
+   "country": null,
+   "cast": "Ronn Moss, Dona Speir, Hope Marie Carlton, Cynthia Brimhall, Harold Diamond",
+   "description": "4K Restoration!\n\nA Molokai-based civilian pilot and an undercover DEA agent intercept a delivery of diamonds intended for druglord Seth Romero. Seth, his henchmen, and other island undesirables launch a full-scale assault on the duo. If they’re going to survive, they’ll need the help of agent Rowdy Abilene and his partner/kickboxing expert Jade.\n\n“The best B movie of all time.” – Paste Magazine\n\nStaff pick by Kylie Pletcher, projectionist\n\nScreening as part of our series Staff Picks 2026",
+   "poster": "https://image.tmdb.org/t/p/w500/yZBHqhCZYAAihDBgMvQziITtLUO.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-08",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/hard-ticket-to-hawaii",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/hard-ticket-to-hawaii/",
+     "title": "Hard Ticket to Hawaii"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1119547",
+   "tmdbId": 1119547,
+   "uncertain": false,
+   "title": "In a Whisper",
+   "director": "Leyla Bouzid",
+   "year": 2026,
+   "runtime": 111,
+   "country": "Spain, Germany",
+   "cast": "Hiam Abbass, Salma Baccar, Marion Barbeau",
+   "description": "After her uncle dies, Lilia goes back to Tunisia, facing family who don’t know her Paris life or relationships. She investigates his mysterious death while confronting family secrets.\n\nShowtimes to be announced.",
+   "poster": "https://image.tmdb.org/t/p/w500/1oaCfhtCedWJY7Vz0ncxq34fSUP.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-20",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/in-a-whisper",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/in-a-whisper/",
+     "title": "In A Whisper"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1299329",
+   "tmdbId": 1299329,
+   "uncertain": false,
+   "title": "Josephine",
+   "director": "Beth de Araújo",
+   "year": 2026,
+   "runtime": 119,
+   "country": "USA",
+   "cast": "Mason Reeves, Channing Tatum, Gemma Chan, Phillip Ettinger",
+   "description": "Fri Nov 20: Q&A w/ star Gemma Chan, moderated by filmmaker Derek Cianfrance (BLUE VALENTINE) after 6:50 show!\n\nFri Nov 20: Extended intro by star Gemma Chan at 9:40 show!\n\nSat Nov 21: Q&A w/ star Gemma Chan after 4:00 show!\n\nSat Nov 21: Q&A w/ star Gemma Chan moderated by filmmaker Sean Wang (DIDI) after 6:50 show!\n\nJOSEPHINE follows the psychological fallout after eight-year-old Josephine (Mason Reeves) witnesses a brutal crime in Golden Gate Park. As she acts out, her parents (Channing Tatum and Gemma Chan) struggle with helping their daughter cope, while facing the moral responsibility of demanding justice in a world that’s lost its innocence.",
+   "poster": "https://image.tmdb.org/t/p/w500/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-11-20",
+   "firstSeen": "2026-11-20T00:00",
+   "sources": [
+    {
+     "id": "ifc/josephine",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/josephine/",
+     "title": "Josephine"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595712",
+     "theater": "ifc",
+     "start": "2027-01-01T16:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595712~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595738",
+     "theater": "ifc",
+     "start": "2027-01-02T16:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595738~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595764",
+     "theater": "ifc",
+     "start": "2027-01-03T16:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595764~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595800",
+     "theater": "ifc",
+     "start": "2027-01-05T16:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595800~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595816",
+     "theater": "ifc",
+     "start": "2027-01-06T16:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595816~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595837",
+     "theater": "ifc",
+     "start": "2027-01-07T16:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595837~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1422041",
+   "tmdbId": 1422041,
+   "uncertain": true,
+   "title": "LA BOLA NEGRA",
+   "director": "Los Javis",
+   "year": 2026,
+   "runtime": 159,
+   "country": "Spain, France",
+   "cast": "Guitarricadelafuente, Miguel Bernardeau, Carlos González, Julio Torres, Penélope Cruz, Glenn Close",
+   "description": "From Cannes-winning directors Javier Calvo and Javier Ambrossi — popularly known as Los Javis — La Bola Negra follows three generations of men across pivotal moments in Spanish history, bound by pain, desire, and love. Carlos (Milo Quifes) longs to belong in a fractured Spain. Sebastián (Guitarricadelafuente) finds connection across enemy lines. And Alberto (Carlos González) uncovers a long-buried family secret — one that finally gives voice to truths the past tried to erase.\n\n“A terrifically stylish, tremendously moving film.” – NME",
+   "poster": "https://image.tmdb.org/t/p/w500/jT5SR5qc9KvVg7HUEmjMWEUYMce.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": true,
+   "attrs": [],
+   "opens": "2026-12-25",
+   "firstSeen": "2026-12-25T00:00",
+   "sources": [
+    {
+     "id": "ifc/la-bola-negra",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/la-bola-negra/",
+     "title": "La Bola Negra"
+    },
+    {
+     "id": "ifc/la-bola-negra-open-captioning",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/la-bola-negra-open-captioning/",
+     "title": "La Bola Negra (Open Captioning)"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595704",
+     "theater": "ifc",
+     "start": "2027-01-01T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595704~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595720",
+     "theater": "ifc",
+     "start": "2027-01-01T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595720~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595730",
+     "theater": "ifc",
+     "start": "2027-01-02T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595730~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595746",
+     "theater": "ifc",
+     "start": "2027-01-02T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595746~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595771",
+     "theater": "ifc",
+     "start": "2027-01-03T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595771~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595776",
+     "theater": "ifc",
+     "start": "2027-01-04T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595776~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595787",
+     "theater": "ifc",
+     "start": "2027-01-04T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595787~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595792",
+     "theater": "ifc",
+     "start": "2027-01-05T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595792~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595795",
+     "theater": "ifc",
+     "start": "2027-01-05T14:40",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595795~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595809",
+     "theater": "ifc",
+     "start": "2027-01-06T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595809~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595823",
+     "theater": "ifc",
+     "start": "2027-01-06T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595823~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595829",
+     "theater": "ifc",
+     "start": "2027-01-07T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595829~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595844",
+     "theater": "ifc",
+     "start": "2027-01-07T21:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595844~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1154730",
+   "tmdbId": 1154730,
+   "uncertain": false,
+   "title": "La Gradiva",
+   "director": "Marine Atlan",
+   "year": 2026,
+   "runtime": 145,
+   "country": "France, Italy",
+   "cast": "Colas Quignard, Suzanne Gerin, Mitia Capellier-Audat, Antonia Buresi",
+   "description": "Wed Dec 16: Sneak preview + Q&A w/ dir. Marine Atlan at 6:30!\n\nFri Dec 18: Extended intro by dir. Marine Atlan at 6:00!\n\nSat Dec 19: Q&A w/ dir. Marine Atlan at 6:00!\n\nSat Dec 19: Extended intro by dir. Marine Atlan at 9:15!\n\nA class of high schoolers travels to Pompeii to encounter ruins and bodies petrified by Vesuvius. As the force of youth meets a world frozen in time, their desires start to surface with unexpected intensity, leading them toward an irreversible fracture.\n\n“A stunning coming-of-age story of young love and sexual tension.” – The Guardian\n\nAdditional showstimes for December 18-24 to be announced.",
+   "poster": "https://image.tmdb.org/t/p/w500/y6AkOgTEPM9nTJUOeyvHqlf6Bgp.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-18",
+   "firstSeen": "2026-12-18T00:00",
+   "sources": [
+    {
+     "id": "ifc/la-gradiva",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/la-gradiva/",
+     "title": "La Gradiva"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595702",
+     "theater": "ifc",
+     "start": "2027-01-01T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595702~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595707",
+     "theater": "ifc",
+     "start": "2027-01-01T14:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595707~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595711",
+     "theater": "ifc",
+     "start": "2027-01-01T18:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595711~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595715",
+     "theater": "ifc",
+     "start": "2027-01-01T21:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595715~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595728",
+     "theater": "ifc",
+     "start": "2027-01-02T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595728~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595733",
+     "theater": "ifc",
+     "start": "2027-01-02T14:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595733~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595737",
+     "theater": "ifc",
+     "start": "2027-01-02T18:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595737~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595741",
+     "theater": "ifc",
+     "start": "2027-01-02T21:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595741~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595754",
+     "theater": "ifc",
+     "start": "2027-01-03T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595754~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595759",
+     "theater": "ifc",
+     "start": "2027-01-03T14:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595759~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595763",
+     "theater": "ifc",
+     "start": "2027-01-03T18:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595763~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595767",
+     "theater": "ifc",
+     "start": "2027-01-03T21:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595767~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595778",
+     "theater": "ifc",
+     "start": "2027-01-04T14:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595778~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595781",
+     "theater": "ifc",
+     "start": "2027-01-04T18:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595781~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595784",
+     "theater": "ifc",
+     "start": "2027-01-04T21:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595784~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595790",
+     "theater": "ifc",
+     "start": "2027-01-05T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595790~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595799",
+     "theater": "ifc",
+     "start": "2027-01-05T18:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595799~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595807",
+     "theater": "ifc",
+     "start": "2027-01-06T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595807~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595815",
+     "theater": "ifc",
+     "start": "2027-01-06T18:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595815~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595819",
+     "theater": "ifc",
+     "start": "2027-01-06T21:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595819~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595827",
+     "theater": "ifc",
+     "start": "2027-01-07T10:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595827~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595832",
+     "theater": "ifc",
+     "start": "2027-01-07T14:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595832~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595836",
+     "theater": "ifc",
+     "start": "2027-01-07T18:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595836~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595840",
+     "theater": "ifc",
+     "start": "2027-01-07T21:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595840~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1601885",
+   "tmdbId": 1601885,
+   "uncertain": false,
+   "title": "Light Pillar",
+   "director": "Xu Zao",
+   "year": 2027,
+   "runtime": 89,
+   "country": "China",
+   "cast": "Da Peng, Qing Yi",
+   "description": "In the not-too-distant future, janitor Zha (Da Peng) tends the grounds of a bankrupt film studio, accompanied only by a cat who used to act in the studio’s movies. Unable to pay Zha’s salary, the studio’s owner offers him a virtual reality headset as partial compensation. Zha is soon drawn into a fantasy world, where he embarks on a romantic journey with a beautiful female player who promises him a ticket to the moon if he can get her the money for it. Set against the backdrop of a fading film industry, acclaimed animator Xu Zao makes a formally daring debut with Light Pillar, weaving hand-drawn animation and live action into a poignant meditation on one man’s search for belonging.\n\nShowtimes to be announced.",
+   "poster": "https://image.tmdb.org/t/p/w500/7G9LpBvpUQXz0IlAodOLMb7zawq.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-08",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/light-pillar",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/light-pillar/",
+     "title": "Light Pillar"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1591675",
+   "tmdbId": 1591675,
+   "uncertain": false,
+   "title": "Look Back",
+   "director": "Hirokazu Kore-eda",
+   "year": 2026,
+   "runtime": 100,
+   "country": "Japan",
+   "cast": "Natsuki Deguchi, Aju Makita, Furi Nanase, Rokka Okada",
+   "description": "Fri Jan 8: Q&A w/ director Hirokazu Kore-eda at 7:00 show!\n\nSat Jan 9: Q&A w/ director Hirokazu Kore-eda at the 2:00, 4:30 and 7:00 shows!\n\nSun Jan 10: Q&A w/ director Hirokazu Kore-eda at 6:30 show!\n\nPalme d’Or winner Kore-eda’s (Shoplifters, Monster) latest, adapted from the beloved manga, is a love letter to the artistic process and a meditation on friendship. Confident grade-schooler Fujino’s comics are adored by her classmates. But one day, her work is upstaged by a reclusive peer. When the two girls finally meet, however, Fujino discovers that the other girl has been her devoted fan all along. Bound by their shared passion, they become the closest of artistic collaborators, until a fateful event changes their lives forever.",
+   "poster": "https://image.tmdb.org/t/p/w500/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-30",
+   "firstSeen": "2026-12-30T00:00",
+   "sources": [
+    {
+     "id": "ifc/look-back",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/look-back/",
+     "title": "Look Back"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:593418",
+     "theater": "ifc",
+     "start": "2027-01-01T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593418~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593427",
+     "theater": "ifc",
+     "start": "2027-01-01T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593427~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593436",
+     "theater": "ifc",
+     "start": "2027-01-01T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593436~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593445",
+     "theater": "ifc",
+     "start": "2027-01-01T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593445~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595726",
+     "theater": "ifc",
+     "start": "2027-01-02T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595726~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593419",
+     "theater": "ifc",
+     "start": "2027-01-02T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593419~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593428",
+     "theater": "ifc",
+     "start": "2027-01-02T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593428~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593437",
+     "theater": "ifc",
+     "start": "2027-01-02T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593437~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593446",
+     "theater": "ifc",
+     "start": "2027-01-02T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593446~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595752",
+     "theater": "ifc",
+     "start": "2027-01-03T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595752~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593420",
+     "theater": "ifc",
+     "start": "2027-01-03T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593420~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593429",
+     "theater": "ifc",
+     "start": "2027-01-03T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593429~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593438",
+     "theater": "ifc",
+     "start": "2027-01-03T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593438~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593447",
+     "theater": "ifc",
+     "start": "2027-01-03T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593447~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595773",
+     "theater": "ifc",
+     "start": "2027-01-04T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595773~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593421",
+     "theater": "ifc",
+     "start": "2027-01-04T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593421~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593430",
+     "theater": "ifc",
+     "start": "2027-01-04T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593430~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593439",
+     "theater": "ifc",
+     "start": "2027-01-04T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593439~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593448",
+     "theater": "ifc",
+     "start": "2027-01-04T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593448~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595788",
+     "theater": "ifc",
+     "start": "2027-01-05T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595788~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593422",
+     "theater": "ifc",
+     "start": "2027-01-05T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593422~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593431",
+     "theater": "ifc",
+     "start": "2027-01-05T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593431~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593440",
+     "theater": "ifc",
+     "start": "2027-01-05T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593440~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595805",
+     "theater": "ifc",
+     "start": "2027-01-06T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595805~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593423",
+     "theater": "ifc",
+     "start": "2027-01-06T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593423~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593432",
+     "theater": "ifc",
+     "start": "2027-01-06T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593432~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593441",
+     "theater": "ifc",
+     "start": "2027-01-06T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593441~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593450",
+     "theater": "ifc",
+     "start": "2027-01-06T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593450~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595825",
+     "theater": "ifc",
+     "start": "2027-01-07T11:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595825~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593424",
+     "theater": "ifc",
+     "start": "2027-01-07T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593424~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593433",
+     "theater": "ifc",
+     "start": "2027-01-07T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593433~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593442",
+     "theater": "ifc",
+     "start": "2027-01-07T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593442~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593451",
+     "theater": "ifc",
+     "start": "2027-01-07T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593451~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593452",
+     "theater": "ifc",
+     "start": "2027-01-08T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593452~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593454",
+     "theater": "ifc",
+     "start": "2027-01-08T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593454~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593456",
+     "theater": "ifc",
+     "start": "2027-01-08T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593456~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": "DCP",
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A with Hirokazu Kore-eda at 7:00!"
+    },
+    {
+     "id": "ifc:593458",
+     "theater": "ifc",
+     "start": "2027-01-08T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593458~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:593453",
+     "theater": "ifc",
+     "start": "2027-01-09T14:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593453~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": "DCP",
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A with Hirokazu Kore-eda at 2:00!"
+    },
+    {
+     "id": "ifc:593455",
+     "theater": "ifc",
+     "start": "2027-01-09T16:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593455~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": "DCP",
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A with Hirokazu Kore-eda at 4:30!"
+    },
+    {
+     "id": "ifc:593457",
+     "theater": "ifc",
+     "start": "2027-01-09T19:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593457~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": "DCP",
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A with Hirokazu Kore-eda at 7:00!"
+    },
+    {
+     "id": "ifc:593459",
+     "theater": "ifc",
+     "start": "2027-01-09T21:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593459~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595382",
+     "theater": "ifc",
+     "start": "2027-01-10T18:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595382~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": "DCP",
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A with Hirokazu Kore-eda at 6:30!"
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1514813",
+   "tmdbId": 1514813,
+   "uncertain": false,
+   "title": "Lucy Schulman",
+   "director": "Ellie Sachs",
+   "year": 2027,
+   "runtime": 94,
+   "country": "USA",
+   "cast": "Ellie Sachs, David Cross, Thomas Mann, Hasan Minhaj, Sandrine Holt, Chelsea Frei, Annabelle Attanasi",
+   "description": "After a crushing breakup, Lucy moves back in with her eccentric single dad and dives into bad dates, false starts, and growing pains.",
+   "poster": "https://image.tmdb.org/t/p/w500/nrU0zAi3uxNs7cXMVGyW3T9VD0j.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-22",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/lucy-schulman",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/lucy-schulman/",
+     "title": "Lucy Schulman"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1517868",
+   "tmdbId": 1517868,
+   "uncertain": false,
+   "title": "Maddie's Secret",
+   "director": "John Early",
+   "year": 2026,
+   "runtime": 100,
+   "country": "USA",
+   "cast": "John Early, Kate Berlant, Eric Rahill, Kristen Johnston, Claudia O'Doherty, Conner O'Malley, Vanessa Bayer, Chris Bauer",
+   "description": "Mon Jan 4: Screening for free at 11:15 as part of It’s A Wonderful…Year!, a celebration of IFC Center’s highest grossing year on record.\n\nIn his directorial debut, comedian, writer, and actor John Early stars as a plucky dishwasher who leaps to viral superstardom at a trendy food content-creation company. Maddie seems to have everything—adoring husband (Eric Rahill), ride-or-die bestie (Kate Berlant) and a cupboard full of ethically-sourced chili crisp—but mounting pressures threaten to reawaken a hidden secret from her troubled past. A pitch-perfect blend of satire, melodrama, daring tonal shifts and intimate performances, MADDIE’S SECRET announces a bold new cinematic voice.\n\nOfficial selection: TIFF, New Directors New Films\n\n“Soars on the fuel of its open-hearted sincerity…it’s hard not to be beguiled.” – RogerEbert.com\n\nPrevious in-person events:\n\nTuesday, June 16 at 7:00: Sneak Preview + Q&A with John Early Wednesday, June 17 at 7:00: Sneak Preview + Q&A with John Early and Carla Lalli Friday, June 19 at 2:15: Q&A with John Early moderated by John Wilson Friday, June 19 at 4:45: Q&A with John Early moderated by Brace Belden Friday, June 19 at 7:15: Q&A with John Early moderated by Ivy Wolk Friday, June 10 at 9:45: Extended introduction by John Early Saturday, June 20 at 11:30: Q&A with John Early moderated by Julio Torres Saturday, June 20 at 2:15: Q&A with John Early moderated by Theda Hammel Saturday, June 20 at 4:45: Q&A with John Early moderated by Sarah Sherman Saturday, June 20 at 7:15: Q&A with John Early moderated by Amy Sedaris Saturday, June 20 at 9:45: Extended introduction by John Early Friday, June 26 at 7:20: Sleepover Screening with Emily Allan, Leah Hennessey, and Ruby McCollister, moderated by Alissa Bennett. Sun, Sep 13 at 5:30: Q&A with John Early after the screening!",
+   "poster": "https://image.tmdb.org/t/p/w500/vADal7sH7E9xFr4w2k4V3EPSzF6.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-06-19",
+   "firstSeen": "2026-06-19T00:00",
+   "sources": [
+    {
+     "id": "ifc/maddies-secret",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/maddies-secret/",
+     "title": "Maddie’s Secret"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:596159",
+     "theater": "ifc",
+     "start": "2027-01-04T11:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=596159~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [
+      "Free"
+     ],
+     "note": "Complimentary tickets at box office Jan 4 at 11:15!"
+    }
+   ]
+  },
+  {
+   "key": "tmdb:203",
+   "tmdbId": 203,
+   "uncertain": false,
+   "title": "Mean Streets",
+   "director": "Martin Scorsese",
+   "year": 1973,
+   "runtime": 102,
+   "country": "USA",
+   "cast": "Robert De Niro, Harvey Keitel",
+   "description": "“The definitive New York movie, and one of the few to successfully integrate rock music into the structure of film: watch Keitel waking to the sound of the Ronettes, or De Niro dancing solo in the street to ‘Mickey’s Monkey’. MEAN STREETS is also pure Italian-American. Charlie (Keitel), a punk on the fringes of ‘respectable’ organised crime, ponders his adolescent confusions and loyalties. Beneath the swagger, he’s embarrassed by his work, his religion, and by women and his friends, particularly Johnny Boy (De Niro), who owes everyone money. Scorsese directs with a breathless, head-on energy which infuses the performances, the sharp fast talk, the noise, neon and violence with a charge of adrenalin. One of the best American films of the decade.” –Time Out (London)\n\nScreening as part of Late Night Favorites: Winter 2026-2027\n\nPreviously screened as part of our series Late Night Favorites: Summer 2025 and our Summer 2019 edition of Waverly Midnights: Late-Night Favorites",
+   "poster": "https://image.tmdb.org/t/p/w500/9msfwOeGc9uL1iRRTBdEf15XonC.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-29",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/mean-streets",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/mean-streets/",
+     "title": "Mean Streets"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:24349",
+   "tmdbId": 24349,
+   "uncertain": false,
+   "title": "Minnie and Moskowitz",
+   "director": "John Cassavetes",
+   "year": 1971,
+   "runtime": 115,
+   "country": null,
+   "cast": "Gena Rowlands, Seymour Cassel, Val Avery",
+   "description": "New 4K Restoration!\n\nMuseum curator Minnie Moore’s life has not turned out how she expected. She’s a divorcee who’s just turned 40, with a boyfriend Jim who’s married to someone else. A nasty break-up and a blind date that goes horribly wrong lead to a chance encounter with parking lot-attendant Seymour Moskowitz. Seymour falls in love with Minnie at first sight, but can he convince his seemingly polar opposite to feel the same way?\n\nShowtimes to be announced.",
+   "poster": "https://image.tmdb.org/t/p/w500/pufOqUEeEzbUma3WfnLS0AHiMl5.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-08",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/minnie-and-moskowitz",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/minnie-and-moskowitz/",
+     "title": "Minnie and Moskowitz"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "title:national theatre live hay fever",
+   "tmdbId": null,
+   "uncertain": false,
+   "title": "National Theatre Live: Hay Fever",
+   "director": "Noel Coward",
+   "year": null,
+   "runtime": 126,
+   "country": "UK",
+   "cast": null,
+   "description": "A play by Noël Coward directed by Emily Burns\n\nEmmy and Tony winner Christine Baranski makes her West End debut alongside Academy Award-nominated stage and screen legend Richard E. Grant in Noël Coward’s irresistible comedy.\n\nJudith Bliss retired from her life-on-stage and she misses the applause. Idling away at their country home, the rest of the family are too self-involved to be a good audience. So, Judith invites a young fan as her guest for the weekend. But unbeknownst to her, each of the Blisses has a guest of their own arriving at the very same time.\n\nFilmed live from the West End, Emily Burns directs this stinging new production.\n\nScreening as part of our new season of National Theatre Live.",
+   "poster": "https://images.amcnetworks.com/ifccenter.com/wp-content/uploads/2026/12/ntl-2027-hay-fever-listing-images-landscape-1240x874px-1.jpg",
+   "still": true,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-16",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/national-theatre-live-hay-fever",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/national-theatre-live-hay-fever/",
+     "title": "National Theatre Live: Hay Fever"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:594920",
+     "theater": "ifc",
+     "start": "2027-01-16T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=594920~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:594921",
+     "theater": "ifc",
+     "start": "2027-01-17T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=594921~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:594922",
+     "theater": "ifc",
+     "start": "2027-01-18T18:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=594922~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1755291",
+   "tmdbId": 1755291,
+   "uncertain": false,
+   "title": "NAZA",
+   "director": "Yuval Abraham, Rachel Szor",
+   "year": 2026,
+   "runtime": 80,
+   "country": null,
+   "cast": null,
+   "description": "Mon Jan 4: Screening for free at 1:40 as part of It’s A Wonderful…Year!, a celebration of IFC Center’s highest grossing year on record.\n\nIn secret conversations on the rooftops of Tel Aviv at night, the systems behind Israel’s calculated mass killing of Palestinian civilians in Gaza are revealed by the people who designed and operated them.\n\nWe made this film out of a sense of obligation to use our position as Israeli filmmakers and journalists to examine the systems behind the mass killing of Palestinian civilians for which our country is responsible. While filming members of Israel’s military on rooftops at night in Tel Aviv over the past three years, we found ourselves asking the very questions that were asked by our grandparents’ generation and throughout the 20th century: how does one group of people allow the total dehumanization of another? What do the inner workings of such a system look like? Many of the revelations in the film were published almost immediately as we learned of them, in the months following the October 7th attacks, by The Guardian (one of NAZA’s producers), in collaboration with reporting partners +972 Magazine and Local Call. The film lets us explore something deeper than we could in our investigative journalism alone: not only the words being said but also those that are not said, the silence. It is up to all of us to break that silence.\n\n— Yuval Abraham and Rachel Szor\n\nPrevious Events:\n\nThu Dec 10: Post-screening conversation with dirs. Yuval Abraham and Rachel Szor, moderated by Laura Poitras, at 7:05!",
+   "poster": "https://image.tmdb.org/t/p/w500/AguwqW48n0hHonbZxm9HVJVB9Xy.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-09-30",
+   "firstSeen": "2026-09-30T00:00",
+   "sources": [
+    {
+     "id": "ifc/naza",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/naza/",
+     "title": "Naza"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595708",
+     "theater": "ifc",
+     "start": "2027-01-01T14:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595708~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595734",
+     "theater": "ifc",
+     "start": "2027-01-02T14:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595734~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595760",
+     "theater": "ifc",
+     "start": "2027-01-03T14:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595760~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:596160",
+     "theater": "ifc",
+     "start": "2027-01-04T13:40",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=596160~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [
+      "Free"
+     ],
+     "note": "Complimentary tickets at box office Jan 4 at 1:40!"
+    },
+    {
+     "id": "ifc:595796",
+     "theater": "ifc",
+     "start": "2027-01-05T14:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595796~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595812",
+     "theater": "ifc",
+     "start": "2027-01-06T14:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595812~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595833",
+     "theater": "ifc",
+     "start": "2027-01-07T14:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595833~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:10494",
+   "tmdbId": 10494,
+   "uncertain": false,
+   "title": "Perfect Blue",
+   "director": "Satoshi Kon",
+   "year": 1998,
+   "runtime": 81,
+   "country": "Japan",
+   "cast": "Junko Iwao, Rica Matsumoto, Masaaki Okura, Shinpachi Tsuji",
+   "description": "Rising pop star Mima Kirigoe quits singing to pursue a career as an actress. After she takes up a role on a popular detective show, her handlers and collaborators begin turning up murdered. Harboring feelings of guilt and haunted by visions of her former self, Mima's reality and fantasy meld into a frenzied paranoia.",
+   "poster": "https://image.tmdb.org/t/p/w500/6WTiOCfDPP8XV4jqfloiVWf7KHq.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-15",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/perfect-blue",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/perfect-blue/",
+     "title": "Perfect Blue"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1483525",
+   "tmdbId": 1483525,
+   "uncertain": false,
+   "title": "Possible Love",
+   "director": "Lee Chang-dong",
+   "year": 2026,
+   "runtime": 164,
+   "country": "South Korea",
+   "cast": "Jeon Do-yeon, Sul Kyung-gu, Zo In-sung, Cho Yeo-jeong",
+   "description": "Documentary filmmaker Ye-ji and her wealthy husband Sang-woo cross paths with Ho-seok, a laid-off, traumatized striker, and his wife, Mi-ok. As filming pulls them together, socioeconomic imbalances and unspoken tensions put both marriages to the test.",
+   "poster": "https://image.tmdb.org/t/p/w500/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-11-06",
+   "firstSeen": "2026-11-06T00:00",
+   "sources": [
+    {
+     "id": "ifc/possible-love",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/possible-love/",
+     "title": "Possible Love"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595703",
+     "theater": "ifc",
+     "start": "2027-01-01T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595703~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595729",
+     "theater": "ifc",
+     "start": "2027-01-02T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595729~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595755",
+     "theater": "ifc",
+     "start": "2027-01-03T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595755~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595775",
+     "theater": "ifc",
+     "start": "2027-01-04T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595775~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595791",
+     "theater": "ifc",
+     "start": "2027-01-05T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595791~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595808",
+     "theater": "ifc",
+     "start": "2027-01-06T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595808~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595828",
+     "theater": "ifc",
+     "start": "2027-01-07T11:10",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595828~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:27324",
+   "tmdbId": 27324,
+   "uncertain": false,
+   "title": "Pulse",
+   "director": "Kiyoshi Kurosawa",
+   "year": 2001,
+   "runtime": 119,
+   "country": "Japan",
+   "cast": "Kumiko Aso, Haruhiko Kato, Koyuki, Kurume Arisaka",
+   "description": "New 4K Restoration!\n\nOften referred to as one of the scariest films ever made, PULSE tells the story of a group of young friends rocked by the sudden suicide of one of their own, and his subsequent, ghostly reappearance in grainy computer and video images. Is he trying to contact them from beyond the grave or is there something more sinister afoot? The mysterious floppy disk they find in the dead man’s apartment may provide a clue, but instead launches a program that seems to present odd, ethereal transmissions of people engaged in solitary activities in their apartments. But there is something not quite right in the appearance and behavior of these lonely souls. Soon, there are more strange deaths and disappearances within the group, terrifying rooms sealed in red tape, and the appearance of more ghosts as the city of Tokyo – and the world – is slowly drained of life.\n\n“So creepy that it will make you hyperventilate to make sure you’re alive.” – Screen Anarchy\n\n“An invigorating aura of menace.” – New York Post\n\n“The J-horror that predicted the rise of internet isolation.”- Little White Lies\n\nPreviously screened as part of our series 2X Kiyoshi Kurosawa",
+   "poster": "https://image.tmdb.org/t/p/w500/c3zEimDraIyMSasPMGDaNOrhnzn.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-15",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/pulse",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/pulse/",
+     "title": "Pulse"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1176962",
+   "tmdbId": 1176962,
+   "uncertain": false,
+   "title": "Rose",
+   "director": "Markus Schleinzer",
+   "year": 2026,
+   "runtime": 94,
+   "country": "Austria, Germany",
+   "cast": "Sandra Hüller, Emmanuel Macchia, Valentin Campagne",
+   "description": "Please note that there are additional showtimes of ROSE that screen with open captions (on-screen display of dialogue and sounds). For those showtimes, click here.\n\nWe only imagine and invent ourselves.\n\nOscar® nominee Sandra Hüller (Anatomy of a Fall, The Zone of Interest) takes on her most powerful role yet in ROSE, writer-director Markus Schleinzer’s transcendent new film.\n\nIn 17th century Germany, a mysterious soldier arrives in an isolated village, laying claim to an abandoned farmstead with the intent to settle down. Unbeknownst to the residents, this outsider is Rose, born a woman yet living as a man. Upon moving in and resolutely taming the land, he realizes the sole way to secure his position is to marry into the community. Yet taking a wife (Caro Braun) gives rise to suspicions even as they grow close, propelling events towards a reckoning.\n\nMeticulously rendered in stunning black-and-white, ROSE transports us to a world unlike any other to convey the universal value of personal freedom. In her Silver Bear-winning star turn, Sandra Hüller embodies a self-defining protagonist whose profound fluidity and humanity resonates through the past and into the present. Matching this emphatic performance with exquisite technique, Austria’s Best International Feature Film entry to the 99th Academy Awards® is a boundary-breaking fable from a true craftsman.\n\nOfficial Austrian submission, Academy Awards.",
+   "poster": "https://image.tmdb.org/t/p/w500/4k3ph6BoeZr7IMiQx8ioEV8d9cJ.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-12-11",
+   "firstSeen": "2026-12-11T00:00",
+   "sources": [
+    {
+     "id": "ifc/rose",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/rose/",
+     "title": "Rose"
+    },
+    {
+     "id": "ifc/rose-open-captioning",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/rose-open-captioning/",
+     "title": "Rose (Open Captioning)"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595706",
+     "theater": "ifc",
+     "start": "2027-01-01T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595706~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595710",
+     "theater": "ifc",
+     "start": "2027-01-01T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595710~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595714",
+     "theater": "ifc",
+     "start": "2027-01-01T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595714~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595718",
+     "theater": "ifc",
+     "start": "2027-01-01T19:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595718~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595732",
+     "theater": "ifc",
+     "start": "2027-01-02T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595732~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595736",
+     "theater": "ifc",
+     "start": "2027-01-02T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595736~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595740",
+     "theater": "ifc",
+     "start": "2027-01-02T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595740~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595744",
+     "theater": "ifc",
+     "start": "2027-01-02T19:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595744~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595762",
+     "theater": "ifc",
+     "start": "2027-01-03T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595762~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595766",
+     "theater": "ifc",
+     "start": "2027-01-03T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595766~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595770",
+     "theater": "ifc",
+     "start": "2027-01-03T19:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595770~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595779",
+     "theater": "ifc",
+     "start": "2027-01-04T14:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595779~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595782",
+     "theater": "ifc",
+     "start": "2027-01-04T16:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595782~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595785",
+     "theater": "ifc",
+     "start": "2027-01-04T18:55",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595785~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595794",
+     "theater": "ifc",
+     "start": "2027-01-05T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595794~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595798",
+     "theater": "ifc",
+     "start": "2027-01-05T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595798~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595802",
+     "theater": "ifc",
+     "start": "2027-01-05T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595802~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595811",
+     "theater": "ifc",
+     "start": "2027-01-06T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595811~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595814",
+     "theater": "ifc",
+     "start": "2027-01-06T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595814~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595818",
+     "theater": "ifc",
+     "start": "2027-01-06T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595818~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595822",
+     "theater": "ifc",
+     "start": "2027-01-06T19:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595822~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "Open captions"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595831",
+     "theater": "ifc",
+     "start": "2027-01-07T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595831~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595835",
+     "theater": "ifc",
+     "start": "2027-01-07T15:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595835~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595839",
+     "theater": "ifc",
+     "start": "2027-01-07T17:35",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595839~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595843",
+     "theater": "ifc",
+     "start": "2027-01-07T19:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595843~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:20620",
+   "tmdbId": 20620,
+   "uncertain": false,
+   "title": "Seconds",
+   "director": "John Frankenheimer",
+   "year": 1966,
+   "runtime": 106,
+   "country": null,
+   "cast": "Rock Hudson, Salome Jens, John Randolph, Will Geer, Jeff Corey, Frances Reid",
+   "description": "An unhappy middle-aged banker agrees to a procedure that will fake his death and give him a completely new look and identity; one that comes with its own price.\n\n“Less a polemic than a punch to the sociopolitical solar plexus.” – Artforum\n\nStaff Pick by Chris Hickey, usher\n\nScreening as part of our series Staff Picks 2026",
+   "poster": "https://image.tmdb.org/t/p/w500/5G3q3OvulFTnFdiouaZdD8wjtIc.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-22",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/seconds",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/seconds/",
+     "title": "Seconds"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:1492865",
+   "tmdbId": 1492865,
+   "uncertain": false,
+   "title": "Steal This Story, Please!",
+   "director": "Carl Deal, Tia Lessin",
+   "year": 2026,
+   "runtime": 98,
+   "country": "USA",
+   "cast": "Amy Goodman",
+   "description": "Mon Jan 4: Screening for free at 6:30 as part of It’s A Wonderful…Year!, a celebration of IFC Center’s highest grossing year on record.\n\nUndeterred by armed soldiers, smooth-talking politicians, and riot police, journalist Amy Goodman has reported some of the most consequential stories of our time. From the frontlines of global conflicts to the organized chaos of her daily news show Democracy Now!, she broadcasts stories and voices routinely silenced by commercial media. Oscar-nominated filmmakers Deal and Lessin (Trouble the Water, The Janes) take us behind the scenes with the warm, wisecracking granddaughter of an Orthodox rabbi—raised in a tradition of asking hard questions—as she navigates a news landscape reshaped by technology, corporate consolidation, and political assaults on truth itself. Urgent, provocative and unexpectedly funny, this is both a call to action and a celebration of resistance, posing the question: what happens to democracy when the press surrenders to power?\n\nOfficial Selection: DOC NYC\n\nTheatrical premiere engagment ran April 10-June 23, 2026 Previous special events:\n\nThursday, April 9 at 6:30: Sneak Preview + Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by moderated by Sepideh Moafi (actress, The Pitt) after the screening Friday, April 10 at 6:50: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Noura Erakat after the screening Friday, April 10 at 9:30: Q&A with subject Amy Goodman, journalist Sharif Abdel Kouddous, and directors Carl Deal and Tia Lessin after the screening Saturday, April 11 at 10:50am: Q&A with subject Amy Goodman and director Carl Deal moderated by Amreeta Mathai, Director of Strategy & Integrated Programs, New York Civil Liberties Union (ACLU of New York)Saturday, April 11 at 1:30: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Alison Stewart (WNYC) after the screening Saturday, April 11 at 4:10: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Jamilah King, editorial Director for Mother Jones after the screening Saturday, April 11 at 6:50: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Jodie Ginsberg, Committee to Protect Journalists, after the screening Saturday, April 11 at 9:30: Extended introduction by subject Amy Goodman and directors Carl Deal and Tia Lessin Sunday, April 12 at 1:30: Introduction by Rosario Dawson and Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Maggie Gyllenhaal and Peter Sarsgaard after the screening Sunday, April 12 at 7:45: Introduction by Rosario Dawson and Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin after the screening, moderated by author and activist Majora Carter Monday, April 13 at 6:50: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Susan Sarandon after the screening Tuesday, April 14 at 1:30: Q&A with subject Amy Goodman and director Carl Deal Tuesday, April 21 at 7:35: Q&A with director Carl Deal after the screening Saturday, April 25 at 5:00: Q&A with director Tia Lessin after the screening Sunday, April 26 at 5:25: Q&A with subject Amy Goodman and director Tia Lessin moderated by Naomi Gordon-Loebl, Deputy Publisher, Jewish Currents after the screening Friday, May 1 at 9:30: Co-presented and introduced by The Indypendent Wednesday, May 13 at 5:30: Q&A with subject Amy Goodman and director Carl Deal co-presented by Jewish Voice for Peace Tuesday, May 19 at 6:00: Q&A with subject Amy Goodman and director Tia Lessin moderated by V (formerly known as Eve Enaler) after the screening Wednesday, May 20 at 6:00: Q&A with subject Amy Goodman and director Tia Lessin moderated by Democracy Now! co-host Nermeen Shaikh after the screening Wednesday, May 27 at 6:00: Q&A with subject Amy Goodman and director Tia Lessin moderated by Chani Nicholas (NYT-bestselling author and co-founder of the AI-free CHANI app) after the screening Sunday, May 31 at 4:30: Q&A with subject Amy Goodman and director Carl Deal moderated by economist Richard Wolff after the screening Thursday, June 4 at 6:30: Q&A with subject Amy Goodman and director Carl Deal after the screening Tuesday, June 23 at 7:35: Q&A with subject Amy Goodman and directors Carl Deal and Tia Lessin moderated by Elliot Page after the screening Special encore screening + Q&A with dirs. Carl Deal and Tia Lessin, plus film subject Amy Goodman – Tue, Sep 22 at 7:00pm!",
+   "poster": "https://image.tmdb.org/t/p/w500/k2ErhhkdIcvdZpb0WbKhjBZWQi0.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-09-22",
+   "firstSeen": "2026-09-22T00:00",
+   "sources": [
+    {
+     "id": "ifc/steal-this-story-please",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/steal-this-story-please/",
+     "title": "Steal This Story, Please!"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:596162",
+     "theater": "ifc",
+     "start": "2027-01-04T18:30",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=596162~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [
+      "Q&A",
+      "Free"
+     ],
+     "note": "Complimentary tickets at box office + Amy Goodman Q&A Jan 4 at 6:30!"
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1316999",
+   "tmdbId": 1316999,
+   "uncertain": false,
+   "title": "Tangles",
+   "director": "Leah Nelson",
+   "year": 2026,
+   "runtime": 102,
+   "country": "USA",
+   "cast": "Bryan Cranston, Seth Rogen, Julia Louis-Dreyfus, Sarah Silverman, Beanie Feldstein",
+   "description": "Tues Jan 12: Q&A w/ star Seth Rogen and producer Lauren Miller Rogen after 6:45 show!\n\nTues Jan 12: Extended intro by star Seth Rogen and producer Lauren Miller Rogen at 9:25 show!\n\nJulia Louis-Dreyfus, Sarah Silverman, Abbi Jacobson, Seth Rogen and Bryan Cranston voice a family struggling with their mother’s Alzheimer’s diagnosis in this deeply moving, animated adaptation of Sarah Leavitt’s acclaimed graphic novel.\n\nRegular engagement begins January 15th, 2027.\n\nPrevious events:\n\nMon Nov 23: Sneak preview + Q&A w/ Abbi Jacobson at 6:30!\n\nMon 23: Sneak preview + extended intro by Abbi Jacobson at 8:40!\n\nFri Nov 27: Q&A w/ Bryan Cranston at 1:30 & 2:05 shows!",
+   "poster": "https://image.tmdb.org/t/p/w500/agQGw5Cux2CYaxI8UHlLbta2bgw.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-15",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/tangles",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/tangles/",
+     "title": "Tangles"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:594812",
+     "theater": "ifc",
+     "start": "2027-01-12T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=594812~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "soldout",
+     "format": null,
+     "attrs": [
+      "Q&A"
+     ],
+     "note": "Q&A w/ Seth Rogen and Lauren Miller Rogen at 6:45!"
+    },
+    {
+     "id": "ifc:594814",
+     "theater": "ifc",
+     "start": "2027-01-12T21:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=594814~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "Intro"
+     ],
+     "note": "Intro by Seth Rogen and Lauren Miller Rogen at 9:25!"
+    }
+   ]
+  },
+  {
+   "key": "tmdb:31767",
+   "tmdbId": 31767,
+   "uncertain": false,
+   "title": "The Devils",
+   "director": "Ken Russell",
+   "year": 1971,
+   "runtime": 114,
+   "country": "UK",
+   "cast": "Vanessa Redgrave, Oliver Reed",
+   "description": "New 4K Restoration!\n\nMon Jan 4: Screening for free at 3:45 as part of It’s A Wonderful…Year!, a celebration of IFC Center’s highest grossing year on record.\n\nAn enduring, singular masterpiece of cinema starring Academy Award-winner Vanessa Redgrave and Oliver Reed, KEN RUSSELL’S THE DEVILS is a prescient epic of obsession and corruption – and a defining work of art from seminal filmmaker Ken Russell.\n\nAssembled from the original camera negative, this new 4K restoration presents Ken Russell’s definitive vision of The Devils by referencing the edit he privately constructed in 2004. The film’s sound has been remastered from original English Composite 35mm Mag Film, transferred at 96kHz, plus other original film elements in selected spots as needed. The Picture and Sound restoration was performed by Warner Bros. Post Production Creative Services, Water Tower Color, and Warner Bros. Sound.",
+   "poster": "https://image.tmdb.org/t/p/w500/y1k7eiOFc6fzm8XeTa1kNGx6JIs.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2026-10-16",
+   "firstSeen": "2026-10-16T00:00",
+   "sources": [
+    {
+     "id": "ifc/the-devils",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/the-devils/",
+     "title": "The Devils"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595723",
+     "theater": "ifc",
+     "start": "2027-01-01T21:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595723~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595721",
+     "theater": "ifc",
+     "start": "2027-01-01T23:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595721~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595749",
+     "theater": "ifc",
+     "start": "2027-01-02T21:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595749~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595751",
+     "theater": "ifc",
+     "start": "2027-01-02T23:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595751~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595772",
+     "theater": "ifc",
+     "start": "2027-01-03T21:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595772~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:596161",
+     "theater": "ifc",
+     "start": "2027-01-04T15:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=596161~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [
+      "4K",
+      "Free"
+     ],
+     "note": "Complimentary tickets at box office Jan 4 at 3:45!"
+    },
+    {
+     "id": "ifc:595804",
+     "theater": "ifc",
+     "start": "2027-01-05T19:25",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595804~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595824",
+     "theater": "ifc",
+     "start": "2027-01-06T21:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595824~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595845",
+     "theater": "ifc",
+     "start": "2027-01-07T21:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595845~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:1596296",
+   "tmdbId": 1596296,
+   "uncertain": false,
+   "title": "The History of Concrete",
+   "director": "John Wilson",
+   "year": 2026,
+   "runtime": 101,
+   "country": "USA",
+   "cast": null,
+   "description": "Mon Jan 4: Screening for free at 6:30 as part of It’s A Wonderful…Year!, a celebration of IFC Center’s highest grossing year on record.\n\nFollowing the finale of his TV show, filmmaker John Wilson searches for a new creative outlet. After attending a workshop on how to write and sell a Hallmark movie, he attempts to apply the same formula to a documentary about concrete.\n\nPast events:\n\nFri, Sep 18: Q&A with dir. John Wilson, moderated by Edy Modica (actress, comedian, filmmaker), after 4:40 show!\n\nFri, Sep 18: Q&A with dir. John Wilson, moderated by Rachel Kaly (comedian, writer, actor), after 7:15 show!\n\nFri, Sep 18: Extended intro by dir. John Wilson at 9:45 show!\n\nSat, Sep 19: Q&A with dir. John Wilson after 4:40 show!\n\nSat, Sep 19: Q&A with dir. John Wilson after 7:15 show!\n\nSat, Sep 19: Extended intro by dir. John Wilson at 9:45 show!\n\nSun, Sep 20: Q&A with dir. John Wilson, moderated by Sarah Sherman after 2:10 show!\n\nSun, Sep 20: Extended intro by dir. John Wilson at 4:40 show!",
+   "poster": "https://image.tmdb.org/t/p/w500/2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2026-09-18",
+   "firstSeen": "2026-09-18T00:00",
+   "sources": [
+    {
+     "id": "ifc/the-history-of-concrete",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/the-history-of-concrete/",
+     "title": "The History of Concrete"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595716",
+     "theater": "ifc",
+     "start": "2027-01-01T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595716~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595742",
+     "theater": "ifc",
+     "start": "2027-01-02T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595742~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595768",
+     "theater": "ifc",
+     "start": "2027-01-03T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595768~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:596163",
+     "theater": "ifc",
+     "start": "2027-01-04T21:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=596163~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "boxoffice",
+     "format": "DCP",
+     "attrs": [
+      "Free"
+     ],
+     "note": "Complimentary tickets at box office Jan 4 at 9:15!"
+    },
+    {
+     "id": "ifc:595803",
+     "theater": "ifc",
+     "start": "2027-01-05T19:05",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595803~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595820",
+     "theater": "ifc",
+     "start": "2027-01-06T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595820~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595841",
+     "theater": "ifc",
+     "start": "2027-01-07T18:45",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595841~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:694",
+   "tmdbId": 694,
+   "uncertain": false,
+   "title": "The Shining",
+   "director": "Stanley Kubrick",
+   "year": 1980,
+   "runtime": 146,
+   "country": "USA",
+   "cast": "Jack Nicholson, Shelley Duvall, Danny Lloyd",
+   "description": "Kubrick meets Stephen King: in the deserted off-season at a massive, isolated resort hotel, new caretaker Jack Nicholson descends into madness, with wife Shelley Duvall and their son the only witnesses.\n\nScreening as part of Late Night Favorites: Winter 2026-2027\n\nPreviously screened as part of Late Night Favorites: Winter 2025-2026 and Waverly Midnights: Winter Vacation",
+   "poster": "https://image.tmdb.org/t/p/w500/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [],
+   "opens": "2027-01-22",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/the-shining",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/the-shining/",
+     "title": "The Shining"
+    }
+   ],
+   "screenings": []
+  },
+  {
+   "key": "tmdb:40723",
+   "tmdbId": 40723,
+   "uncertain": false,
+   "title": "Trouble Every Day",
+   "director": "Claire Denis",
+   "year": 2001,
+   "runtime": 101,
+   "country": "France",
+   "cast": "Béatrice Dalle, Vincent Gallo, Tricia Vessey",
+   "description": "New 4K restoration!\n\nNewlyweds Shane and June arrive in Paris for their honeymoon. In the process of trying to find a cure for his strange, bloodthirsty disease, Shane stumbles upon the story of a doctor and his flesh eating wife.\n\nScreening as part of Late Night Favorites: Winter 2026-2027",
+   "poster": "https://image.tmdb.org/t/p/w500/jn4799m6uB5P6ZUarlnxvZEZDFp.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-01-01",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/trouble-every-day",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/trouble-every-day/",
+     "title": "Trouble Every Day"
+    }
+   ],
+   "screenings": [
+    {
+     "id": "ifc:595722",
+     "theater": "ifc",
+     "start": "2027-01-01T23:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595722~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    },
+    {
+     "id": "ifc:595747",
+     "theater": "ifc",
+     "start": "2027-01-02T23:50",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595747~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": null,
+     "attrs": [
+      "4K"
+     ],
+     "note": null
+    }
+   ]
+  },
+  {
+   "key": "tmdb:837",
+   "tmdbId": 837,
+   "uncertain": false,
+   "title": "Videodrome",
+   "director": "David Cronenberg",
+   "year": 1983,
+   "runtime": 87,
+   "country": "Canada",
+   "cast": "James Woods, Sonja Smits, Deborah Harry",
+   "description": "4K Restoration of the Unrated Director’s Cut!\n\n“Cronenberg has always crossed the line between taste and distaste with his combinations of vile glop-horror and social criticism, and this is no exception. A cable TV programmer (Woods) becomes increasingly intrigued by the hardcore S/M movies he is beaming down from satellite, and so does his girlfriend (Harry), a dead-eyed sensation-seeker with cigarette brands on her breast to prove it. The plotline becomes too contorted to go into here, and far, far too weird; sufficient to note that Cronenberg’s most interesting trick is to eradicate the difference between hardware and software by giving his hero a pulsing vagina-like slot in his stomach through which he can be programmed by… it gets much worse.”- Time Out (London)\n\nScreening as part of Late Night Favorites: Winter 2026-2027\n\nPreviously screened as part of our series Tales from VIDEOHEAVEN August & September 2022 editions of Waverly Midnights: Late-Night Favorites",
+   "poster": "https://image.tmdb.org/t/p/w500/qqqkiZSU9EBGZ1KiDmfn07S7qvv.jpg",
+   "still": false,
+   "lbSlug": null,
+   "lbRating": null,
+   "wide": false,
+   "attrs": [
+    "4K"
+   ],
+   "opens": "2027-02-12",
+   "firstSeen": "2027-01-01T13:46",
+   "sources": [
+    {
+     "id": "ifc/videodrome",
+     "theater": "ifc",
+     "url": "https://www.ifccenter.com/films/videodrome/",
+     "title": "Videodrome"
+    }
+   ],
+   "screenings": []
+  }
+ ]
+}
