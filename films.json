@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-02T00:47:47.486Z",
+ "updatedAt": "2027-01-02T17:43:15.609Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-02T00:47:47.299Z",
+   "checkedAt": "2027-01-02T17:43:15.446Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-02T00:47:29.975Z",
+   "checkedAt": "2027-01-02T17:43:13.833Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-02T00:47:28.892Z",
+   "checkedAt": "2027-01-02T17:42:55.715Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-02T00:47:29.314Z",
+   "checkedAt": "2027-01-02T17:43:06.029Z",
    "error": null
   }
  ],
@@ -293,7 +293,7 @@
    "attrs": [
     "4K"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -304,18 +304,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:accident-2026:2027-01-01T20:00",
-     "theater": "filmforum",
-     "start": "2027-01-01T20:00",
-     "url": "https://my.filmforum.org/events/accident",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
     {
      "id": "filmforum:accident-2026:2027-01-02T20:00",
      "theater": "filmforum",
@@ -407,7 +395,7 @@
    "rating": 7.9,
    "wide": false,
    "attrs": [],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -418,36 +406,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:all-of-a-sudden:2027-01-01T12:15",
-     "theater": "filmforum",
-     "start": "2027-01-01T12:15",
-     "url": "https://my.filmforum.org/events/all-of-a-sudden",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "filmforum:all-of-a-sudden:2027-01-01T16:00",
-     "theater": "filmforum",
-     "start": "2027-01-01T16:00",
-     "url": "https://my.filmforum.org/events/all-of-a-sudden",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "filmforum:all-of-a-sudden:2027-01-01T19:45",
-     "theater": "filmforum",
-     "start": "2027-01-01T19:45",
-     "url": "https://my.filmforum.org/events/all-of-a-sudden",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "filmforum:all-of-a-sudden:2027-01-02T12:15",
      "theater": "filmforum",
@@ -993,16 +951,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595719",
-     "theater": "ifc",
-     "start": "2027-01-01T23:59",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595719~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595745",
      "theater": "ifc",
      "start": "2027-01-02T23:59",
@@ -1170,9 +1118,9 @@
      "id": "metrograph:9999001236-boogie-nights:2027-01-02T14:50",
      "theater": "metrograph",
      "start": "2027-01-02T14:50",
-     "url": "https://metrograph.com/film/9999001236-boogie-nights/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31742",
      "format": "35mm",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "35mm"
      ],
@@ -1482,9 +1430,9 @@
      "id": "metrograph:9999001814-climax:2027-01-02T18:00",
      "theater": "metrograph",
      "start": "2027-01-02T18:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31743",
+     "url": "https://metrograph.com/film/9999001814-climax/",
      "format": "DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [],
      "note": null
     },
@@ -1631,31 +1579,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595713",
-     "theater": "ifc",
-     "start": "2027-01-01T18:35",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595713~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": null,
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595717",
-     "theater": "ifc",
-     "start": "2027-01-01T21:20",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595717~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": null,
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595727",
      "theater": "ifc",
      "start": "2027-01-02T10:30",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595727~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": null,
      "attrs": [],
      "note": null
@@ -2175,9 +2103,9 @@
      "id": "metrograph:9999000254-die-hard-with-a-vengeance:2027-01-02T20:15",
      "theater": "metrograph",
      "start": "2027-01-02T20:15",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31747",
+     "url": "https://metrograph.com/film/9999000254-die-hard-with-a-vengeance/",
      "format": "DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [],
      "note": null
     },
@@ -2355,7 +2283,7 @@
    "attrs": [
     "35mm"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-03",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -2366,18 +2294,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999000045-eyes-wide-shut:2027-01-01T22:10",
-     "theater": "metrograph",
-     "start": "2027-01-01T22:10",
-     "url": "https://metrograph.com/film/9999000045-eyes-wide-shut/",
-     "format": "35mm",
-     "availability": "soldout",
-     "attrs": [
-      "35mm"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999000045-eyes-wide-shut:2027-01-03T18:35",
      "theater": "metrograph",
@@ -2562,9 +2478,9 @@
      "id": "metrograph:9999004578-fantasia:2027-01-03T11:00",
      "theater": "metrograph",
      "start": "2027-01-03T11:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31752",
+     "url": "https://metrograph.com/film/9999004578-fantasia/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -2589,7 +2505,7 @@
    "rating": 7.2,
    "wide": true,
    "attrs": [],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -2600,26 +2516,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:fatherland:2027-01-01T15:35",
-     "theater": "filmforum",
-     "start": "2027-01-01T15:35",
-     "url": "https://my.filmforum.org/events/fatherland-pawel",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "filmforum:fatherland:2027-01-01T17:50",
-     "theater": "filmforum",
-     "start": "2027-01-01T17:50",
-     "url": "https://my.filmforum.org/events/fatherland-pawel",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "filmforum:fatherland:2027-01-02T15:35",
      "theater": "filmforum",
@@ -2945,16 +2841,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595725",
-     "theater": "ifc",
-     "start": "2027-01-01T23:59",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595725~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595748",
      "theater": "ifc",
      "start": "2027-01-02T23:59",
@@ -3247,16 +3133,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595724",
-     "theater": "ifc",
-     "start": "2027-01-01T23:55",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595724~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595750",
      "theater": "ifc",
      "start": "2027-01-02T23:55",
@@ -3432,49 +3308,6 @@
     }
    ],
    "runSince": "2027-01-01T15:37"
-  },
-  {
-   "key": "tmdb:34148",
-   "tmdbId": 34148,
-   "uncertain": false,
-   "title": "Imitation of Life",
-   "director": "Douglas Sirk",
-   "year": 1959,
-   "runtime": 125,
-   "country": null,
-   "cast": null,
-   "description": "In 1940s New York, a white widow who dreams of being on Broadway has a chance encounter with a black single mother, who becomes her maid.",
-   "poster": "https://image.tmdb.org/t/p/w500/xt3cUn7lsjpaGuB279A4v8zAYRn.jpg",
-   "still": false,
-   "rating": 7.4,
-   "wide": false,
-   "attrs": [
-    "4K"
-   ],
-   "opens": "2027-01-01",
-   "firstSeen": "2027-01-01T15:37",
-   "sources": [
-    {
-     "id": "metrograph/9999000223-imitation-of-life",
-     "theater": "metrograph",
-     "url": "https://metrograph.com/film/9999000223-imitation-of-life/",
-     "title": "Imitation of Life"
-    }
-   ],
-   "screenings": [
-    {
-     "id": "metrograph:9999000223-imitation-of-life:2027-01-01T19:30",
-     "theater": "metrograph",
-     "start": "2027-01-01T19:30",
-     "url": "https://metrograph.com/film/9999000223-imitation-of-life/",
-     "format": "4K DCP",
-     "availability": "soldout",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    }
-   ]
   },
   {
    "key": "tmdb:1119547",
@@ -3936,21 +3769,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595720",
-     "theater": "ifc",
-     "start": "2027-01-01T21:00",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595720~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595730",
      "theater": "ifc",
      "start": "2027-01-02T11:00",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595730~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [
       "Open captions"
@@ -3989,6 +3812,16 @@
      "attrs": [
       "35mm"
      ],
+     "note": null
+    },
+    {
+     "id": "ifc:595756",
+     "theater": "ifc",
+     "start": "2027-01-03T11:00",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595756~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
      "note": null
     },
     {
@@ -4162,31 +3995,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595711",
-     "theater": "ifc",
-     "start": "2027-01-01T18:00",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595711~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "soldout",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595715",
-     "theater": "ifc",
-     "start": "2027-01-01T21:05",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595715~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595728",
      "theater": "ifc",
      "start": "2027-01-02T10:35",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595728~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -4667,31 +4480,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:593436",
-     "theater": "ifc",
-     "start": "2027-01-01T19:00",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593436~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:593445",
-     "theater": "ifc",
-     "start": "2027-01-01T21:30",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593445~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595726",
      "theater": "ifc",
      "start": "2027-01-02T11:25",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595726~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -6135,8 +5928,7 @@
      "attrs": [],
      "note": null
     }
-   ],
-   "runSince": "2027-01-01T15:37"
+   ]
   },
   {
    "key": "tmdb:380623",
@@ -6669,7 +6461,7 @@
      "theater": "ifc",
      "start": "2027-01-02T11:10",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595729~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -6874,7 +6666,7 @@
    "attrs": [
     "4K"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -6891,42 +6683,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:raise-the-red-lantern:2027-01-01T12:30",
-     "theater": "filmforum",
-     "start": "2027-01-01T12:30",
-     "url": "https://my.filmforum.org/events/raise-the-red-lantern",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:raise-the-red-lantern:2027-01-01T15:10",
-     "theater": "filmforum",
-     "start": "2027-01-01T15:10",
-     "url": "https://my.filmforum.org/events/raise-the-red-lantern",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:raise-the-red-lantern:2027-01-01T19:50",
-     "theater": "filmforum",
-     "start": "2027-01-01T19:50",
-     "url": "https://my.filmforum.org/events/raise-the-red-lantern",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
     {
      "id": "filmforum:raise-the-red-lantern:2027-01-02T12:30",
      "theater": "filmforum",
@@ -7514,26 +7270,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595714",
-     "theater": "ifc",
-     "start": "2027-01-01T17:35",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595714~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595718",
-     "theater": "ifc",
-     "start": "2027-01-01T19:45",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595718~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595732",
      "theater": "ifc",
      "start": "2027-01-02T13:15",
@@ -7570,6 +7306,16 @@
      "theater": "ifc",
      "start": "2027-01-02T19:45",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595744~8722a542-64c1-4c0b-af02-c3e8a239d769&",
+     "availability": "available",
+     "format": "DCP",
+     "attrs": [],
+     "note": null
+    },
+    {
+     "id": "ifc:595758",
+     "theater": "ifc",
+     "start": "2027-01-03T13:15",
+     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595758~8722a542-64c1-4c0b-af02-c3e8a239d769&",
      "availability": "available",
      "format": "DCP",
      "attrs": [],
@@ -8538,8 +8284,7 @@
      ],
      "note": null
     }
-   ],
-   "runSince": "2027-01-01T15:37"
+   ]
   },
   {
    "key": "tmdb:8416",
@@ -8771,30 +8516,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595723",
-     "theater": "ifc",
-     "start": "2027-01-01T21:50",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595723~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "ifc:595721",
-     "theater": "ifc",
-     "start": "2027-01-01T23:45",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595721~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
      "id": "ifc:595749",
      "theater": "ifc",
      "start": "2027-01-02T21:50",
@@ -8922,7 +8643,7 @@
    "rating": 7.3,
    "wide": false,
    "attrs": [],
-   "opens": "2027-01-01",
+   "opens": "2027-01-03",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -8933,18 +8654,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "paris:2001-3428",
-     "theater": "paris",
-     "start": "2027-01-01T21:45",
-     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3428/seats",
-     "availability": "available",
-     "format": "35mm",
-     "attrs": [
-      "35mm"
-     ],
-     "note": null
-    },
     {
      "id": "paris:2001-3431",
      "theater": "paris",
@@ -9168,7 +8877,7 @@
    "attrs": [
     "4K"
    ],
-   "opens": "2027-01-02",
+   "opens": "2027-01-11",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -9179,18 +8888,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999003350-the-godfather-part-ii:2027-01-02T11:00",
-     "theater": "metrograph",
-     "start": "2027-01-02T11:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31741",
-     "format": "4K DCP",
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999003350-the-godfather-part-ii:2027-01-11T13:00",
      "theater": "metrograph",
@@ -9328,16 +9025,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595716",
-     "theater": "ifc",
-     "start": "2027-01-01T18:45",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595716~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "soldout",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595742",
      "theater": "ifc",
      "start": "2027-01-02T18:45",
@@ -9403,9 +9090,9 @@
      "id": "metrograph:9999005180-ace-presents-the-history-of-concrete:2027-01-16T15:45",
      "theater": "metrograph",
      "start": "2027-01-16T15:45",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31830",
+     "url": "https://metrograph.com/film/9999005180-ace-presents-the-history-of-concrete/",
      "format": "DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "Q&A"
      ],
@@ -9688,46 +9375,6 @@
      "theater": "metrograph",
      "start": "2027-01-24T13:00",
      "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31920",
-     "format": "DCP",
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    }
-   ],
-   "runSince": "2027-01-01T15:37"
-  },
-  {
-   "key": "tmdb:12144",
-   "tmdbId": 12144,
-   "uncertain": false,
-   "title": "The Land Before Time",
-   "director": "Don Bluth",
-   "year": 1988,
-   "runtime": 69,
-   "country": null,
-   "cast": null,
-   "description": "An orphaned brontosaurus named Littlefoot sets off in search of the legendary Great Valley, a land of lush vegetation where the dinosaurs can thrive and live in peace. Along the way he meets four other young dinosaurs, each one a different species, and they encounter several obstacles as they learn to work together in order to survive.",
-   "poster": "https://image.tmdb.org/t/p/w500/7phV1ETZnQrLsEeuk4hNeceEl25.jpg",
-   "still": false,
-   "rating": 7.2,
-   "wide": false,
-   "attrs": [],
-   "opens": "2027-01-02",
-   "firstSeen": "2027-01-01T15:37",
-   "sources": [
-    {
-     "id": "metrograph/9999000637-the-land-before-time",
-     "theater": "metrograph",
-     "url": "https://metrograph.com/film/9999000637-the-land-before-time/",
-     "title": "The Land Before Time"
-    }
-   ],
-   "screenings": [
-    {
-     "id": "metrograph:9999000637-the-land-before-time:2027-01-02T11:00",
-     "theater": "metrograph",
-     "start": "2027-01-02T11:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31751",
      "format": "DCP",
      "availability": "available",
      "attrs": [],
@@ -10398,7 +10045,7 @@
    "attrs": [
     "4K"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-03",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -10409,18 +10056,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999000974-thief:2027-01-01T22:00",
-     "theater": "metrograph",
-     "start": "2027-01-01T22:00",
-     "url": "https://metrograph.com/film/9999000974-thief/",
-     "format": "4K DCP",
-     "availability": "soldout",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999000974-thief:2027-01-03T21:35",
      "theater": "metrograph",
@@ -10452,7 +10087,7 @@
    "rating": null,
    "wide": false,
    "attrs": [],
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -10463,26 +10098,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:to-hold-a-mountain:2027-01-01T13:15",
-     "theater": "filmforum",
-     "start": "2027-01-01T13:15",
-     "url": "https://my.filmforum.org/events/to-hold-a-mountain",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "filmforum:to-hold-a-mountain:2027-01-01T17:40",
-     "theater": "filmforum",
-     "start": "2027-01-01T17:40",
-     "url": "https://my.filmforum.org/events/to-hold-a-mountain",
-     "format": null,
-     "availability": "available",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "filmforum:to-hold-a-mountain:2027-01-02T13:15",
      "theater": "filmforum",
@@ -10664,18 +10279,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595722",
-     "theater": "ifc",
-     "start": "2027-01-01T23:50",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595722~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": null,
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
      "id": "ifc:595747",
      "theater": "ifc",
      "start": "2027-01-02T23:50",
@@ -10719,66 +10322,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "filmforum:un-flic:2027-01-01T12:20",
-     "theater": "filmforum",
-     "start": "2027-01-01T12:20",
-     "url": "https://my.filmforum.org/events/un-flic",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:un-flic:2027-01-01T14:30",
-     "theater": "filmforum",
-     "start": "2027-01-01T14:30",
-     "url": "https://my.filmforum.org/events/un-flic",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:un-flic:2027-01-01T16:40",
-     "theater": "filmforum",
-     "start": "2027-01-01T16:40",
-     "url": "https://my.filmforum.org/events/un-flic",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:un-flic:2027-01-01T18:50",
-     "theater": "filmforum",
-     "start": "2027-01-01T18:50",
-     "url": "https://my.filmforum.org/events/un-flic",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
-    {
-     "id": "filmforum:un-flic:2027-01-01T21:00",
-     "theater": "filmforum",
-     "start": "2027-01-01T21:00",
-     "url": "https://my.filmforum.org/events/un-flic",
-     "format": null,
-     "availability": "available",
-     "attrs": [
-      "4K"
-     ],
-     "note": null
-    },
     {
      "id": "filmforum:un-flic:2027-01-02T12:20",
      "theater": "filmforum",
