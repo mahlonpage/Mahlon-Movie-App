@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-02T00:23:33.984Z",
+ "updatedAt": "2027-01-02T00:47:47.486Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-02T00:23:25.723Z",
+   "checkedAt": "2027-01-02T00:47:47.299Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-02T00:23:21.951Z",
+   "checkedAt": "2027-01-02T00:47:29.975Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-02T00:23:20.645Z",
+   "checkedAt": "2027-01-02T00:47:28.892Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-02T00:23:33.919Z",
+   "checkedAt": "2027-01-02T00:47:29.314Z",
    "error": null
   }
  ],
@@ -1170,9 +1170,9 @@
      "id": "metrograph:9999001236-boogie-nights:2027-01-02T14:50",
      "theater": "metrograph",
      "start": "2027-01-02T14:50",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31742",
+     "url": "https://metrograph.com/film/9999001236-boogie-nights/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -1631,31 +1631,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595705",
-     "theater": "ifc",
-     "start": "2027-01-01T12:50",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595705~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": null,
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595709",
-     "theater": "ifc",
-     "start": "2027-01-01T15:45",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595709~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": null,
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595713",
      "theater": "ifc",
      "start": "2027-01-01T18:35",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595713~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": null,
      "attrs": [],
      "note": null
@@ -3494,8 +3474,7 @@
      ],
      "note": null
     }
-   ],
-   "runSince": "2027-01-01T15:37"
+   ]
   },
   {
    "key": "tmdb:1119547",
@@ -3507,7 +3486,7 @@
    "runtime": 111,
    "country": "Spain, Germany",
    "cast": "Hiam Abbass, Salma Baccar, Marion Barbeau",
-   "description": "After her uncle dies, Lilia goes back to Tunisia, facing family who don’t know her Paris life or relationships. She investigates his mysterious death while confronting family secrets.\n\nShowtimes to be announced.",
+   "description": "After her uncle dies, Lilia goes back to Tunisia, facing family who don’t know her Paris life or relationships. She investigates his mysterious death while confronting family secrets.\n\nOpens Wed, Jan 20. Showtimes to be announced.",
    "poster": "https://image.tmdb.org/t/p/w500/1oaCfhtCedWJY7Vz0ncxq34fSUP.jpg",
    "still": false,
    "rating": 6.6,
@@ -3720,16 +3699,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "ifc:595712",
-     "theater": "ifc",
-     "start": "2027-01-01T16:10",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595712~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
     {
      "id": "ifc:595738",
      "theater": "ifc",
@@ -3967,16 +3936,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595704",
-     "theater": "ifc",
-     "start": "2027-01-01T11:00",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595704~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595720",
      "theater": "ifc",
      "start": "2027-01-01T21:00",
@@ -4203,31 +4162,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595702",
-     "theater": "ifc",
-     "start": "2027-01-01T10:35",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595702~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595707",
-     "theater": "ifc",
-     "start": "2027-01-01T14:45",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595707~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595711",
      "theater": "ifc",
      "start": "2027-01-01T18:00",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595711~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "soldout",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -6726,16 +6665,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595703",
-     "theater": "ifc",
-     "start": "2027-01-01T11:10",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595703~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595729",
      "theater": "ifc",
      "start": "2027-01-02T11:10",
@@ -7585,31 +7514,11 @@
    ],
    "screenings": [
     {
-     "id": "ifc:595706",
-     "theater": "ifc",
-     "start": "2027-01-01T13:15",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595706~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
-     "id": "ifc:595710",
-     "theater": "ifc",
-     "start": "2027-01-01T15:25",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595710~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:595714",
      "theater": "ifc",
      "start": "2027-01-01T17:35",
      "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=595714~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "available",
+     "availability": "boxoffice",
      "format": "DCP",
      "attrs": [],
      "note": null
@@ -10504,9 +10413,9 @@
      "id": "metrograph:9999000974-thief:2027-01-01T22:00",
      "theater": "metrograph",
      "start": "2027-01-01T22:00",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31740",
+     "url": "https://metrograph.com/film/9999000974-thief/",
      "format": "4K DCP",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "4K"
      ],
