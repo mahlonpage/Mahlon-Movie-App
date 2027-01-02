@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-02T17:43:15.609Z",
+ "updatedAt": "2027-01-02T18:00:22.796Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-02T17:43:15.446Z",
+   "checkedAt": "2027-01-02T18:00:14.684Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-02T17:43:13.833Z",
+   "checkedAt": "2027-01-02T18:00:15.409Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-02T17:42:55.715Z",
+   "checkedAt": "2027-01-02T18:00:14.105Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-02T17:43:06.029Z",
+   "checkedAt": "2027-01-02T18:00:22.631Z",
    "error": null
   }
  ],
@@ -1118,9 +1118,9 @@
      "id": "metrograph:9999001236-boogie-nights:2027-01-02T14:50",
      "theater": "metrograph",
      "start": "2027-01-02T14:50",
-     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31742",
+     "url": "https://metrograph.com/film/9999001236-boogie-nights/",
      "format": "35mm",
-     "availability": "available",
+     "availability": "soldout",
      "attrs": [
       "35mm"
      ],
@@ -8244,47 +8244,6 @@
     }
    ],
    "runSince": "2027-01-01T15:37"
-  },
-  {
-   "key": "tmdb:115",
-   "tmdbId": 115,
-   "uncertain": false,
-   "title": "The Big Lebowski",
-   "director": "Joel Coen, Ethan Coen",
-   "year": 1998,
-   "runtime": 118,
-   "country": null,
-   "cast": "Jeff Bridges, Steve Buscemi, David Huddleston, Julianne Moore, Sam Elliott, Philip Seymour Hoffman, Tara Reid, John Turturro, John Goodman, Peter Stormare",
-   "description": "Jeff \"The Dude\" Lebowski doesn't want any drama in his life…heck, he can't even be bothered with a job. But when his rug is destroyed in a twisted case of mistaken identity, he embarks on a quest for restitution with his bowling buddies.",
-   "poster": "https://image.tmdb.org/t/p/w500/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
-   "still": false,
-   "rating": 7.9,
-   "wide": false,
-   "attrs": [],
-   "opens": "2027-01-02",
-   "firstSeen": "2027-01-01T15:37",
-   "sources": [
-    {
-     "id": "paris/HO00001631",
-     "theater": "paris",
-     "url": "https://www.paristheaternyc.com/",
-     "title": "The Big Lebowski"
-    }
-   ],
-   "screenings": [
-    {
-     "id": "paris:2001-3295",
-     "theater": "paris",
-     "start": "2027-01-02T12:15",
-     "url": "https://tickets.paristheaternyc.com/order/showtimes/2001-3295/seats",
-     "availability": "available",
-     "format": null,
-     "attrs": [
-      "Plus a short"
-     ],
-     "note": null
-    }
-   ]
   },
   {
    "key": "tmdb:8416",
