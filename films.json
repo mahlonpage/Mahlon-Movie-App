@@ -1,28 +1,28 @@
 {
- "updatedAt": "2027-01-01T23:33:54.037Z",
+ "updatedAt": "2027-01-02T00:23:33.984Z",
  "theaters": [
   {
    "id": "ifc",
    "name": "IFC Center",
-   "checkedAt": "2027-01-01T23:33:46.882Z",
+   "checkedAt": "2027-01-02T00:23:25.723Z",
    "error": null
   },
   {
    "id": "filmforum",
    "name": "Film Forum",
-   "checkedAt": "2027-01-01T23:33:47.506Z",
+   "checkedAt": "2027-01-02T00:23:21.951Z",
    "error": null
   },
   {
    "id": "metrograph",
    "name": "Metrograph",
-   "checkedAt": "2027-01-01T23:33:46.355Z",
+   "checkedAt": "2027-01-02T00:23:20.645Z",
    "error": null
   },
   {
    "id": "paris",
    "name": "Paris Theater",
-   "checkedAt": "2027-01-01T23:33:53.861Z",
+   "checkedAt": "2027-01-02T00:23:33.919Z",
    "error": null
   }
  ],
@@ -1170,9 +1170,9 @@
      "id": "metrograph:9999001236-boogie-nights:2027-01-02T14:50",
      "theater": "metrograph",
      "start": "2027-01-02T14:50",
-     "url": "https://metrograph.com/film/9999001236-boogie-nights/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31742",
      "format": "35mm",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "35mm"
      ],
@@ -4728,16 +4728,6 @@
    ],
    "screenings": [
     {
-     "id": "ifc:593427",
-     "theater": "ifc",
-     "start": "2027-01-01T16:30",
-     "url": "https://tickets.ifccenter.com/websales/pages/ticketsearchcriteria.aspx?evtinfo=593427~8722a542-64c1-4c0b-af02-c3e8a239d769&",
-     "availability": "boxoffice",
-     "format": "DCP",
-     "attrs": [],
-     "note": null
-    },
-    {
      "id": "ifc:593436",
      "theater": "ifc",
      "start": "2027-01-01T19:00",
@@ -5288,7 +5278,7 @@
    "attrs": [
     "35mm"
    ],
-   "opens": "2027-01-01",
+   "opens": "2027-01-04",
    "firstSeen": "2027-01-01T15:37",
    "sources": [
     {
@@ -5299,18 +5289,6 @@
     }
    ],
    "screenings": [
-    {
-     "id": "metrograph:9999001240-magnolia:2027-01-01T18:30",
-     "theater": "metrograph",
-     "start": "2027-01-01T18:30",
-     "url": "https://metrograph.com/film/9999001240-magnolia/",
-     "format": "35mm",
-     "availability": "soldout",
-     "attrs": [
-      "35mm"
-     ],
-     "note": null
-    },
     {
      "id": "metrograph:9999001240-magnolia:2027-01-04T16:15",
      "theater": "metrograph",
@@ -10526,9 +10504,9 @@
      "id": "metrograph:9999000974-thief:2027-01-01T22:00",
      "theater": "metrograph",
      "start": "2027-01-01T22:00",
-     "url": "https://metrograph.com/film/9999000974-thief/",
+     "url": "https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&txtSessionId=31740",
      "format": "4K DCP",
-     "availability": "soldout",
+     "availability": "available",
      "attrs": [
       "4K"
      ],
